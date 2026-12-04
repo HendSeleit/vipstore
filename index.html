@@ -62,26 +62,41 @@
 
         /* شريط الأخبار العلوي المتحرك في سطر واحد */
         .top-ticker-bar {
+            display: flex !important;
+            align-items: center;
+            visibility: visible !important;
+            opacity: 1 !important;
+            width: 100%;
+            min-height: 28px;
             background: #070812;
             border-bottom: 1px solid var(--border-gold);
             overflow: hidden;
             white-space: nowrap;
-            padding: 7px 0;
+            padding: 6px 0;
             position: relative;
-            z-index: 60;
+            z-index: 130;
             direction: ltr;
         }
 
         .top-ticker-track {
             display: inline-flex;
             align-items: center;
-            gap: 28px;
-            padding-left: 16px;
-            animation: tickerScroll 26s linear infinite;
+            flex-shrink: 0;
+            width: max-content;
+            will-change: transform;
+            animation: tickerScroll 58s linear infinite;
             font-size: 0.74rem;
             font-weight: 400;
             letter-spacing: 0.8px;
             color: var(--gold-bright);
+        }
+
+        .top-ticker-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 36px;
+            padding-right: 36px;
+            flex-shrink: 0;
         }
 
         .top-ticker-track:hover {
@@ -90,10 +105,10 @@
 
         @keyframes tickerScroll {
             0% {
-                transform: translateX(0);
+                transform: translate3d(0, 0, 0);
             }
             100% {
-                transform: translateX(-50%);
+                transform: translate3d(-50%, 0, 0);
             }
         }
 
@@ -108,7 +123,7 @@
             background: linear-gradient(180deg, #090a17 0%, #110f24 100%);
             background-color: #0b0c1b;
             border-bottom: 1px solid var(--border-gold);
-            box-shadow: 0 -28px 0 28px #090a17, 0 6px 20px rgba(4, 5, 12, 0.88);
+            box-shadow: 0 6px 20px rgba(4, 5, 12, 0.88);
             transform: translateZ(0);
             -webkit-transform: translateZ(0);
             isolation: isolate;
@@ -1189,12 +1204,21 @@
         /* مقاسات الموبايل */
         @media (max-width: 760px) {
             .top-ticker-bar {
+                display: flex !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                min-height: 24px;
                 padding: 4px 0;
             }
             .top-ticker-track {
-                font-size: 0.64rem;
+                font-size: 0.65rem;
                 font-weight: 400;
                 letter-spacing: 0.4px;
+                animation-duration: 64s;
+            }
+            .top-ticker-group {
+                gap: 28px;
+                padding-right: 28px;
             }
             .header-top-brand-row {
                 padding: 8px 12px 4px;
@@ -1410,10 +1434,20 @@
 </head>
 <body>
     <!-- شريط الأخبار العلوي المتحرك في سطر واحد -->
-    <div class="top-ticker-bar">
-        <div class="top-ticker-track">
-            <span>EST. 2013 • 4,500+ GLOBAL ORDERS • MASTER QUALITY FACTORY DIRECT • 9–12 DAYS WORLDWIDE DELIVERY • 7-DAY RETURN GUARANTEE</span>
-            <span>EST. 2013 • 4,500+ GLOBAL ORDERS • MASTER QUALITY FACTORY DIRECT • 9–12 DAYS WORLDWIDE DELIVERY • 7-DAY RETURN GUARANTEE</span>
+    <div class="top-ticker-bar" id="topTickerBar">
+        <div class="top-ticker-track" id="topTickerTrack">
+            <div class="top-ticker-group">
+                <span>EST. 2013 • 4,500+ GLOBAL ORDERS</span>
+                <span>MASTER QUALITY FACTORY DIRECT</span>
+                <span>9–12 DAYS WORLDWIDE DELIVERY</span>
+                <span>7-DAY RETURN GUARANTEE</span>
+            </div>
+            <div class="top-ticker-group" aria-hidden="true">
+                <span>EST. 2013 • 4,500+ GLOBAL ORDERS</span>
+                <span>MASTER QUALITY FACTORY DIRECT</span>
+                <span>9–12 DAYS WORLDWIDE DELIVERY</span>
+                <span>7-DAY RETURN GUARANTEE</span>
+            </div>
         </div>
     </div>
 
