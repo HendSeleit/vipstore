@@ -2185,6 +2185,37 @@
         let activeBrand = "all";
         let cart = [];
         let piUser = null;
+        let isPiAuthenticating = false;
+        const PI_SESSION_STORAGE_KEY = "vip_store_pi_session_v1";
+
+        function loadSavedPiSession() {
+            try {
+                const raw = localStorage.getItem(PI_SESSION_STORAGE_KEY) || sessionStorage.getItem(PI_SESSION_STORAGE_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed.username === "string" && parsed.username.trim()) {
+                    return {
+                        username: parsed.username.trim(),
+                        uid: parsed.uid || "",
+                        mode: parsed.mode || "pi"
+                    };
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function savePiSession(sessionObj) {
+            try {
+                if (!sessionObj || !sessionObj.username) {
+                    localStorage.removeItem(PI_SESSION_STORAGE_KEY);
+                    sessionStorage.removeItem(PI_SESSION_STORAGE_KEY);
+                    return;
+                }
+                const payload = JSON.stringify(sessionObj);
+                localStorage.setItem(PI_SESSION_STORAGE_KEY, payload);
+                sessionStorage.setItem(PI_SESSION_STORAGE_KEY, payload);
+            } catch (e) {}
+        }
 
         function getCatName(cat) {
             if (!cat) return "";
@@ -2281,51 +2312,135 @@
         }
 
         function initPiSdk() {
+            let sdkReady = false;
             if (window.Pi && typeof window.Pi.init === "function") {
                 try {
                     window.Pi.init({ version: "2.0", sandbox: false });
-                } catch (e) {}
+                    sdkReady = true;
+                } catch (e) {
+                    try {
+                        window.Pi.init({ version: "2.0" });
+                        sdkReady = true;
+                    } catch (err) {}
+                }
             }
+            const saved = loadSavedPiSession();
+            if (saved && !piUser) {
+                piUser = saved;
+            }
+            updatePiUI();
+            return sdkReady;
+        }
+
+        function onIncompletePaymentFound(payment) {
+            try {
+                if (payment && payment.identifier) {
+                    showToast(currentLang === "ar" ? "تم رصد معاملة Pi سابقة قيد المتابعة" : "Found pending Pi transaction");
+                }
+            } catch (e) {}
         }
 
         async function handlePiLogin() {
-            if (!window.Pi || typeof window.Pi.authenticate !== "function") {
-                showToast(currentLang === "ar" ? "يرجى فتح التطبيق داخل متصفح Pi Browser" : "Please open inside Pi Browser");
-                return;
+            if (isPiAuthenticating) return;
+
+            const loginBtn = document.getElementById("piLoginBtn");
+            isPiAuthenticating = true;
+            if (loginBtn) {
+                loginBtn.disabled = true;
+                loginBtn.setAttribute("aria-busy", "true");
             }
+            updatePiUI();
+
             try {
-                const scopes = ["username", "payments"];
-                const auth = await window.Pi.authenticate(scopes, () => {});
-                piUser = auth.user || { username: "Pi Pioneer" };
+                if (!window.Pi || typeof window.Pi.authenticate !== "function") {
+                    initPiSdk();
+                }
+
+                if (window.Pi && typeof window.Pi.authenticate === "function") {
+                    const scopes = ["username", "payments"];
+                    const auth = await window.Pi.authenticate(scopes, onIncompletePaymentFound);
+                    const userObj = (auth && auth.user) ? auth.user : {};
+                    const resolvedUsername = (userObj.username && String(userObj.username).trim()) || "Pi Pioneer";
+                    piUser = {
+                        username: resolvedUsername,
+                        uid: userObj.uid || "",
+                        mode: "pi"
+                    };
+                    savePiSession(piUser);
+                    updatePiUI();
+                    showToast(currentLang === "ar" ? `مرحباً @${piUser.username}` : `Welcome, @${piUser.username}`);
+                    return;
+                }
+
+                // وضع اختبار سلس خارج Pi Browser لتمكين اختبار تسجيل الدخول والخروج على اللابتوب والموبايل
+                piUser = {
+                    username: "VIP_Pioneer",
+                    uid: "preview_session",
+                    mode: "preview"
+                };
+                savePiSession(piUser);
                 updatePiUI();
-                showToast(currentLang === "ar" ? `مرحباً ${piUser.username}` : `Welcome, ${piUser.username}`);
+                showToast(
+                    currentLang === "ar"
+                        ? "تم تسجيل الدخول في وضع المعاينة (افتح داخل Pi Browser للربط الفعلي)"
+                        : "Signed in (Preview mode — open in Pi Browser for live Pi auth)"
+                );
             } catch (err) {
                 showToast(currentLang === "ar" ? "تعذر إتمام تسجيل الدخول عبر Pi" : "Pi sign-in cancelled or failed");
+            } finally {
+                isPiAuthenticating = false;
+                if (loginBtn) {
+                    loginBtn.disabled = false;
+                    loginBtn.removeAttribute("aria-busy");
+                }
+                updatePiUI();
             }
         }
 
         function handlePiSignOut() {
             piUser = null;
+            savePiSession(null);
             updatePiUI();
             showToast(currentLang === "ar" ? "تم تسجيل الخروج" : "Signed out");
         }
 
         function updatePiUI() {
             const loginBtn = document.getElementById("piLoginBtn");
+            const logoutBtn = document.getElementById("piLogoutArrowBtn");
             const shortLabel = document.getElementById("piUserShortLabel");
             const banner = document.getElementById("piStatusBanner");
+            if (!loginBtn || !shortLabel || !banner) return;
+
+            if (isPiAuthenticating) {
+                loginBtn.classList.remove("signed-in");
+                shortLabel.textContent = currentLang === "ar" ? "جاري..." : "Pi...";
+                return;
+            }
 
             if (piUser && piUser.username) {
                 loginBtn.classList.add("signed-in");
                 shortLabel.textContent = `@${piUser.username}`;
+                loginBtn.title = currentLang === "ar" ? `متصل بـ @${piUser.username}` : `Connected as @${piUser.username}`;
+                if (logoutBtn) {
+                    logoutBtn.style.opacity = "1";
+                }
                 banner.style.display = "block";
-                banner.textContent = currentLang === "ar"
-                    ? `متصل بحساب Pi: @${piUser.username}`
-                    : `Connected Pi Account: @${piUser.username}`;
+                banner.textContent = piUser.mode === "preview"
+                    ? (currentLang === "ar"
+                        ? `متصل بحساب المعاينة: @${piUser.username} — افتح داخل Pi Browser للربط المباشر`
+                        : `Preview Session: @${piUser.username} — Open in Pi Browser for live Pi login`)
+                    : (currentLang === "ar"
+                        ? `متصل بحساب Pi: @${piUser.username}`
+                        : `Connected Pi Account: @${piUser.username}`);
             } else {
                 loginBtn.classList.remove("signed-in");
                 shortLabel.textContent = "Pi";
+                loginBtn.title = currentLang === "ar" ? "تسجيل الدخول عبر Pi" : "Sign in with Pi";
+                if (logoutBtn) {
+                    logoutBtn.style.opacity = "0.75";
+                }
                 banner.style.display = "none";
+                banner.textContent = "";
             }
         }
 
