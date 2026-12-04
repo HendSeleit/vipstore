@@ -37,6 +37,8 @@
 
         html {
             scroll-behavior: smooth;
+            overflow-x: clip;
+            direction: ltr;
         }
 
         body {
@@ -47,7 +49,15 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            overflow-x: hidden;
+            overflow-x: clip;
+            direction: ltr;
+        }
+
+        html.scroll-locked,
+        body.scroll-locked {
+            overflow: hidden !important;
+            height: 100% !important;
+            touch-action: none;
         }
 
         /* شريط الأخبار العلوي المتحرك في سطر واحد */
@@ -59,13 +69,14 @@
             padding: 7px 0;
             position: relative;
             z-index: 60;
+            direction: ltr;
         }
 
         .top-ticker-track {
             display: inline-flex;
             align-items: center;
             gap: 28px;
-            padding-inline-start: 16px;
+            padding-left: 16px;
             animation: tickerScroll 26s linear infinite;
             font-size: 0.74rem;
             font-weight: 400;
@@ -93,14 +104,15 @@
             left: 0;
             right: 0;
             width: 100%;
-            z-index: 95;
+            z-index: 120;
             background: linear-gradient(180deg, #090a17 0%, #110f24 100%);
             background-color: #0b0c1b;
             border-bottom: 1px solid var(--border-gold);
-            box-shadow: 0 6px 20px rgba(4, 5, 12, 0.85);
+            box-shadow: 0 -28px 0 28px #090a17, 0 6px 20px rgba(4, 5, 12, 0.88);
             transform: translateZ(0);
             -webkit-transform: translateZ(0);
             isolation: isolate;
+            direction: ltr;
         }
 
         .header-top-brand-row {
@@ -149,6 +161,7 @@
             align-items: flex-end;
             justify-content: space-between;
             gap: 12px;
+            direction: ltr;
         }
 
         /* يسار شريط التحكم: القائمة المنسدلة والبحث */
@@ -157,6 +170,7 @@
             align-items: center;
             gap: 8px;
             flex-shrink: 0;
+            direction: ltr;
         }
 
         .controls-spacer {
@@ -214,6 +228,7 @@
             width: 165px;
             height: 36px;
             transition: border-color 0.2s ease, width 0.2s ease;
+            direction: ltr;
         }
 
         .search-box-wrap:focus-within {
@@ -231,6 +246,8 @@
             outline: none;
             font-family: inherit;
             min-width: 0;
+            text-align: left;
+            direction: ltr;
         }
 
         .search-clear-btn {
@@ -297,6 +314,7 @@
             gap: 8px;
             flex-shrink: 0;
             position: relative;
+            direction: ltr;
         }
 
         .lang-dropdown-wrap {
@@ -323,7 +341,8 @@
         .lang-dropdown-menu {
             position: absolute;
             top: calc(100% + 8px);
-            inset-inline-end: 0;
+            right: 0;
+            left: auto;
             background: var(--bg-modal);
             border: 1px solid var(--border-gold-strong);
             border-radius: 12px;
@@ -332,8 +351,9 @@
             display: none;
             flex-direction: column;
             gap: 3px;
-            z-index: 120;
+            z-index: 125;
             box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7);
+            direction: ltr;
         }
 
         .lang-dropdown-menu.open {
@@ -347,12 +367,13 @@
             padding: 8px 10px;
             border-radius: 8px;
             font-size: 0.84rem;
-            text-align: start;
+            text-align: left;
             cursor: pointer;
             font-family: inherit;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            direction: ltr;
         }
 
         .lang-option-btn:hover,
@@ -382,6 +403,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            direction: ltr;
         }
 
         /* حركة بصرية متواصلة داخل البنر لدعم الفيديو وتأمين الحركة حتى بدون ملف فيديو خارجي */
@@ -453,18 +475,6 @@
             }
         }
 
-        @keyframes heroMotionDrift {
-            0% {
-                transform: scale(1) translate3d(-2.5%, -1.5%, 0) rotate(0deg);
-            }
-            50% {
-                transform: scale(1.08) translate3d(2.5%, 1.5%, 0) rotate(2deg);
-            }
-            100% {
-                transform: scale(1.04) translate3d(-1.5%, 2%, 0) rotate(-1.5deg);
-            }
-        }
-
         .hero-banner-video {
             position: absolute;
             inset: 0;
@@ -500,6 +510,7 @@
             flex-direction: column;
             justify-content: space-between;
             min-height: 380px;
+            direction: ltr;
         }
 
         .hero-center-emblem {
@@ -533,6 +544,8 @@
             max-width: 560px;
             align-self: flex-start;
             margin-top: 14px;
+            text-align: left;
+            direction: ltr;
         }
 
         .hero-kicker {
@@ -541,6 +554,7 @@
             color: var(--gold-bright);
             letter-spacing: 0.8px;
             margin-bottom: 4px;
+            text-align: left;
         }
 
         .hero-desc-text {
@@ -548,12 +562,15 @@
             line-height: 1.5;
             color: #ede6d6;
             margin-bottom: 12px;
+            text-align: left;
         }
 
         .hero-cta-row {
             display: flex;
             flex-wrap: wrap;
+            justify-content: flex-start;
             gap: 10px;
+            direction: ltr;
         }
 
         .btn-gold-solid {
@@ -587,6 +604,7 @@
             margin: 0 auto;
             padding: 28px 20px 44px;
             flex: 1;
+            direction: ltr;
         }
 
         /* شريط الإحصائيات */
@@ -595,6 +613,7 @@
             grid-template-columns: repeat(4, 1fr);
             gap: 14px;
             margin-bottom: 34px;
+            direction: ltr;
         }
 
         .stat-box {
@@ -640,6 +659,7 @@
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 16px;
+            direction: ltr;
         }
 
         .category-card {
@@ -653,7 +673,8 @@
             gap: 12px;
             cursor: pointer;
             transition: all 0.22s ease;
-            text-align: start;
+            text-align: left;
+            direction: ltr;
         }
 
         .category-card:hover {
@@ -665,6 +686,7 @@
         .category-info {
             min-width: 0;
             flex: 1;
+            text-align: left;
         }
 
         .category-info h3 {
@@ -672,6 +694,7 @@
             font-size: 1.38rem;
             color: var(--gold-bright);
             margin-bottom: 4px;
+            text-align: left;
         }
 
         .category-info p {
@@ -679,6 +702,7 @@
             font-size: 0.84rem;
             line-height: 1.42;
             margin-bottom: 8px;
+            text-align: left;
         }
 
         .explore-pill {
@@ -711,6 +735,7 @@
             grid-template-columns: repeat(3, 1fr);
             gap: 16px;
             margin-top: 28px;
+            direction: ltr;
         }
 
         .assurance-card {
@@ -718,6 +743,7 @@
             border: 1px solid var(--border-gold);
             border-radius: 16px;
             padding: 20px 18px;
+            text-align: left;
         }
 
         .assurance-card h4 {
@@ -736,6 +762,7 @@
         /* عرض المنتجات المفلترة */
         .products-showcase {
             display: none;
+            direction: ltr;
         }
 
         .showcase-top {
@@ -745,6 +772,7 @@
             gap: 12px;
             margin-bottom: 18px;
             flex-wrap: wrap;
+            direction: ltr;
         }
 
         .filter-pills-row {
@@ -752,6 +780,7 @@
             flex-wrap: wrap;
             gap: 8px;
             margin-bottom: 18px;
+            direction: ltr;
         }
 
         .filter-chip {
@@ -776,6 +805,7 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 18px;
+            direction: ltr;
         }
 
         .product-card {
@@ -785,6 +815,7 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
+            text-align: left;
         }
 
         .product-img {
@@ -849,6 +880,7 @@
             border-top: 1px solid var(--border-gold);
             padding: 32px 20px 24px;
             text-align: center;
+            direction: ltr;
         }
 
         .newsletter-box {
@@ -872,6 +904,7 @@
         .newsletter-form {
             display: flex;
             gap: 8px;
+            direction: ltr;
         }
 
         .newsletter-form input {
@@ -883,6 +916,7 @@
             color: #ffffff;
             outline: none;
             font-family: inherit;
+            text-align: left;
         }
 
         .newsletter-form button {
@@ -963,8 +997,9 @@
             position: fixed;
             inset: 0;
             background: rgba(0, 0, 0, 0.75);
-            z-index: 130;
+            z-index: 160;
             display: none;
+            touch-action: none;
         }
 
         .drawer-backdrop.open {
@@ -976,14 +1011,18 @@
             top: 0;
             bottom: 0;
             width: min(350px, 88vw);
+            height: 100dvh;
             background: var(--bg-modal);
             border: 1px solid var(--border-gold-strong);
-            z-index: 140;
+            z-index: 170;
             padding: 18px;
             display: none;
             flex-direction: column;
             gap: 10px;
             overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            direction: ltr;
         }
 
         .side-drawer.left-drawer {
@@ -1026,7 +1065,7 @@
             color: #ffffff;
             padding: 10px 12px;
             border-radius: 10px;
-            text-align: start;
+            text-align: left;
             font-size: 0.88rem;
             cursor: pointer;
             font-family: inherit;
@@ -1059,11 +1098,12 @@
             position: fixed;
             inset: 0;
             background: rgba(0, 0, 0, 0.8);
-            z-index: 150;
+            z-index: 180;
             display: none;
             align-items: center;
             justify-content: center;
             padding: 16px;
+            touch-action: none;
         }
 
         .modal-overlay.open {
@@ -1078,8 +1118,11 @@
             width: 100%;
             max-height: 85vh;
             overflow-y: auto;
+            overscroll-behavior: contain;
             padding: 22px;
             position: relative;
+            text-align: left;
+            direction: ltr;
         }
 
         .toast-notice {
@@ -1094,7 +1137,7 @@
             border-radius: 12px;
             font-size: 0.85rem;
             font-weight: 700;
-            z-index: 170;
+            z-index: 190;
             display: none;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
         }
@@ -1225,30 +1268,6 @@
             }
             .hero-banner-video {
                 display: none !important;
-                visibility: hidden !important;
-                opacity: 0 !important;
-            }
-            .hero-banner-overlay {
-                display: block !important;
-                background: linear-gradient(
-                    180deg,
-                    rgba(9, 8, 6, 0.06) 0%,
-                    rgba(9, 8, 6, 0.16) 55%,
-                    rgba(9, 8, 6, 0.58) 100%
-                ) !important;
-                z-index: 2 !important;
-            }
-            .hero-content-layer {
-                display: flex !important;
-                min-height: 340px;
-                padding: 18px 14px 20px;
-                visibility: visible !important;
-                opacity: 1 !important;
-                z-index: 5 !important;
-            }
-            /* إخفاء عنصر الفيديو على الموبايل لإزالة المربعين بالاطراف وعداد 00:00 نهائياً */
-            .hero-banner-video {
-                display: none !important;
                 width: 0 !important;
                 height: 0 !important;
                 opacity: 0 !important;
@@ -1263,14 +1282,6 @@
                     rgba(10, 11, 24, 0.68) 100%
                 ) !important;
                 z-index: 3 !important;
-            }
-            .hero-content-layer {
-                display: flex !important;
-                min-height: 340px;
-                padding: 18px 14px 20px;
-                visibility: visible !important;
-                opacity: 1 !important;
-                z-index: 7 !important;
             }
             .hero-content-layer {
                 display: flex !important;
@@ -1682,12 +1693,12 @@
             <button type="button" class="close-btn" id="closeNavDrawerBtn">×</button>
         </div>
         <button type="button" class="drawer-nav-btn" data-cat="all" data-i18n="allDepartments">All Departments</button>
-        <button type="button" class="drawer-nav-btn" data-cat="clothing">Clothing</button>
-        <button type="button" class="drawer-nav-btn" data-cat="shoes">Shoes & Footwear</button>
-        <button type="button" class="drawer-nav-btn" data-cat="watches">Luxury Watches</button>
-        <button type="button" class="drawer-nav-btn" data-cat="luggage">Travel Luggage</button>
-        <button type="button" class="drawer-nav-btn" data-cat="bags">Bags & Handbags</button>
-        <button type="button" class="drawer-nav-btn" data-cat="accessories">Brand Accessories</button>
+        <button type="button" class="drawer-nav-btn" data-cat="clothing" data-cat-nav="clothing">Clothing</button>
+        <button type="button" class="drawer-nav-btn" data-cat="shoes" data-cat-nav="shoes">Shoes & Footwear</button>
+        <button type="button" class="drawer-nav-btn" data-cat="watches" data-cat-nav="watches">Luxury Watches</button>
+        <button type="button" class="drawer-nav-btn" data-cat="luggage" data-cat-nav="luggage">Travel Luggage</button>
+        <button type="button" class="drawer-nav-btn" data-cat="bags" data-cat-nav="bags">Bags & Handbags</button>
+        <button type="button" class="drawer-nav-btn" data-cat="accessories" data-cat-nav="accessories">Brand Accessories</button>
     </aside>
 
     <!-- درج السلة -->
@@ -1711,7 +1722,7 @@
     <!-- نافذة الشروط والسياسات والمعلومات -->
     <div class="modal-overlay" id="infoModal">
         <div class="modal-card">
-            <button type="button" class="close-btn" id="closeInfoModalBtn" style="position: absolute; top: 14px; inset-inline-end: 16px;">×</button>
+            <button type="button" class="close-btn" id="closeInfoModalBtn" style="position: absolute; top: 14px; right: 16px;">×</button>
             <h4 id="infoModalTitle" style="color: var(--gold-bright); font-size: 1.2rem; margin-bottom: 10px;"></h4>
             <p id="infoModalBody" style="color: var(--text-muted); line-height: 1.65; font-size: 0.9rem; white-space: pre-line;"></p>
         </div>
@@ -1721,62 +1732,286 @@
     <div class="toast-notice" id="toastNotice"></div>
 
     <script>
-        // تعريف الأقسام الستة المطلوبة
+        // تعريف الأقسام الستة المطلوبة بجميع اللغات
         const CATEGORIES = [
             {
                 id: "clothing",
-                nameEn: "Clothing",
-                nameAr: "الأزياء والملابس",
-                descEn: "Dior, Louis Vuitton, Balenciaga, Givenchy, Valentino & Balmain Master Quality apparel.",
-                descAr: "أزياء عالية الجودة من ديور، لويس فويتون، بالنسياغا، جيفنشي، فالنتينو وبالمان."
+                names: {
+                    en: "Clothing",
+                    ar: "الأزياء والملابس",
+                    fr: "Vêtements",
+                    es: "Ropa y Moda",
+                    de: "Bekleidung",
+                    zh: "奢华服饰"
+                },
+                descs: {
+                    en: "Dior, Louis Vuitton, Balenciaga, Givenchy, Valentino & Balmain Master Quality apparel.",
+                    ar: "أزياء عالية الجودة من ديور، لويس فويتون، بالنسياغا، جيفنشي، فالنتينو وبالمان.",
+                    fr: "Prêt-à-porter Master Quality Dior, Louis Vuitton, Balenciaga, Givenchy, Valentino & Balmain.",
+                    es: "Ropa Master Quality de Dior, Louis Vuitton, Balenciaga, Givenchy, Valentino y Balmain.",
+                    de: "Master-Quality-Bekleidung von Dior, Louis Vuitton, Balenciaga, Givenchy, Valentino & Balmain.",
+                    zh: "Dior、Louis Vuitton、Balenciaga、Givenchy、Valentino 与 Balmain 顶级品质服饰。"
+                }
             },
             {
                 id: "shoes",
-                nameEn: "Shoes & Footwear",
-                nameAr: "الأحذية الفاخرة",
-                descEn: "Louboutin, Dior, Balenciaga, Valentino & Versace signature sneakers and heels.",
-                descAr: "أحذية رياضية وكلاسيكية وكعوب فاخرة من لوبوتان، ديور، بالنسياغا، فالنتينو وفيرساتشي."
+                names: {
+                    en: "Shoes & Footwear",
+                    ar: "الأحذية الفاخرة",
+                    fr: "Chaussures & Souliers",
+                    es: "Zapatos y Calzado",
+                    de: "Schuhe & Footwear",
+                    zh: "奢华鞋履"
+                },
+                descs: {
+                    en: "Louboutin, Dior, Balenciaga, Valentino & Versace signature sneakers and heels.",
+                    ar: "أحذية رياضية وكلاسيكية وكعوب فاخرة من لوبوتان، ديور، بالنسياغا، فالنتينو وفيرساتشي.",
+                    fr: "Baskets et escarpins signature Louboutin, Dior, Balenciaga, Valentino & Versace.",
+                    es: "Zapatillas y tacones exclusivos de Louboutin, Dior, Balenciaga, Valentino y Versace.",
+                    de: "Exklusive Sneaker und Heels von Louboutin, Dior, Balenciaga, Valentino & Versace.",
+                    zh: "Louboutin、Dior、Balenciaga、Valentino 与 Versace 标志性运动鞋与高跟鞋。"
+                }
             },
             {
                 id: "watches",
-                nameEn: "Luxury Watches",
-                nameAr: "الساعات الفاخرة",
-                descEn: "Rolex, Audemars Piguet & Richard Mille Master Quality timepieces.",
-                descAr: "ساعات فاخرة من رولكس، أوديمار بيغيه وريتشارد ميل بمعايير Master Quality."
+                names: {
+                    en: "Luxury Watches",
+                    ar: "الساعات الفاخرة",
+                    fr: "Montres de Luxe",
+                    es: "Relojes de Lujo",
+                    de: "Luxusuhren",
+                    zh: "奢华腕表"
+                },
+                descs: {
+                    en: "Rolex, Audemars Piguet & Richard Mille Master Quality timepieces.",
+                    ar: "ساعات فاخرة من رولكس، أوديمار بيغيه وريتشارد ميل بمعايير Master Quality.",
+                    fr: "Garde-temps Master Quality Rolex, Audemars Piguet & Richard Mille.",
+                    es: "Relojes Master Quality de Rolex, Audemars Piguet y Richard Mille.",
+                    de: "Master-Quality-Zeitmesser von Rolex, Audemars Piguet & Richard Mille.",
+                    zh: "劳力士、爱彼与理查德米勒 Master Quality 精密腕表。"
+                }
             },
             {
                 id: "luggage",
-                nameEn: "Travel Luggage",
-                nameAr: "حقائب السفر",
-                descEn: "Louis Vuitton & Rimowa-style luxury rolling trunks and travel duffels.",
-                descAr: "حقائب سفر بعجلات وحقائب رحلات فاخرة بأسلوب لويس فويتون وريموا."
+                names: {
+                    en: "Travel Luggage",
+                    ar: "حقائب السفر",
+                    fr: "Bagages de Voyage",
+                    es: "Equipaje de Viaje",
+                    de: "Reisegepäck",
+                    zh: "旅行箱包"
+                },
+                descs: {
+                    en: "Louis Vuitton & Rimowa-style luxury rolling trunks and travel duffels.",
+                    ar: "حقائب سفر بعجلات وحقائب رحلات فاخرة بأسلوب لويس فويتون وريموا.",
+                    fr: "Malles à roulettes et sacs de voyage de luxe style Louis Vuitton & Rimowa.",
+                    es: "Maletas con ruedas y bolsos de viaje de lujo estilo Louis Vuitton y Rimowa.",
+                    de: "Luxuriöse Rollkoffer und Reisetaschen im Stil von Louis Vuitton & Rimowa.",
+                    zh: "Louis Vuitton 与 Rimowa 风格奢华拉杆箱及旅行袋。"
+                }
             },
             {
                 id: "bags",
-                nameEn: "Bags & Handbags",
-                nameAr: "الحقائب اليدوية",
-                descEn: "Dior, Louis Vuitton, Balenciaga, Givenchy & Valentino handbags and totes.",
-                descAr: "حقائب يد وحقائب كتف راقية من ديور، لويس فويتون، بالنسياغا، جيفنشي وفيرساتشي."
+                names: {
+                    en: "Bags & Handbags",
+                    ar: "الحقائب اليدوية",
+                    fr: "Sacs & Maroquinerie",
+                    es: "Bolsos y Carteras",
+                    de: "Taschen & Handtaschen",
+                    zh: "精品手袋"
+                },
+                descs: {
+                    en: "Dior, Louis Vuitton, Balenciaga, Givenchy & Valentino handbags and totes.",
+                    ar: "حقائب يد وحقائب كتف راقية من ديور، لويس فويتون، بالنسياغا، جيفنشي وفيرساتشي.",
+                    fr: "Sacs à main et cabas Dior, Louis Vuitton, Balenciaga, Givenchy & Valentino.",
+                    es: "Bolsos de mano y totes de Dior, Louis Vuitton, Balenciaga, Givenchy y Valentino.",
+                    de: "Handtaschen und Shopper von Dior, Louis Vuitton, Balenciaga, Givenchy & Valentino.",
+                    zh: "Dior、Louis Vuitton、Balenciaga、Givenchy 与 Valentino 精品手袋及托特包。"
+                }
             },
             {
                 id: "accessories",
-                nameEn: "Brand Accessories",
-                nameAr: "إكسسوارات الماركات",
-                descEn: "Belts, scarves, caps, sunglasses & jewelry from all 11 luxury maisons.",
-                descAr: "أحزمة، أوشحة، قبعات، نظارات شمسية ومجوهرات من أبرز دور الأزياء العالمية."
+                names: {
+                    en: "Brand Accessories",
+                    ar: "إكسسوارات الماركات",
+                    fr: "Accessoires de Marque",
+                    es: "Accesorios de Marca",
+                    de: "Marken-Accessoires",
+                    zh: "品牌配饰"
+                },
+                descs: {
+                    en: "Belts, scarves, caps, sunglasses & jewelry from all 11 luxury maisons.",
+                    ar: "أحزمة، أوشحة، قبعات، نظارات شمسية ومجوهرات من أبرز دور الأزياء العالمية.",
+                    fr: "Ceintures, foulards, casquettes, lunettes et bijoux des 11 maisons de luxe.",
+                    es: "Cinturones, bufandas, gorras, gafas de sol y joyería de las 11 casas de lujo.",
+                    de: "Gürtel, Schals, Caps, Sonnenbrillen & Schmuck aller 11 Luxushäuser.",
+                    zh: "涵盖 11 大奢华品牌的腰带、丝巾、帽饰、太阳镜与珠宝配饰。"
+                }
             }
         ];
+
+        function getCatName(cat) {
+            if (!cat) return "";
+            return (cat.names && cat.names[currentLang]) || (cat.names && cat.names.en) || "";
+        }
+
+        function getCatDesc(cat) {
+            if (!cat) return "";
+            return (cat.descs && cat.descs[currentLang]) || (cat.descs && cat.descs.en) || "";
+        }
 
         const BRANDS = ["Dior", "Louis Vuitton", "Balenciaga", "Givenchy", "Valentino", "Balmain", "Louboutin", "Versace", "Rolex", "Audemars Piguet", "Richard Mille"];
 
         const PRODUCTS = [
-            { id: "p1", cat: "clothing", brand: "Dior", nameEn: "Dior Oblique Atelier Jacket", nameAr: "جاكيت ديور أوبليك الفاخر", descEn: "Master Quality woven jacquard jacket with tailored fit.", descAr: "جاكيت جاكار عالي الجودة بقصة متقنة.", pricePi: 145, img: "https://placehold.co/400x280/15120c/f2c96b?text=Clothing" },
-            { id: "p2", cat: "shoes", brand: "Balenciaga", nameEn: "Balenciaga Runner Master Edition", nameAr: "حذاء بالنسياغا رنر إصدار خاص", descEn: "Multi-panel sculpted sole with breathable mesh and leather.", descAr: "نعل منحوت متعدد الطبقات مع خامات جلدية وشبكية متينة.", pricePi: 110, img: "https://placehold.co/400x280/15120c/f2c96b?text=Footwear" },
-            { id: "p3", cat: "watches", brand: "Rolex", nameEn: "Rolex Oyster Perpetual Chronometer", nameAr: "ساعة رولكس أويستر كرونومتر", descEn: "904L steel finish with precision automatic movement.", descAr: "لمسات فولاذية راقية مع حركة ميكانيكية دقيقة.", pricePi: 320, img: "https://placehold.co/400x280/15120c/f2c96b?text=Watches" },
-            { id: "p4", cat: "luggage", brand: "Louis Vuitton", nameEn: "LV Horizon Rolling Trunk 55", nameAr: "حقيبة سفر هوريزون بعجلات 55", descEn: "Cabin-sized rolling trunk with retractable handle.", descAr: "حقيبة سفر بعجلات بمقاس المقصورة مع ذراع سحب متين.", pricePi: 260, img: "https://placehold.co/400x280/15120c/f2c96b?text=Luggage" },
-            { id: "p5", cat: "bags", brand: "Louis Vuitton", nameEn: "LV Capucines Mini Handbag", nameAr: "حقيبة كابوسين ميني الفاخرة", descEn: "Full-grain leather structured handbag with signature clasp.", descAr: "حقيبة جلدية متماسكة بقفل مميز وتفاصيل دقيقة.", pricePi: 195, img: "https://placehold.co/400x280/15120c/f2c96b?text=Handbags" },
-            { id: "p6", cat: "accessories", brand: "Valentino", nameEn: "Valentino Reversible Leather Belt", nameAr: "حزام فالنتينو جلدي وجهين", descEn: "Reversible calfskin belt with brushed gold buckle.", descAr: "حزام جلدي وجهين بإبزيم ذهبي مصقول.", pricePi: 75, img: "https://placehold.co/400x280/15120c/f2c96b?text=Accessories" }
+            {
+                id: "p1",
+                cat: "clothing",
+                brand: "Dior",
+                names: {
+                    en: "Dior Oblique Atelier Jacket",
+                    ar: "جاكيت ديور أوبليك الفاخر",
+                    fr: "Veste Atelier Dior Oblique",
+                    es: "Chaqueta Dior Oblique Atelier",
+                    de: "Dior Oblique Atelier Jacke",
+                    zh: "Dior Oblique 工坊提花夹克"
+                },
+                descs: {
+                    en: "Master Quality woven jacquard jacket with tailored fit.",
+                    ar: "جاكيت جاكار عالي الجودة بقصة متقنة وتفاصيل فاخرة.",
+                    fr: "Veste en jacquard tissé Master Quality à coupe ajustée.",
+                    es: "Chaqueta de jacquard tejido Master Quality con corte entallado.",
+                    de: "Gewebte Master-Quality-Jacquardjacke mit maßgeschneiderter Passform.",
+                    zh: "Master Quality 精织提花夹克，剪裁利落考究。"
+                },
+                pricePi: 145,
+                img: "https://placehold.co/400x280/15120c/f2c96b?text=Clothing"
+            },
+            {
+                id: "p2",
+                cat: "shoes",
+                brand: "Balenciaga",
+                names: {
+                    en: "Balenciaga Runner Master Edition",
+                    ar: "حذاء بالنسياغا رنر إصدار خاص",
+                    fr: "Balenciaga Runner Édition Master",
+                    es: "Balenciaga Runner Edición Master",
+                    de: "Balenciaga Runner Master Edition",
+                    zh: "Balenciaga Runner 大师版运动鞋"
+                },
+                descs: {
+                    en: "Multi-panel sculpted sole with breathable mesh and leather.",
+                    ar: "نعل منحوت متعدد الطبقات مع خامات جلدية وشبكية متينة.",
+                    fr: "Semelle sculptée multi-panneaux avec maille respirante et cuir.",
+                    es: "Suela esculpida multipanel con malla transpirable y cuero.",
+                    de: "Mehrteilige geformte Sohle mit atmungsaktivem Mesh und Leder.",
+                    zh: "多片式立体雕塑鞋底，搭配透气网布与优质皮革。"
+                },
+                pricePi: 110,
+                img: "https://placehold.co/400x280/15120c/f2c96b?text=Footwear"
+            },
+            {
+                id: "p3",
+                cat: "watches",
+                brand: "Rolex",
+                names: {
+                    en: "Rolex Oyster Perpetual Chronometer",
+                    ar: "ساعة رولكس أويستر كرونومتر",
+                    fr: "Chronomètre Rolex Oyster Perpetual",
+                    es: "Cronómetro Rolex Oyster Perpetual",
+                    de: "Rolex Oyster Perpetual Chronometer",
+                    zh: "劳力士蚝式恒动天文台腕表"
+                },
+                descs: {
+                    en: "904L steel finish with precision automatic movement.",
+                    ar: "لمسات فولاذية راقية 904L مع حركة ميكانيكية أوتوماتيكية دقيقة.",
+                    fr: "Finition acier 904L avec mouvement automatique de précision.",
+                    es: "Acabado en acero 904L con movimiento automático de precisión.",
+                    de: "904L-Stahlfinish mit präzisem Automatikwerk.",
+                    zh: "904L 精钢表壳搭配精密自动上链机械机芯。"
+                },
+                pricePi: 320,
+                img: "https://placehold.co/400x280/15120c/f2c96b?text=Watches"
+            },
+            {
+                id: "p4",
+                cat: "luggage",
+                brand: "Louis Vuitton",
+                names: {
+                    en: "LV Horizon Rolling Trunk 55",
+                    ar: "حقيبة سفر هوريزون بعجلات 55",
+                    fr: "Valise à Roulettes LV Horizon 55",
+                    es: "Maleta con Ruedas LV Horizon 55",
+                    de: "LV Horizon Rollkoffer 55",
+                    zh: "LV Horizon 55 奢华四轮登机箱"
+                },
+                descs: {
+                    en: "Cabin-sized rolling trunk with retractable handle.",
+                    ar: "حقيبة سفر بعجلات بمقاس المقصورة مع ذراع سحب متين.",
+                    fr: "Valise cabine à roulettes avec poignée télescopique.",
+                    es: "Maleta de cabina con ruedas y asa retráctil.",
+                    de: "Kabinen-Rollkoffer mit ausziehbarem Teleskopgriff.",
+                    zh: "符合登机尺寸的四轮旅行箱，配备隐藏式伸缩拉杆。"
+                },
+                pricePi: 260,
+                img: "https://placehold.co/400x280/15120c/f2c96b?text=Luggage"
+            },
+            {
+                id: "p5",
+                cat: "bags",
+                brand: "Louis Vuitton",
+                names: {
+                    en: "LV Capucines Mini Handbag",
+                    ar: "حقيبة كابوسين ميني الفاخرة",
+                    fr: "Sac à Main LV Capucines Mini",
+                    es: "Bolso de Mano LV Capucines Mini",
+                    de: "LV Capucines Mini Handtasche",
+                    zh: "LV Capucines 迷你精品手袋"
+                },
+                descs: {
+                    en: "Full-grain leather structured handbag with signature clasp.",
+                    ar: "حقيبة جلدية متماسكة بقفل مميز وتفاصيل دقيقة.",
+                    fr: "Sac structuré en cuir pleine fleur avec fermoir signature.",
+                    es: "Bolso estructurado de piel plena flor con cierre distintivo.",
+                    de: "Strukturierte Handtasche aus Vollnarbenleder mit markantem Verschluss.",
+                    zh: "全粒面头层牛皮挺括包身，配以标志性金属锁扣。"
+                },
+                pricePi: 195,
+                img: "https://placehold.co/400x280/15120c/f2c96b?text=Handbags"
+            },
+            {
+                id: "p6",
+                cat: "accessories",
+                brand: "Valentino",
+                names: {
+                    en: "Valentino Reversible Leather Belt",
+                    ar: "حزام فالنتينو جلدي وجهين",
+                    fr: "Ceinture Réversible en Cuir Valentino",
+                    es: "Cinturón Reversible de Piel Valentino",
+                    de: "Valentino Wendegürtel aus Leder",
+                    zh: "Valentino 双面小牛皮奢华腰带"
+                },
+                descs: {
+                    en: "Reversible calfskin belt with brushed gold buckle.",
+                    ar: "حزام جلدي وجهين بإبزيم ذهبي مصقول.",
+                    fr: "Ceinture réversible en cuir de veau avec boucle dorée brossée.",
+                    es: "Cinturón reversible de piel de becerro con hebilla dorada cepillada.",
+                    de: "Wendegürtel aus Kalbsleder mit gebürsteter Goldschnalle.",
+                    zh: "双面可用小牛皮腰带，搭配拉丝金色品牌扣头。"
+                },
+                pricePi: 75,
+                img: "https://placehold.co/400x280/15120c/f2c96b?text=Accessories"
+            }
         ];
+
+        function getProdName(prod) {
+            if (!prod) return "";
+            return (prod.names && prod.names[currentLang]) || (prod.names && prod.names.en) || "";
+        }
+
+        function getProdDesc(prod) {
+            if (!prod) return "";
+            return (prod.descs && prod.descs[currentLang]) || (prod.descs && prod.descs.en) || "";
+        }
 
         const UI_TEXT = {
             en: {
@@ -1792,6 +2027,9 @@
                 categoriesTitle: "Signature Departments",
                 categoriesSubtitle: "Curated Master Quality collections across luxury maisons",
                 explore: "Explore",
+                allMaisons: "All Maisons",
+                searchLabel: "Search:",
+                noMatchingItems: "No matching items found.",
                 assurance1Title: "Original Factory Source",
                 assurance1Desc: "Every piece is crafted to Master Quality standards from the exact manufacturing facilities producing for these global luxury houses.",
                 assurance2Title: "9–12 Days Global Dispatch",
@@ -1828,13 +2066,16 @@
                 categoriesTitle: "الأقسام الرئيسية",
                 categoriesSubtitle: "مجموعات منتقاة بعناية عبر أشهر دور الأزياء",
                 explore: "استكشف",
+                allMaisons: "جميع الماركات",
+                searchLabel: "بحث:",
+                noMatchingItems: "لا توجد منتجات مطابقة.",
                 assurance1Title: "مصدر المصنع الأصلي",
                 assurance1Desc: "تُصنع كل قطعة وفق معايير Master Quality من نفس خطوط الإنتاج التي تزود الدور العالمية.",
                 assurance2Title: "شحن عالمي خلال ٩–١٢ يوماً",
                 assurance2Desc: "بعد تأكيد الدفع يخضع طلبك لفحص جودة خاص ويصل خلال ٩ إلى ١٢ يوماً حول العالم.",
                 assurance3Title: "حماية الإرجاع خلال ٧ أيام",
                 assurance3Desc: "راحة بال كاملة مع سياسة إرجاع لمدة ٧ أيام في حال وجود أي عيب أو مشكلة في المنتج المستلم.",
-                backHome: "العودة للواجهة ←",
+                backHome: "← العودة للواجهة",
                 addToCart: "أضف للسلة",
                 newsletterTitle: "نشرة كبار الشخصيات VIP",
                 newsletterDesc: "احصل على دعوات خاصة وإصدارات محدودة وعروض Pi.",
@@ -1864,6 +2105,9 @@
                 categoriesTitle: "Départements Signature",
                 categoriesSubtitle: "Collections sélectionnées Master Quality",
                 explore: "Explorer",
+                allMaisons: "Toutes les Maisons",
+                searchLabel: "Recherche :",
+                noMatchingItems: "Aucun article correspondant trouvé.",
                 assurance1Title: "Source Usine d'Origine",
                 assurance1Desc: "Chaque pièce respecte les standards Master Quality des ateliers partenaires internationaux.",
                 assurance2Title: "Expédition Mondiale 9–12 Jours",
@@ -1900,6 +2144,9 @@
                 categoriesTitle: "Departamentos Destacados",
                 categoriesSubtitle: "Selecciones Master Quality de las mejores casas",
                 explore: "Explorar",
+                allMaisons: "Todas las Casas",
+                searchLabel: "Buscar:",
+                noMatchingItems: "No se encontraron artículos coincidentes.",
                 assurance1Title: "Origen Directo de Fábrica",
                 assurance1Desc: "Cada pieza cumple estándares Master Quality en fábricas asociadas de prestigio.",
                 assurance2Title: "Envío Global en 9–12 Días",
@@ -1936,6 +2183,9 @@
                 categoriesTitle: "Ausgewählte Abteilungen",
                 categoriesSubtitle: "Master Quality Kollektionen führender Häuser",
                 explore: "Entdecken",
+                allMaisons: "Alle Marken",
+                searchLabel: "Suche:",
+                noMatchingItems: "Keine passenden Artikel gefunden.",
                 assurance1Title: "Direkte Manufakturquelle",
                 assurance1Desc: "Jedes Stück erfüllt Master-Quality-Standards aus erfahrenen Partnerbetrieben.",
                 assurance2Title: "Weltweiter Versand in 9–12 Tagen",
@@ -1972,6 +2222,9 @@
                 categoriesTitle: "核心甄选部门",
                 categoriesSubtitle: "各大奢华品牌 Master Quality 精选系列",
                 explore: "探索",
+                allMaisons: "全部品牌",
+                searchLabel: "搜索：",
+                noMatchingItems: "未找到匹配的商品。",
                 assurance1Title: "原厂直供品质",
                 assurance1Desc: "每件单品均按照 Master Quality 标准由专业合作工厂精制而成。",
                 assurance2Title: "9–12 天全球发货",
@@ -2046,10 +2299,22 @@
             return pack[key] || UI_TEXT.en[key] || key;
         }
 
+        function updateNavDrawerLabels() {
+            document.querySelectorAll("#navDrawer [data-cat-nav]").forEach(btn => {
+                const catId = btn.getAttribute("data-cat-nav");
+                const catObj = CATEGORIES.find(c => c.id === catId);
+                if (catObj) {
+                    btn.textContent = getCatName(catObj);
+                }
+            });
+        }
+
         function setLanguage(lang) {
             currentLang = UI_TEXT[lang] ? lang : "en";
             document.documentElement.lang = currentLang;
-            document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+            // تثبيت اتجاه التخطيط العام LTR لكل اللغات حتى تظل جميع الأماكن والاتجاهات ثابتة
+            document.documentElement.dir = "ltr";
+            document.body.dir = "ltr";
             document.getElementById("currentLangCode").textContent = currentLang.toUpperCase();
 
             document.querySelectorAll(".lang-option-btn").forEach(btn => {
@@ -2066,6 +2331,7 @@
                 el.placeholder = t(k);
             });
 
+            updateNavDrawerLabels();
             updatePiUI();
             renderCategories();
             renderSitemap();
@@ -2092,7 +2358,7 @@
             }
         }
 
-        // تكامل تسجيل الدخول والدفع عبر شبكة Pi مطابق تماماً لتطبيق Luxury Deals Store
+        // تكامل تسجيل الدخول والدفع عبر شبكة Pi
         function initPiSdk() {
             if (window.Pi && typeof window.Pi.init === "function") {
                 try {
@@ -2196,14 +2462,15 @@
                 card.type = "button";
                 card.className = "category-card";
                 card.setAttribute("data-cat-id", cat.id);
-                const title = cat.nameEn;
-                const desc = cat.descEn;
+                const title = getCatName(cat);
+                const desc = getCatDesc(cat);
+                const exploreTxt = t("explore");
 
                 card.innerHTML = `
                     <div class="category-info">
                         <h3>${title}</h3>
                         <p>${desc}</p>
-                        <span class="explore-pill">Explore</span>
+                        <span class="explore-pill">${exploreTxt}</span>
                     </div>
                     <div class="category-icon-box">${getCategoryIconSvg(cat.id)}</div>
                 `;
@@ -2220,7 +2487,7 @@
             const allChip = document.createElement("button");
             allChip.type = "button";
             allChip.className = "filter-chip" + (activeBrand === "all" ? " active" : "");
-            allChip.textContent = currentLang === "ar" ? "الكل" : "All Maisons";
+            allChip.textContent = t("allMaisons");
             allChip.addEventListener("click", () => {
                 activeBrand = "all";
                 renderFilteredProducts();
@@ -2248,9 +2515,9 @@
 
             const catObj = CATEGORIES.find(c => c.id === activeCat);
             if (q) {
-                titleEl.textContent = currentLang === "ar" ? `بحث: "${q}"` : `Search: "${q}"`;
+                titleEl.textContent = `${t("searchLabel")} "${q}"`;
             } else if (catObj) {
-                titleEl.textContent = currentLang === "ar" ? catObj.nameAr : catObj.nameEn;
+                titleEl.textContent = getCatName(catObj);
             } else {
                 titleEl.textContent = t("allDepartments");
             }
@@ -2258,29 +2525,32 @@
             const matches = PRODUCTS.filter(item => {
                 const okCat = activeCat === "all" || item.cat === activeCat;
                 const okBrand = activeBrand === "all" || item.brand.toLowerCase() === activeBrand.toLowerCase();
+                const allNames = Object.values(item.names || {}).join(" ").toLowerCase();
+                const allDescs = Object.values(item.descs || {}).join(" ").toLowerCase();
                 const okQuery = !q ||
-                    item.nameEn.toLowerCase().includes(q) ||
-                    item.nameAr.includes(q) ||
-                    item.brand.toLowerCase().includes(q) ||
-                    item.descEn.toLowerCase().includes(q);
+                    allNames.includes(q) ||
+                    allDescs.includes(q) ||
+                    item.brand.toLowerCase().includes(q);
                 return okCat && okBrand && okQuery;
             });
 
             grid.innerHTML = "";
             if (matches.length === 0) {
-                grid.innerHTML = `<p style="color: var(--text-muted);">${currentLang === "ar" ? "لا توجد منتجات مطابقة." : "No matching items found."}</p>`;
+                grid.innerHTML = `<p style="color: var(--text-muted);">${t("noMatchingItems")}</p>`;
                 return;
             }
 
             matches.forEach(prod => {
                 const card = document.createElement("div");
                 card.className = "product-card";
+                const pName = getProdName(prod);
+                const pDesc = getProdDesc(prod);
                 card.innerHTML = `
-                    <img src="${prod.img}" alt="${prod.nameEn}" class="product-img" onerror="this.src='https://placehold.co/400x280/15120c/f2c96b?text=VIP+STORE'">
+                    <img src="${prod.img}" alt="${pName}" class="product-img" onerror="this.src='https://placehold.co/400x280/15120c/f2c96b?text=VIP+STORE'">
                     <div class="product-body">
                         <div>
-                            <div class="product-title">${currentLang === "ar" ? prod.nameAr : prod.nameEn}</div>
-                            <div class="product-desc">${currentLang === "ar" ? prod.descAr : prod.descEn}</div>
+                            <div class="product-title">${pName}</div>
+                            <div class="product-desc">${pDesc}</div>
                         </div>
                         <div class="product-footer">
                             <span class="product-price">${prod.pricePi.toFixed(2)} π</span>
@@ -2318,7 +2588,7 @@
                 const btn = document.createElement("button");
                 btn.type = "button";
                 btn.className = "sitemap-chip";
-                btn.textContent = currentLang === "ar" ? cat.nameAr : cat.nameEn;
+                btn.textContent = getCatName(cat);
                 btn.addEventListener("click", () => {
                     document.getElementById("sitemapPanel").classList.remove("open");
                     openShowcase(cat.id, "all");
@@ -2372,13 +2642,14 @@
                 const prod = PRODUCTS.find(p => p.id === entry.id);
                 if (!prod) return;
                 total += prod.pricePi * entry.qty;
+                const pName = getProdName(prod);
                 const row = document.createElement("div");
                 row.className = "cart-item-row";
                 row.innerHTML = `
                     <div style="display:flex;align-items:center;gap:10px;">
-                        <img src="${prod.img}" alt="${prod.nameEn}" onerror="this.src='https://placehold.co/80x80/15120c/f2c96b?text=VIP'">
+                        <img src="${prod.img}" alt="${pName}" onerror="this.src='https://placehold.co/80x80/15120c/f2c96b?text=VIP'">
                         <div>
-                            <div style="font-size:0.86rem;font-weight:700;">${currentLang === "ar" ? prod.nameAr : prod.nameEn}</div>
+                            <div style="font-size:0.86rem;font-weight:700;">${pName}</div>
                             <div style="font-size:0.78rem;color:var(--gold-bright);">${prod.pricePi} π × ${entry.qty}</div>
                         </div>
                     </div>
@@ -2390,16 +2661,28 @@
             totalEl.textContent = `${total.toFixed(2)} π`;
         }
 
+        function syncBodyScrollLock() {
+            const hasOpenDrawer =
+                document.getElementById("navDrawer").classList.contains("open") ||
+                document.getElementById("cartDrawer").classList.contains("open") ||
+                document.getElementById("infoModal").classList.contains("open");
+            document.documentElement.classList.toggle("scroll-locked", hasOpenDrawer);
+            document.body.classList.toggle("scroll-locked", hasOpenDrawer);
+        }
+
         function closeAllDrawers() {
             document.getElementById("navDrawer").classList.remove("open");
             document.getElementById("cartDrawer").classList.remove("open");
             document.getElementById("drawerBackdrop").classList.remove("open");
+            syncBodyScrollLock();
         }
 
         function openDrawer(id) {
             closeAllDrawers();
+            document.getElementById("langDropdownMenu").classList.remove("open");
             document.getElementById(id).classList.add("open");
             document.getElementById("drawerBackdrop").classList.add("open");
+            syncBodyScrollLock();
         }
 
         function openPolicyModal(key) {
@@ -2409,10 +2692,12 @@
             document.getElementById("infoModalTitle").textContent = currentLang === "ar" ? p.titleAr : p.titleEn;
             document.getElementById("infoModalBody").textContent = currentLang === "ar" ? p.bodyAr : p.bodyEn;
             document.getElementById("infoModal").classList.add("open");
+            syncBodyScrollLock();
         }
 
         window.addEventListener("DOMContentLoaded", () => {
             initPiSdk();
+            updateNavDrawerLabels();
             renderCategories();
             renderSitemap();
             renderCart();
@@ -2466,7 +2751,6 @@
                 let height = 0;
                 let frameTick = 0;
 
-                // نجوم لامعة صغيرة بحركات غير منتظمة ناعمة وهادئة وبطيئة
                 const twinklingStars = Array.from({ length: 76 }, (_, idx) => ({
                     xRatio: ((idx * 43 + 17) % 100) / 100,
                     yRatio: ((idx * 67 + 29) % 100) / 100,
@@ -2501,7 +2785,6 @@
                     }
                     ctx.clearRect(0, 0, width, height);
 
-                    // رسم النجوم اللامعة الصغيرة بحركة غير منتظمة ناعمة وهادئة وبطيئة بدون موجات
                     twinklingStars.forEach(star => {
                         const organicX = Math.sin(frameTick * star.freqX + star.phase) * star.ampX +
                             Math.cos(frameTick * star.freqX * 0.45 - star.phase) * (star.ampX * 0.45);
@@ -2522,7 +2805,6 @@
                         ctx.fillStyle = `rgba(250, 224, 152, ${alpha})`;
                         ctx.fill();
 
-                        // وميض نجمي خفيف للنجوم الصغيرة
                         if (star.hasSparkleCross && shimmerWave > 0.5) {
                             const rayLen = star.radius * (2.4 + shimmerWave * 1.9);
                             const rayAlpha = ((shimmerWave - 0.5) * 1.5).toFixed(3);
@@ -2608,6 +2890,15 @@
             document.getElementById("closeCartDrawerBtn").addEventListener("click", closeAllDrawers);
             document.getElementById("drawerBackdrop").addEventListener("click", closeAllDrawers);
 
+            // منع تمرير الصفحة الخلفية عند السحب باللمس أو عجلة الماوس أثناء فتح القائمة الجانبية أو السلة
+            document.getElementById("drawerBackdrop").addEventListener("touchmove", (e) => {
+                e.preventDefault();
+            }, { passive: false });
+
+            document.getElementById("drawerBackdrop").addEventListener("wheel", (e) => {
+                e.preventDefault();
+            }, { passive: false });
+
             document.querySelectorAll("#navDrawer .drawer-nav-btn").forEach(btn => {
                 btn.addEventListener("click", () => {
                     const cat = btn.getAttribute("data-cat");
@@ -2636,11 +2927,13 @@
 
             document.getElementById("closeInfoModalBtn").addEventListener("click", () => {
                 document.getElementById("infoModal").classList.remove("open");
+                syncBodyScrollLock();
             });
 
             document.getElementById("infoModal").addEventListener("click", (e) => {
                 if (e.target.id === "infoModal") {
                     e.currentTarget.classList.remove("open");
+                    syncBodyScrollLock();
                 }
             });
 
