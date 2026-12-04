@@ -12,20 +12,21 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 
     <style>
-        /* متغيرات الألوان والحدود الخاصة بـ VIP STORE */
+        /* متغيرات الألوان والحدود الخاصة بـ VIP STORE (كحلي + أرجواني ملكي هادئ + ذهبي راقي) */
         :root {
-            --bg-dark: #090806;
-            --bg-deep: #050403;
-            --bg-card: #15120c;
-            --bg-card-hover: #1e1910;
-            --bg-modal: #120f0a;
+            --bg-dark: #0a0b16;
+            --bg-deep: #060710;
+            --bg-card: #121124;
+            --bg-card-hover: #191632;
+            --bg-modal: #110f22;
+            --plum-accent: #24183b;
             --gold: #c99b3c;
-            --gold-bright: #f2c96b;
-            --gold-soft: rgba(242, 201, 107, 0.78);
+            --gold-bright: #e8c36c;
+            --gold-soft: rgba(232, 195, 108, 0.78);
             --text-main: #ffffff;
-            --text-muted: #c9c0ad;
-            --border-gold: rgba(242, 201, 107, 0.24);
-            --border-gold-strong: rgba(242, 201, 107, 0.56);
+            --text-muted: #c4bfd6;
+            --border-gold: rgba(232, 195, 108, 0.24);
+            --border-gold-strong: rgba(232, 195, 108, 0.52);
         }
 
         * {
@@ -39,6 +40,7 @@
         }
 
         body {
+            background: radial-gradient(circle at 50% 0%, #15122b 0%, var(--bg-dark) 55%, var(--bg-deep) 100%);
             background-color: var(--bg-dark);
             color: var(--text-main);
             font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -50,7 +52,7 @@
 
         /* شريط الأخبار العلوي المتحرك في سطر واحد */
         .top-ticker-bar {
-            background: #0d0a05;
+            background: #070812;
             border-bottom: 1px solid var(--border-gold);
             overflow: hidden;
             white-space: nowrap;
@@ -88,11 +90,17 @@
         .site-header {
             position: sticky;
             top: 0;
-            z-index: 55;
-            background: rgba(11, 9, 6, 0.95);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            left: 0;
+            right: 0;
+            width: 100%;
+            z-index: 95;
+            background: linear-gradient(180deg, #090a17 0%, #110f24 100%);
+            background-color: #0b0c1b;
             border-bottom: 1px solid var(--border-gold);
+            box-shadow: 0 6px 20px rgba(4, 5, 12, 0.85);
+            transform: translateZ(0);
+            -webkit-transform: translateZ(0);
+            isolation: isolate;
         }
 
         .header-top-brand-row {
@@ -370,7 +378,7 @@
             min-height: 380px;
             overflow: hidden;
             border-bottom: 1px solid var(--border-gold);
-            background: radial-gradient(circle at 50% 35%, #2a200e 0%, #090806 85%);
+            background: radial-gradient(circle at 50% 35%, #23173a 0%, #0e1024 52%, #080914 90%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -381,9 +389,9 @@
             position: absolute;
             inset: 0;
             background:
-                radial-gradient(circle at 24% 28%, rgba(242, 201, 107, 0.24) 0%, transparent 46%),
-                radial-gradient(circle at 76% 68%, rgba(201, 155, 60, 0.22) 0%, transparent 50%),
-                linear-gradient(120deg, rgba(242, 201, 107, 0.06) 0%, rgba(12, 9, 5, 0.45) 50%, rgba(242, 201, 107, 0.12) 100%);
+                radial-gradient(circle at 24% 28%, rgba(88, 54, 138, 0.28) 0%, transparent 48%),
+                radial-gradient(circle at 76% 68%, rgba(201, 155, 60, 0.16) 0%, transparent 50%),
+                linear-gradient(125deg, rgba(22, 26, 56, 0.45) 0%, rgba(34, 21, 56, 0.5) 50%, rgba(10, 11, 24, 0.72) 100%);
             animation: heroShimmerSweep 9s ease-in-out infinite alternate;
             pointer-events: none;
             z-index: 1;
@@ -1250,9 +1258,9 @@
                 display: block !important;
                 background: linear-gradient(
                     180deg,
-                    rgba(9, 8, 6, 0.02) 0%,
-                    rgba(9, 8, 6, 0.10) 55%,
-                    rgba(9, 8, 6, 0.45) 100%
+                    rgba(10, 11, 24, 0.14) 0%,
+                    rgba(26, 18, 44, 0.24) 55%,
+                    rgba(10, 11, 24, 0.68) 100%
                 ) !important;
                 z-index: 3 !important;
             }
@@ -1508,7 +1516,7 @@
             </div>
 
             <div class="hero-bottom-left-info">
-                <div class="hero-kicker" data-i18n="heroKicker">Master Quality Luxury Houses</div>
+                <div class="hero-kicker" data-i18n="heroKicker">Premier Luxury Houses</div>
                 <p class="hero-desc-text" data-i18n="heroDesc">Authentic-grade apparel, footwear, horology, travel trunks, handbags, and accessories sourced directly from the original partner factories of the world's most prestigious maisons.</p>
                 <div class="hero-cta-row">
                     <button type="button" class="btn-gold-solid" id="exploreBtn" data-i18n="exploreCollection">Explore Collection</button>
@@ -1773,7 +1781,7 @@
         const UI_TEXT = {
             en: {
                 searchPlaceholder: "Search...",
-                heroKicker: "Master Quality Luxury Houses",
+                heroKicker: "Premier Luxury Houses",
                 heroDesc: "Authentic-grade apparel, footwear, horology, travel trunks, handbags, and accessories sourced directly from the original partner factories of the world's most prestigious maisons.",
                 exploreCollection: "Explore Collection",
                 vipMembership: "VIP Membership",
@@ -1809,7 +1817,7 @@
             },
             ar: {
                 searchPlaceholder: "بحث...",
-                heroKicker: "دور الفخامة بمعايير Master Quality",
+                heroKicker: "أرقى دور الفخامة العالمية",
                 heroDesc: "أزياء، أحذية، ساعات، حقائب سفر، حقائب يد وإكسسوارات بمستوى عالٍ مباشرة من المصانع الشريكة لأرقى الدور العالمية.",
                 exploreCollection: "استكشف المجموعة",
                 vipMembership: "عضوية VIP",
@@ -1845,7 +1853,7 @@
             },
             fr: {
                 searchPlaceholder: "Rechercher...",
-                heroKicker: "Maisons de Luxe Master Quality",
+                heroKicker: "Maisons de Luxe d'Exception",
                 heroDesc: "Prêt-à-porter, chaussures, horlogerie, malles de voyage, sacs à main et accessoires issus des ateliers partenaires.",
                 exploreCollection: "Explorer la Collection",
                 vipMembership: "Adhésion VIP",
@@ -1881,7 +1889,7 @@
             },
             es: {
                 searchPlaceholder: "Buscar...",
-                heroKicker: "Casas de Lujo Master Quality",
+                heroKicker: "Casas de Lujo Exclusivas",
                 heroDesc: "Ropa, calzado, relojería, maletas de viaje, bolsos y accesorios directos de fábricas asociadas.",
                 exploreCollection: "Explorar Colección",
                 vipMembership: "Membresía VIP",
@@ -1917,7 +1925,7 @@
             },
             de: {
                 searchPlaceholder: "Suchen...",
-                heroKicker: "Master Quality Luxushäuser",
+                heroKicker: "Exklusive Luxushäuser",
                 heroDesc: "Bekleidung, Schuhe, Uhren, Reisekoffer, Handtaschen und Accessoires direkt aus Partnermanufakturen.",
                 exploreCollection: "Kollektion Entdecken",
                 vipMembership: "VIP-Mitgliedschaft",
@@ -1953,7 +1961,7 @@
             },
             zh: {
                 searchPlaceholder: "搜索...",
-                heroKicker: "Master Quality 奢华品牌直供",
+                heroKicker: "甄选全球奢华品牌直供",
                 heroDesc: "甄选服饰、鞋履、腕表、旅行箱包、手袋及配饰，源自全球知名奢华品牌合作工厂。",
                 exploreCollection: "探索系列",
                 vipMembership: "VIP 会员",
@@ -2081,6 +2089,100 @@
                     return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V5a3 3 0 0 1 6 0v3"/></svg>`;
                 default:
                     return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15 9 22 9 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9 9 9"/></svg>`;
+            }
+        }
+
+        // تكامل تسجيل الدخول والدفع عبر شبكة Pi مطابق تماماً لتطبيق Luxury Deals Store
+        function initPiSdk() {
+            if (window.Pi && typeof window.Pi.init === "function") {
+                try {
+                    window.Pi.init({ version: "2.0", sandbox: false });
+                } catch (e) {}
+            }
+        }
+
+        async function handlePiLogin() {
+            if (!window.Pi || typeof window.Pi.authenticate !== "function") {
+                showToast(currentLang === "ar" ? "يرجى فتح التطبيق داخل متصفح Pi Browser" : "Please open inside Pi Browser");
+                return;
+            }
+            try {
+                const scopes = ["username", "payments"];
+                const auth = await window.Pi.authenticate(scopes, () => {});
+                piUser = auth.user || { username: "Pi Pioneer" };
+                updatePiUI();
+                showToast(currentLang === "ar" ? `مرحباً ${piUser.username}` : `Welcome, ${piUser.username}`);
+            } catch (err) {
+                showToast(currentLang === "ar" ? "تعذر إتمام تسجيل الدخول عبر Pi" : "Pi sign-in cancelled or failed");
+            }
+        }
+
+        function handlePiSignOut() {
+            piUser = null;
+            updatePiUI();
+            showToast(currentLang === "ar" ? "تم تسجيل الخروج" : "Signed out");
+        }
+
+        function updatePiUI() {
+            const loginBtn = document.getElementById("piLoginBtn");
+            const shortLabel = document.getElementById("piUserShortLabel");
+            const banner = document.getElementById("piStatusBanner");
+
+            if (piUser && piUser.username) {
+                loginBtn.classList.add("signed-in");
+                shortLabel.textContent = `@${piUser.username}`;
+                banner.style.display = "block";
+                banner.textContent = currentLang === "ar"
+                    ? `متصل بحساب Pi: @${piUser.username}`
+                    : `Connected Pi Account: @${piUser.username}`;
+            } else {
+                loginBtn.classList.remove("signed-in");
+                shortLabel.textContent = "Pi";
+                banner.style.display = "none";
+            }
+        }
+
+        async function handlePiCheckout() {
+            const totalPi = cart.reduce((sum, entry) => {
+                const prod = PRODUCTS.find(p => p.id === entry.id);
+                return sum + (prod ? prod.pricePi * entry.qty : 0);
+            }, 0);
+
+            if (totalPi <= 0) {
+                showToast(currentLang === "ar" ? "السلة فارغة" : "Cart is empty");
+                return;
+            }
+
+            if (!window.Pi || typeof window.Pi.createPayment !== "function") {
+                showToast(currentLang === "ar" ? "الدفع متاح داخل متصفح Pi Browser" : "Pi payments require Pi Browser");
+                return;
+            }
+
+            try {
+                await window.Pi.createPayment(
+                    {
+                        amount: Number(totalPi.toFixed(2)),
+                        memo: "VIP STORE Order",
+                        metadata: { itemsCount: cart.length }
+                    },
+                    {
+                        onReadyForServerApproval: () => {},
+                        onReadyForServerCompletion: () => {
+                            cart = [];
+                            renderCart();
+                            closeAllDrawers();
+                            showToast(currentLang === "ar" ? "تم إتمام الدفع بنجاح" : "Payment completed");
+                        },
+                        onCancel: () => {
+                            showToast(currentLang === "ar" ? "تم إلغاء الدفع" : "Payment cancelled");
+                        },
+                        onError: () => {
+                            showToast(currentLang === "ar" ? "حدث خطأ أثناء الدفع" : "Payment error");
+                        }
+                    }
+                );
+            } catch (e) {
+                showToast(currentLang === "ar" ? "تعذر بدء عملية الدفع" : "Unable to start Pi payment");
             }
         }
 
@@ -2309,84 +2411,6 @@
             document.getElementById("infoModal").classList.add("open");
         }
 
-        function initPiSdk() {
-            if (window.Pi && typeof window.Pi.init === "function") {
-                try { window.Pi.init({ version: "2.0", sandbox: false }); } catch (e) {}
-            }
-        }
-
-        async function handlePiLogin() {
-            if (!window.Pi || typeof window.Pi.authenticate !== "function") {
-                showToast(currentLang === "ar" ? "يرجى الفتح داخل Pi Browser" : "Please open inside Pi Browser");
-                return;
-            }
-            try {
-                const res = await window.Pi.authenticate(["username", "payments"], () => {});
-                piUser = res.user || { username: "Pioneer" };
-                updatePiUI();
-                showToast(currentLang === "ar" ? `مرحباً @${piUser.username}` : `Signed in as @${piUser.username}`);
-            } catch (e) {
-                showToast(currentLang === "ar" ? "تعذر تسجيل الدخول عبر Pi" : "Pi sign-in cancelled");
-            }
-        }
-
-        function handlePiLogout() {
-            piUser = null;
-            updatePiUI();
-            showToast(currentLang === "ar" ? "تم تسجيل الخروج" : "Signed out");
-        }
-
-        function updatePiUI() {
-            const loginBtn = document.getElementById("piLoginBtn");
-            const shortLabel = document.getElementById("piUserShortLabel");
-            const banner = document.getElementById("piStatusBanner");
-
-            if (piUser && piUser.username) {
-                loginBtn.classList.add("signed-in");
-                shortLabel.textContent = `@${piUser.username}`;
-                banner.style.display = "block";
-                banner.textContent = currentLang === "ar" ? `حساب Pi متصل: @${piUser.username}` : `Pi Account Connected: @${piUser.username}`;
-            } else {
-                loginBtn.classList.remove("signed-in");
-                shortLabel.textContent = "Pi";
-                banner.style.display = "none";
-            }
-        }
-
-        async function handlePiCheckout() {
-            const totalPi = cart.reduce((sum, item) => {
-                const prod = PRODUCTS.find(p => p.id === item.id);
-                return sum + (prod ? prod.pricePi * item.qty : 0);
-            }, 0);
-
-            if (totalPi <= 0) {
-                showToast(currentLang === "ar" ? "السلة فارغة" : "Your cart is empty");
-                return;
-            }
-            if (!window.Pi || typeof window.Pi.createPayment !== "function") {
-                showToast(currentLang === "ar" ? "الدفع متاح داخل Pi Browser" : "Pi payments require Pi Browser");
-                return;
-            }
-            try {
-                await window.Pi.createPayment(
-                    { amount: Number(totalPi.toFixed(2)), memo: "VIP STORE Order", metadata: { count: cart.length } },
-                    {
-                        onReadyForServerApproval: () => {},
-                        onReadyForServerCompletion: () => {
-                            cart = [];
-                            renderCart();
-                            closeAllDrawers();
-                            showToast(currentLang === "ar" ? "تم إتمام الدفع" : "Payment completed");
-                        },
-                        onCancel: () => showToast(currentLang === "ar" ? "تم الإلغاء" : "Payment cancelled"),
-                        onError: () => showToast(currentLang === "ar" ? "خطأ في الدفع" : "Payment error")
-                    }
-                );
-            } catch (e) {
-                showToast(currentLang === "ar" ? "تعذر بدء الدفع" : "Unable to start payment");
-            }
-        }
-
         window.addEventListener("DOMContentLoaded", () => {
             initPiSdk();
             renderCategories();
@@ -2594,7 +2618,7 @@
             });
 
             document.getElementById("piLoginBtn").addEventListener("click", handlePiLogin);
-            document.getElementById("piLogoutArrowBtn").addEventListener("click", handlePiLogout);
+            document.getElementById("piLogoutArrowBtn").addEventListener("click", handlePiSignOut);
             document.getElementById("checkoutPiBtn").addEventListener("click", handlePiCheckout);
 
             document.getElementById("sitemapToggleBtn").addEventListener("click", (e) => {
