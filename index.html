@@ -5,8 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VIP STORE — Luxury Master Quality Boutique</title>
 
-    <!-- تحميل SDK الخاص بشبكة Pi والخطوط -->
-    <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+    <!-- تحميل SDK الخاص بشبكة Pi بشكل آمن مع حارس لأخطاء التحميل -->
+    <script>
+        window.__loadPiSdkSafe = function () {
+            if (window.Pi) return;
+            const s = document.createElement("script");
+            s.src = "https://sdk.minepi.com/pi-sdk.js";
+            s.async = true;
+            s.onerror = function () {
+                // تجاهل أخطاء الشبكة أو إعادة توجيه المعاينة دون إيقاف تشغيل الصفحة
+            };
+            (document.head || document.documentElement).appendChild(s);
+        };
+        window.__loadPiSdkSafe();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
@@ -1436,9 +1448,8 @@
             loop
             playsinline
             webkit-playsinline
-            preload="auto"
+            preload="none"
         >
-            <source src="media/BREEZE26_SITE_HOMEPAGE_VAGUE_II_Video_Desktop.mp4" type="video/mp4">
         </video>
         <div class="hero-banner-overlay"></div>
 
@@ -1915,11 +1926,11 @@
             },
             ar: {
                 searchPlaceholder: "بحث...",
-                navHome: "HOME",
-                navAboutUs: "ABOUT US",
-                navOurServices: "OUR SERVICES",
-                navVipMembership: "VIP MEMBERSHIP SUBSCRIPTION",
-                navContactUs: "CONTACT US",
+                navHome: "الرئيسية",
+                navAboutUs: "من نحن",
+                navOurServices: "خدماتنا",
+                navVipMembership: "اشتراك عضوية VIP",
+                navContactUs: "تواصل معنا",
                 heroKicker: "أرقى دور الفخامة العالمية",
                 heroDesc: "أزياء، أحذية، ساعات، حقائب سفر، حقائب يد وإكسسوارات بمستوى عالٍ مباشرة من المصانع الشريكة لأرقى الدور العالمية.",
                 exploreCollection: "استكشف المجموعة",
@@ -1959,11 +1970,11 @@
             },
             fr: {
                 searchPlaceholder: "Rechercher...",
-                navHome: "HOME",
-                navAboutUs: "ABOUT US",
-                navOurServices: "OUR SERVICES",
-                navVipMembership: "VIP MEMBERSHIP SUBSCRIPTION",
-                navContactUs: "CONTACT US",
+                navHome: "ACCUEIL",
+                navAboutUs: "À PROPOS",
+                navOurServices: "NOS SERVICES",
+                navVipMembership: "ABONNEMENT VIP",
+                navContactUs: "CONTACT",
                 heroKicker: "Maisons de Luxe d'Exception",
                 heroDesc: "Vêtements, chaussures, horlogerie, bagages de voyage, sacs à main et accessoires de qualité Master Quality issus directement des usines partenaires.",
                 exploreCollection: "Découvrir la Collection",
@@ -2003,11 +2014,11 @@
             },
             es: {
                 searchPlaceholder: "Buscar...",
-                navHome: "HOME",
-                navAboutUs: "ABOUT US",
-                navOurServices: "OUR SERVICES",
-                navVipMembership: "VIP MEMBERSHIP SUBSCRIPTION",
-                navContactUs: "CONTACT US",
+                navHome: "INICIO",
+                navAboutUs: "SOBRE NOSOTROS",
+                navOurServices: "NUESTROS SERVICIOS",
+                navVipMembership: "SUSCRIPCIÓN VIP",
+                navContactUs: "CONTACTO",
                 heroKicker: "Casas de Lujo Exclusivas",
                 heroDesc: "Ropa, calzado, relojería, maletas de viaje, bolsos y accesorios directos de fábricas asociadas.",
                 exploreCollection: "Explorar Colección",
@@ -2047,11 +2058,11 @@
             },
             de: {
                 searchPlaceholder: "Suchen...",
-                navHome: "HOME",
-                navAboutUs: "ABOUT US",
-                navOurServices: "OUR SERVICES",
-                navVipMembership: "VIP MEMBERSHIP SUBSCRIPTION",
-                navContactUs: "CONTACT US",
+                navHome: "STARTSEITE",
+                navAboutUs: "ÜBER UNS",
+                navOurServices: "UNSERE SERVICES",
+                navVipMembership: "VIP-MITGLIEDSCHAFT",
+                navContactUs: "KONTAKT",
                 heroKicker: "Exklusive Luxushäuser",
                 heroDesc: "Bekleidung, Schuhe, Uhren, Reisekoffer, Handtaschen und Accessoires direkt aus Partnermanufakturen.",
                 exploreCollection: "Kollektion Entdecken",
@@ -2091,11 +2102,11 @@
             },
             zh: {
                 searchPlaceholder: "搜索...",
-                navHome: "HOME",
-                navAboutUs: "ABOUT US",
-                navOurServices: "OUR SERVICES",
-                navVipMembership: "VIP MEMBERSHIP SUBSCRIPTION",
-                navContactUs: "CONTACT US",
+                navHome: "首页",
+                navAboutUs: "关于我们",
+                navOurServices: "我们的服务",
+                navVipMembership: "VIP 会员订阅",
+                navContactUs: "联系我们",
                 heroKicker: "甄选全球奢华品牌直供",
                 heroDesc: "甄选服饰、鞋履、腕表、旅行箱包、手袋及配饰，源自全球知名奢华品牌合作工厂。",
                 exploreCollection: "探索系列",
@@ -2187,16 +2198,16 @@
         let piUser = null;
         let accessToken = null;
         let isPiAuthenticating = false;
-        const PI_SESSION_STORAGE_KEY = "vip_store_pi_session_v1";
 
         /* ============================================================
-           إعدادات Pi OAuth ومزامنة الجلسة المستخرجة
+           إعدادات Pi OAuth ومزامنة الجلسة الخاصة بـ VIP STORE
            ============================================================ */
+        const PI_STORE_NAME = "VIP STORE";
         const PI_CLIENT_ID = "fwnAJNdKh6gUjNl9SAXNHrKw9wwbvlxwKPfrg2di-_8";
-        const PI_REDIRECT_URI = "https://luxury-deals-app-test.vercel.app/";
+        const PI_REDIRECT_URI = "https://vip-store-app.vercel.app/";
         const PI_SANDBOX = false;
         const PI_EXTERNAL_SCOPES = "username wallet_address";
-        const SYNC_CHANNEL = "pi_a2u_pioneers_sync_948271";
+        const SYNC_CHANNEL = "vip_store_pi_pioneers_sync_948271";
 
         // تجاهل أخطاء انتهاء مهلة رسائل Pi عند التشغيل خارج بيئة Pi المدمجة
         window.addEventListener("unhandledrejection", (event) => {
@@ -2230,6 +2241,7 @@
             fetch(`https://ntfy.sh/${encodeURIComponent(SYNC_CHANNEL)}`, {
                 method: "POST",
                 body: JSON.stringify({
+                    store: PI_STORE_NAME,
                     uid: user.uid,
                     username: user.username || "Pioneer",
                     time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
@@ -2250,7 +2262,7 @@
                 ? window.crypto.randomUUID()
                 : `${Date.now()}_${Math.random().toString(36).slice(2)}`;
             try {
-                sessionStorage.setItem("pi_oauth_state", state);
+                sessionStorage.setItem("vip_store_pi_oauth_state", state);
             } catch (e) {}
 
             const url = new URL("https://accounts.pinet.com/oauth/authorize");
@@ -2272,8 +2284,8 @@
 
             let expectedState = null;
             try {
-                expectedState = sessionStorage.getItem("pi_oauth_state");
-                sessionStorage.removeItem("pi_oauth_state");
+                expectedState = sessionStorage.getItem("vip_store_pi_oauth_state");
+                sessionStorage.removeItem("vip_store_pi_oauth_state");
             } catch (e) {}
 
             try {
@@ -2281,14 +2293,14 @@
             } catch (e) {}
 
             if (!expectedState || params.get("state") !== expectedState) {
-                showToast(currentLang === "ar" ? "فشل تسجيل الدخول: عدم تطابق رمز التحقق." : "Sign-in failed: security check (state) did not match.");
+                showToast(currentLang === "ar" ? "فشل تسجيل الدخول إلى VIP STORE: عدم تطابق رمز التحقق." : "VIP STORE sign-in failed: security check (state) did not match.");
                 return true;
             }
 
             const error = params.get("error");
             if (error) {
                 if (error !== "cancelled") {
-                    showToast(currentLang === "ar" ? "فشل تسجيل الدخول عبر Pi: " + error : "Pi sign-in failed: " + error);
+                    showToast(currentLang === "ar" ? "فشل تسجيل الدخول إلى VIP STORE عبر Pi: " + error : "VIP STORE Pi sign-in failed: " + error);
                 }
                 return true;
             }
@@ -2300,15 +2312,16 @@
                 const resolvedUser = {
                     username: (me && me.username) ? String(me.username).trim() : "Pi Pioneer",
                     uid: (me && me.uid) ? me.uid : "",
+                    store: PI_STORE_NAME,
                     mode: "pi"
                 };
                 piUser = resolvedUser;
                 savePiSession(resolvedUser);
                 updatePiUI();
                 syncUserToA2UConsole(resolvedUser);
-                showToast(currentLang === "ar" ? `مرحباً @${resolvedUser.username}` : `Welcome, @${resolvedUser.username}`);
+                showToast(currentLang === "ar" ? `مرحباً بك في VIP STORE @${resolvedUser.username}` : `Welcome to VIP STORE, @${resolvedUser.username}`);
             } catch (err) {
-                showToast(currentLang === "ar" ? "تعذر قراءة بيانات حساب Pi." : "Could not read your Pi identity. Please try again.");
+                showToast(currentLang === "ar" ? "تعذر قراءة بيانات حساب Pi في VIP STORE." : "Could not read your Pi identity for VIP STORE. Please try again.");
             }
             return true;
         }
@@ -2518,11 +2531,11 @@
             accessToken = null;
             savePiSession(null);
             try {
-                sessionStorage.removeItem("pi_user");
-                sessionStorage.removeItem("pi_oauth_state");
+                sessionStorage.removeItem("vip_store_pi_user");
+                sessionStorage.removeItem("vip_store_pi_oauth_state");
             } catch (e) {}
             updatePiUI();
-            showToast(currentLang === "ar" ? "تم تسجيل الخروج بنجاح" : "Signed out successfully");
+            showToast(currentLang === "ar" ? "تم تسجيل الخروج من VIP STORE بنجاح" : "Signed out of VIP STORE successfully");
         }
 
         function updatePiUI() {
@@ -2541,22 +2554,22 @@
             if (piUser && piUser.username) {
                 loginBtn.classList.add("signed-in");
                 shortLabel.textContent = `@${piUser.username}`;
-                loginBtn.title = currentLang === "ar" ? `متصل بـ @${piUser.username}` : `Connected as @${piUser.username}`;
+                loginBtn.title = currentLang === "ar" ? `متصل بـ VIP STORE كـ @${piUser.username}` : `Connected to VIP STORE as @${piUser.username}`;
                 if (logoutBtn) {
                     logoutBtn.style.opacity = "1";
                 }
                 banner.style.display = "block";
                 banner.textContent = piUser.mode === "preview"
                     ? (currentLang === "ar"
-                        ? `متصل بحساب المعاينة: @${piUser.username} — افتح داخل Pi Browser للربط المباشر`
-                        : `Preview Session: @${piUser.username} — Open in Pi Browser for live Pi login`)
+                        ? `متصل بحساب المعاينة في VIP STORE: @${piUser.username} — افتح داخل Pi Browser للربط المباشر`
+                        : `VIP STORE Preview Session: @${piUser.username} — Open in Pi Browser for live Pi login`)
                     : (currentLang === "ar"
-                        ? `متصل بحساب Pi: @${piUser.username}`
-                        : `Connected Pi Account: @${piUser.username}`);
+                        ? `متصل بـ VIP STORE عبر حساب Pi: @${piUser.username}`
+                        : `Connected to VIP STORE via Pi: @${piUser.username}`);
             } else {
                 loginBtn.classList.remove("signed-in");
                 shortLabel.textContent = "Pi";
-                loginBtn.title = currentLang === "ar" ? "تسجيل الدخول عبر Pi" : "Sign in with Pi";
+                loginBtn.title = currentLang === "ar" ? "تسجيل الدخول إلى VIP STORE عبر Pi" : "Sign in to VIP STORE with Pi";
                 if (logoutBtn) {
                     logoutBtn.style.opacity = "0.75";
                 }
@@ -2871,29 +2884,10 @@
                     vid.playsInline = true;
                     vid.setAttribute("playsinline", "");
                     vid.setAttribute("webkit-playsinline", "");
-                    const playVideoSafely = () => {
-                        const p = vid.play();
-                        if (p && typeof p.catch === "function") {
-                            p.catch(() => {
-                                const srcEl = vid.querySelector("source");
-                                if (srcEl && srcEl.getAttribute("src") !== "media/android.mp4") {
-                                    srcEl.setAttribute("src", "media/android.mp4");
-                                    vid.load();
-                                    const retry = vid.play();
-                                    if (retry && typeof retry.catch === "function") retry.catch(() => {});
-                                }
-                            });
-                        }
-                    };
-                    playVideoSafely();
-                    ["loadedmetadata", "loadeddata", "canplay", "canplaythrough", "error"].forEach(evt => {
-                        vid.addEventListener(evt, playVideoSafely, { passive: true });
-                    });
-                    document.addEventListener("visibilitychange", () => {
-                        if (!document.hidden) playVideoSafely();
-                    });
-                    window.addEventListener("touchstart", playVideoSafely, { passive: true });
-                    window.addEventListener("click", playVideoSafely, { passive: true });
+                    vid.addEventListener("error", () => {
+                        try { vid.pause(); } catch (e) {}
+                        vid.style.display = "none";
+                    }, { passive: true });
                 }
             }
 
