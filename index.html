@@ -24,21 +24,26 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 
     <style>
-        /* متغيرات الألوان والحدود الخاصة بـ VIP STORE */
+        /* لوحة ألوان فاخرة وراقية: كحلي ملكي، أرجواني مخملي، شمبانيا هادئ، ولمسات وردية/نعناعية ناعمة */
         :root {
-            --bg-dark: #0a0b16;
-            --bg-deep: #060710;
-            --bg-card: #121124;
-            --bg-card-hover: #191632;
-            --bg-modal: #110f22;
-            --plum-accent: #24183b;
-            --gold: #c99b3c;
-            --gold-bright: #e8c36c;
-            --gold-soft: rgba(232, 195, 108, 0.78);
-            --text-main: #ffffff;
-            --text-muted: #c4bfd6;
-            --border-gold: rgba(232, 195, 108, 0.24);
-            --border-gold-strong: rgba(232, 195, 108, 0.52);
+            --bg-dark: #0a0d1c;
+            --bg-deep: #060813;
+            --bg-card: #12152c;
+            --bg-card-hover: #191d3d;
+            --bg-modal: #111329;
+            --plum-accent: #2c1b47;
+            --plum-mid: #432869;
+            --navy-mid: #172142;
+            --champagne: #dfc48d;
+            --champagne-bright: #ecd6a6;
+            --champagne-soft: rgba(223, 196, 141, 0.72);
+            --rose-mist: #d8a7b8;
+            --sage-mint: #8cc4b8;
+            --text-main: #f7f6fc;
+            --text-muted: #c2bdd9;
+            --border-subtle: rgba(176, 156, 224, 0.22);
+            --border-accent: rgba(223, 196, 141, 0.36);
+            --border-strong: rgba(216, 167, 184, 0.48);
         }
 
         * {
@@ -54,7 +59,10 @@
         }
 
         body {
-            background: radial-gradient(circle at 50% 0%, #15122b 0%, var(--bg-dark) 55%, var(--bg-deep) 100%);
+            background:
+                radial-gradient(circle at 18% 8%, rgba(67, 40, 105, 0.42) 0%, transparent 45%),
+                radial-gradient(circle at 82% 16%, rgba(30, 52, 94, 0.48) 0%, transparent 48%),
+                linear-gradient(180deg, #0d1024 0%, var(--bg-dark) 52%, var(--bg-deep) 100%);
             background-color: var(--bg-dark);
             color: var(--text-main);
             font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -78,8 +86,8 @@
             align-items: center;
             width: 100%;
             min-height: 28px;
-            background: #070812;
-            border-bottom: 1px solid var(--border-gold);
+            background: #070915;
+            border-bottom: 1px solid var(--border-subtle);
             overflow: hidden;
             white-space: nowrap;
             padding: 6px 0;
@@ -98,7 +106,7 @@
             font-size: 0.74rem;
             font-weight: 400;
             letter-spacing: 0.8px;
-            color: var(--gold-bright);
+            color: var(--champagne-bright);
         }
 
         .top-ticker-group {
@@ -107,6 +115,10 @@
             gap: 36px;
             padding-right: 36px;
             flex-shrink: 0;
+        }
+
+        .top-ticker-group span:nth-child(even) {
+            color: var(--rose-mist);
         }
 
         .top-ticker-track:hover {
@@ -130,10 +142,10 @@
             right: 0;
             width: 100%;
             z-index: 120;
-            background: linear-gradient(180deg, #090a17 0%, #110f24 100%);
-            background-color: #0b0c1b;
-            border-bottom: 1px solid var(--border-gold);
-            box-shadow: 0 6px 20px rgba(4, 5, 12, 0.88);
+            background: linear-gradient(180deg, #0b0e20 0%, #14122d 100%);
+            background-color: #0d1024;
+            border-bottom: 1px solid var(--border-subtle);
+            box-shadow: 0 6px 20px rgba(4, 5, 14, 0.85);
             isolation: isolate;
             direction: ltr;
         }
@@ -154,7 +166,7 @@
             justify-content: center;
             gap: 10px;
             text-decoration: none;
-            color: var(--gold-bright);
+            color: var(--champagne-bright);
         }
 
         .brand-header-logo {
@@ -163,7 +175,7 @@
             border-radius: 50%;
             object-fit: cover;
             flex-shrink: 0;
-            border: 1px solid var(--border-gold-strong);
+            border: 1px solid var(--border-strong);
         }
 
         .brand-title-text {
@@ -171,7 +183,7 @@
             font-size: 1.38rem;
             font-weight: 700;
             letter-spacing: 1.4px;
-            color: var(--gold-bright);
+            color: var(--champagne-bright);
             white-space: nowrap;
         }
 
@@ -201,9 +213,9 @@
         }
 
         .icon-btn {
-            background: rgba(242, 201, 107, 0.1);
-            border: 1px solid var(--border-gold);
-            color: var(--gold-bright);
+            background: rgba(145, 128, 214, 0.12);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
             width: 36px;
             height: 36px;
             border-radius: 10px;
@@ -218,16 +230,17 @@
         }
 
         .icon-btn:hover {
-            background: rgba(242, 201, 107, 0.2);
-            border-color: var(--border-gold-strong);
+            background: rgba(155, 124, 224, 0.22);
+            border-color: var(--border-strong);
+            color: var(--champagne-bright);
         }
 
         .cart-badge {
             position: absolute;
             top: -5px;
             right: -5px;
-            background: var(--gold-bright);
-            color: #120e07;
+            background: var(--rose-mist);
+            color: #130e24;
             font-size: 0.68rem;
             font-weight: 700;
             min-width: 17px;
@@ -244,7 +257,7 @@
             display: inline-flex;
             align-items: center;
             background: var(--bg-card);
-            border: 1px solid var(--border-gold);
+            border: 1px solid var(--border-subtle);
             border-radius: 10px;
             padding: 2px 8px;
             width: 165px;
@@ -254,7 +267,7 @@
         }
 
         .search-box-wrap:focus-within {
-            border-color: var(--border-gold-strong);
+            border-color: var(--border-strong);
             width: 205px;
         }
 
@@ -284,9 +297,9 @@
         }
 
         .pi-login-icon-btn {
-            background: rgba(242, 201, 107, 0.1);
-            color: var(--gold-bright);
-            border: 1px solid var(--border-gold);
+            background: linear-gradient(135deg, rgba(84, 52, 134, 0.72), rgba(35, 62, 114, 0.72));
+            color: var(--champagne-bright);
+            border: 1px solid var(--border-accent);
             border-radius: 10px;
             height: 36px;
             padding: 0 10px;
@@ -304,20 +317,20 @@
         }
 
         .pi-login-icon-btn:hover {
-            background: rgba(242, 201, 107, 0.2);
-            border-color: var(--border-gold-strong);
+            background: linear-gradient(135deg, rgba(105, 66, 166, 0.85), rgba(45, 78, 140, 0.85));
+            border-color: var(--border-strong);
         }
 
         .pi-login-icon-btn.signed-in {
-            background: rgba(242, 201, 107, 0.22);
-            color: var(--gold-bright);
-            border: 1px solid var(--border-gold-strong);
+            background: rgba(140, 196, 184, 0.16);
+            color: var(--sage-mint);
+            border: 1px solid rgba(140, 196, 184, 0.45);
         }
 
         .pi-logout-arrow-btn {
-            background: rgba(220, 68, 68, 0.14);
-            color: #ffb8b8;
-            border: 1px solid rgba(220, 68, 68, 0.38);
+            background: rgba(216, 167, 184, 0.12);
+            color: var(--rose-mist);
+            border: 1px solid rgba(216, 167, 184, 0.34);
             border-radius: 10px;
             width: 36px;
             height: 36px;
@@ -330,7 +343,7 @@
         }
 
         .pi-logout-arrow-btn:hover {
-            background: rgba(220, 68, 68, 0.26);
+            background: rgba(216, 167, 184, 0.22);
         }
 
         .controls-right {
@@ -348,9 +361,9 @@
         }
 
         .lang-switch-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-gold);
-            color: var(--gold-bright);
+            background: rgba(145, 128, 214, 0.1);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
             border-radius: 10px;
             height: 36px;
             padding: 0 10px;
@@ -364,13 +377,18 @@
             white-space: nowrap;
         }
 
+        .lang-switch-btn:hover {
+            border-color: var(--border-strong);
+            color: var(--champagne-bright);
+        }
+
         .lang-dropdown-menu {
             position: absolute;
             top: calc(100% + 8px);
             right: 0;
             left: auto;
             background: var(--bg-modal);
-            border: 1px solid var(--border-gold-strong);
+            border: 1px solid var(--border-strong);
             border-radius: 12px;
             padding: 6px;
             min-width: 155px;
@@ -404,18 +422,18 @@
 
         .lang-option-btn:hover,
         .lang-option-btn.active {
-            background: rgba(242, 201, 107, 0.16);
-            color: var(--gold-bright);
+            background: rgba(155, 124, 224, 0.2);
+            color: var(--champagne-bright);
             font-weight: 700;
         }
 
         .pi-user-banner {
-            background: rgba(242, 201, 107, 0.08);
-            border-top: 1px solid var(--border-gold);
+            background: linear-gradient(90deg, rgba(44, 27, 71, 0.55), rgba(23, 33, 66, 0.55));
+            border-top: 1px solid var(--border-subtle);
             padding: 5px 20px;
             text-align: center;
             font-size: 0.8rem;
-            color: var(--gold-bright);
+            color: var(--sage-mint);
         }
 
         /* البنر الرئيسي مع الحركة البصرية والفيديو الخلفي */
@@ -424,8 +442,8 @@
             width: 100%;
             min-height: 380px;
             overflow: hidden;
-            border-bottom: 1px solid var(--border-gold);
-            background: radial-gradient(circle at 50% 35%, #23173a 0%, #0e1024 52%, #080914 90%);
+            border-bottom: 1px solid var(--border-subtle);
+            background: radial-gradient(circle at 50% 35%, #2b1b4a 0%, #101836 52%, #080b18 90%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -436,9 +454,10 @@
             position: absolute;
             inset: 0;
             background:
-                radial-gradient(circle at 24% 28%, rgba(88, 54, 138, 0.28) 0%, transparent 48%),
-                radial-gradient(circle at 76% 68%, rgba(201, 155, 60, 0.16) 0%, transparent 50%),
-                linear-gradient(125deg, rgba(22, 26, 56, 0.45) 0%, rgba(34, 21, 56, 0.5) 50%, rgba(10, 11, 24, 0.72) 100%);
+                radial-gradient(circle at 22% 28%, rgba(118, 76, 178, 0.34) 0%, transparent 48%),
+                radial-gradient(circle at 76% 66%, rgba(140, 196, 184, 0.14) 0%, transparent 46%),
+                radial-gradient(circle at 56% 42%, rgba(216, 167, 184, 0.14) 0%, transparent 50%),
+                linear-gradient(125deg, rgba(18, 32, 68, 0.52) 0%, rgba(46, 26, 76, 0.55) 52%, rgba(9, 12, 26, 0.76) 100%);
             animation: heroShimmerSweep 9s ease-in-out infinite alternate;
             pointer-events: none;
             z-index: 1;
@@ -456,7 +475,7 @@
 
         @keyframes heroShimmerSweep {
             0% {
-                opacity: 0.75;
+                opacity: 0.78;
                 transform: scale(1);
             }
             100% {
@@ -482,9 +501,9 @@
             inset: 0;
             background: linear-gradient(
                 180deg,
-                rgba(9, 8, 6, 0.22) 0%,
-                rgba(9, 8, 6, 0.34) 55%,
-                rgba(9, 8, 6, 0.76) 100%
+                rgba(9, 12, 26, 0.24) 0%,
+                rgba(19, 14, 38, 0.36) 55%,
+                rgba(8, 10, 22, 0.78) 100%
             );
             z-index: 3;
             pointer-events: none;
@@ -517,7 +536,7 @@
             height: 96px;
             border-radius: 50%;
             object-fit: cover;
-            border: 2px solid var(--border-gold-strong);
+            border: 2px solid var(--border-strong);
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
         }
 
@@ -525,7 +544,7 @@
             font-family: 'Cinzel', serif;
             font-size: 0.74rem;
             letter-spacing: 1.4px;
-            color: var(--gold-bright);
+            color: var(--rose-mist);
             text-align: center;
             margin-top: 2px;
         }
@@ -541,7 +560,7 @@
         .hero-kicker {
             font-family: 'Cinzel', serif;
             font-size: 0.82rem;
-            color: var(--gold-bright);
+            color: var(--champagne-bright);
             letter-spacing: 0.8px;
             margin-bottom: 4px;
             text-align: left;
@@ -550,7 +569,7 @@
         .hero-desc-text {
             font-size: 0.84rem;
             line-height: 1.5;
-            color: #ede6d6;
+            color: var(--text-muted);
             margin-bottom: 12px;
             text-align: left;
         }
@@ -564,27 +583,39 @@
         }
 
         .btn-gold-solid {
-            background: linear-gradient(135deg, #c99b3c, #f2c96b);
-            color: #120e07;
-            border: none;
+            background: linear-gradient(135deg, #6e44a8, #385b9c);
+            color: #ffffff;
+            border: 1px solid var(--border-accent);
             border-radius: 10px;
             padding: 8px 15px;
             font-size: 0.82rem;
             font-weight: 700;
             cursor: pointer;
             font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .btn-gold-solid:hover {
+            filter: brightness(1.12);
+            border-color: var(--champagne-bright);
         }
 
         .btn-gold-ghost {
-            background: rgba(15, 12, 8, 0.72);
-            color: var(--gold-bright);
-            border: 1px solid var(--border-gold-strong);
+            background: rgba(16, 20, 42, 0.76);
+            color: var(--rose-mist);
+            border: 1px solid var(--border-subtle);
             border-radius: 10px;
             padding: 8px 15px;
             font-size: 0.82rem;
             font-weight: 700;
             cursor: pointer;
             font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .btn-gold-ghost:hover {
+            border-color: var(--border-strong);
+            color: var(--champagne-bright);
         }
 
         /* المحتوى الرئيسي */
@@ -606,18 +637,22 @@
         }
 
         .stat-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-gold);
+            background: linear-gradient(160deg, rgba(24, 28, 56, 0.92), rgba(29, 17, 54, 0.88));
+            border: 1px solid var(--border-subtle);
             border-radius: 14px;
             padding: 16px 12px;
             text-align: center;
         }
 
+        .stats-strip .stat-box:nth-child(1) .stat-num { color: var(--champagne-bright); }
+        .stats-strip .stat-box:nth-child(2) .stat-num { color: var(--rose-mist); }
+        .stats-strip .stat-box:nth-child(3) .stat-num { color: var(--sage-mint); }
+        .stats-strip .stat-box:nth-child(4) .stat-num { color: #c7b4f5; }
+
         .stat-num {
             font-family: 'Cinzel', serif;
             font-size: 1.45rem;
             font-weight: 700;
-            color: var(--gold-bright);
             margin-bottom: 4px;
         }
 
@@ -634,7 +669,7 @@
         .section-heading h2 {
             font-family: 'Cormorant Garamond', serif;
             font-size: 1.9rem;
-            color: var(--gold-bright);
+            color: var(--champagne-bright);
             margin-bottom: 4px;
         }
 
@@ -652,7 +687,7 @@
 
         .category-card {
             background: var(--bg-card);
-            border: 1px solid var(--border-gold);
+            border: 1px solid var(--border-subtle);
             border-radius: 16px;
             padding: 16px;
             display: flex;
@@ -667,7 +702,7 @@
 
         .category-card:hover {
             background: var(--bg-card-hover);
-            border-color: var(--border-gold-strong);
+            border-color: var(--border-strong);
             transform: translateY(-2px);
         }
 
@@ -680,7 +715,7 @@
         .category-info h3 {
             font-family: 'Cormorant Garamond', serif;
             font-size: 1.38rem;
-            color: var(--gold-bright);
+            color: var(--text-main);
             margin-bottom: 4px;
             text-align: left;
         }
@@ -697,9 +732,9 @@
             display: inline-block;
             font-size: 0.76rem;
             font-weight: 700;
-            color: var(--gold-bright);
-            background: rgba(242, 201, 107, 0.12);
-            border: 1px solid var(--border-gold);
+            color: var(--champagne-bright);
+            background: rgba(124, 86, 186, 0.2);
+            border: 1px solid var(--border-subtle);
             padding: 3px 10px;
             border-radius: 999px;
         }
@@ -708,12 +743,12 @@
             width: 54px;
             height: 54px;
             border-radius: 12px;
-            background: rgba(242, 201, 107, 0.08);
-            border: 1px solid var(--border-gold);
+            background: rgba(65, 92, 156, 0.18);
+            border: 1px solid var(--border-subtle);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--gold-bright);
+            color: var(--rose-mist);
             flex-shrink: 0;
         }
 
@@ -727,16 +762,19 @@
 
         .assurance-card {
             background: var(--bg-card);
-            border: 1px solid var(--border-gold);
+            border: 1px solid var(--border-subtle);
             border-radius: 16px;
             padding: 20px 18px;
             text-align: left;
         }
 
+        .assurance-grid .assurance-card:nth-child(1) h4 { color: var(--champagne-bright); }
+        .assurance-grid .assurance-card:nth-child(2) h4 { color: var(--sage-mint); }
+        .assurance-grid .assurance-card:nth-child(3) h4 { color: var(--rose-mist); }
+
         .assurance-card h4 {
             font-family: 'Cinzel', serif;
             font-size: 1rem;
-            color: var(--gold-bright);
             margin-bottom: 8px;
         }
 
@@ -772,7 +810,7 @@
 
         .filter-chip {
             background: var(--bg-card);
-            border: 1px solid var(--border-gold);
+            border: 1px solid var(--border-subtle);
             color: var(--text-muted);
             border-radius: 999px;
             padding: 6px 12px;
@@ -782,9 +820,9 @@
         }
 
         .filter-chip.active {
-            background: rgba(242, 201, 107, 0.18);
-            color: var(--gold-bright);
-            border-color: var(--gold-bright);
+            background: rgba(114, 78, 176, 0.28);
+            color: var(--champagne-bright);
+            border-color: var(--border-strong);
             font-weight: 700;
         }
 
@@ -797,7 +835,7 @@
 
         .product-card {
             background: var(--bg-card);
-            border: 1px solid var(--border-gold);
+            border: 1px solid var(--border-subtle);
             border-radius: 16px;
             overflow: hidden;
             display: flex;
@@ -809,7 +847,7 @@
             width: 100%;
             height: 190px;
             object-fit: cover;
-            background: #0d0a05;
+            background: #0d1024;
         }
 
         .product-body {
@@ -840,19 +878,19 @@
             justify-content: space-between;
             gap: 8px;
             padding-top: 10px;
-            border-top: 1px solid rgba(242, 201, 107, 0.14);
+            border-top: 1px solid var(--border-subtle);
         }
 
         .product-price {
             font-weight: 700;
-            color: var(--gold-bright);
+            color: var(--champagne-bright);
             font-size: 0.96rem;
         }
 
         .add-cart-btn {
-            background: linear-gradient(135deg, #c99b3c, #f2c96b);
-            color: #120e07;
-            border: none;
+            background: linear-gradient(135deg, #6e44a8, #385b9c);
+            color: #ffffff;
+            border: 1px solid var(--border-accent);
             border-radius: 9px;
             padding: 6px 12px;
             font-size: 0.8rem;
@@ -864,7 +902,7 @@
         /* الفوتر */
         .site-footer {
             background: var(--bg-deep);
-            border-top: 1px solid var(--border-gold);
+            border-top: 1px solid var(--border-subtle);
             padding: 32px 20px 24px;
             text-align: center;
             direction: ltr;
@@ -877,7 +915,7 @@
 
         .newsletter-box h4 {
             font-family: 'Cinzel', serif;
-            color: var(--gold-bright);
+            color: var(--champagne-bright);
             font-size: 1.05rem;
             margin-bottom: 6px;
         }
@@ -897,7 +935,7 @@
         .newsletter-form input {
             flex: 1;
             background: var(--bg-card);
-            border: 1px solid var(--border-gold);
+            border: 1px solid var(--border-subtle);
             border-radius: 10px;
             padding: 9px 12px;
             color: #ffffff;
@@ -907,9 +945,9 @@
         }
 
         .newsletter-form button {
-            background: linear-gradient(135deg, #c99b3c, #f2c96b);
-            color: #120e07;
-            border: none;
+            background: linear-gradient(135deg, #6e44a8, #385b9c);
+            color: #ffffff;
+            border: 1px solid var(--border-accent);
             border-radius: 10px;
             padding: 0 16px;
             font-weight: 700;
@@ -939,7 +977,7 @@
 
         .footer-links button:hover,
         .footer-links a:hover {
-            color: var(--gold-bright);
+            color: var(--rose-mist);
         }
 
         .sitemap-panel {
@@ -947,7 +985,7 @@
             max-width: 900px;
             margin: 12px auto 16px;
             background: var(--bg-card);
-            border: 1px solid var(--border-gold);
+            border: 1px solid var(--border-subtle);
             border-radius: 14px;
             padding: 14px;
         }
@@ -964,9 +1002,9 @@
         }
 
         .sitemap-chip {
-            background: rgba(242, 201, 107, 0.1);
-            border: 1px solid var(--border-gold);
-            color: var(--gold-bright);
+            background: rgba(114, 78, 176, 0.18);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
             border-radius: 8px;
             padding: 6px 11px;
             font-size: 0.78rem;
@@ -976,14 +1014,14 @@
 
         .footer-copy {
             font-size: 0.78rem;
-            color: #8f8675;
+            color: #8c85a8;
         }
 
         /* القوائم الجانبية والنوافذ المنبثقة */
         .drawer-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.75);
+            background: rgba(4, 6, 15, 0.76);
             z-index: 160;
             display: none;
             touch-action: none;
@@ -1002,8 +1040,8 @@
             max-width: min(295px, 84vw);
             height: 100dvh;
             max-height: 100dvh;
-            background: linear-gradient(180deg, #141129 0%, #0d0b1d 100%);
-            border: 1px solid var(--border-gold-strong);
+            background: linear-gradient(180deg, #161936 0%, #100e26 100%);
+            border: 1px solid var(--border-strong);
             z-index: 170;
             padding: 18px 16px 24px;
             display: none;
@@ -1034,7 +1072,7 @@
             background: linear-gradient(
                 90deg,
                 transparent 0%,
-                rgba(232, 195, 108, 0.65) 50%,
+                rgba(216, 167, 184, 0.55) 50%,
                 transparent 100%
             );
             flex-shrink: 0;
@@ -1057,11 +1095,11 @@
             align-items: center;
             justify-content: space-between;
             padding-bottom: 10px;
-            border-bottom: 1px solid var(--border-gold);
+            border-bottom: 1px solid var(--border-subtle);
         }
 
         .drawer-header h4 {
-            color: var(--gold-bright);
+            color: var(--champagne-bright);
             font-size: 1.05rem;
         }
 
@@ -1075,8 +1113,8 @@
         }
 
         .drawer-nav-btn {
-            background: rgba(242, 201, 107, 0.08);
-            border: 1px solid var(--border-gold);
+            background: rgba(124, 86, 186, 0.14);
+            border: 1px solid var(--border-subtle);
             color: #ffffff;
             padding: 9px 12px;
             border-radius: 10px;
@@ -1090,13 +1128,13 @@
         }
 
         .drawer-nav-btn:hover {
-            border-color: var(--gold-bright);
-            color: var(--gold-bright);
+            border-color: var(--border-strong);
+            color: var(--champagne-bright);
         }
 
         .cart-item-row {
             background: var(--bg-card);
-            border: 1px solid var(--border-gold);
+            border: 1px solid var(--border-subtle);
             border-radius: 12px;
             padding: 10px;
             display: flex;
@@ -1115,7 +1153,7 @@
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.8);
+            background: rgba(4, 6, 15, 0.82);
             z-index: 180;
             display: none;
             align-items: center;
@@ -1130,7 +1168,7 @@
 
         .modal-card {
             background: var(--bg-modal);
-            border: 1px solid var(--border-gold-strong);
+            border: 1px solid var(--border-strong);
             border-radius: 18px;
             max-width: 520px;
             width: 100%;
@@ -1148,9 +1186,9 @@
             bottom: 20px;
             left: 50%;
             transform: translateX(-50%);
-            background: #1a150b;
-            border: 1px solid var(--gold-bright);
-            color: var(--gold-bright);
+            background: #171b36;
+            border: 1px solid var(--sage-mint);
+            color: var(--sage-mint);
             padding: 10px 18px;
             border-radius: 12px;
             font-size: 0.85rem;
@@ -1371,11 +1409,11 @@
         <div class="header-top-brand-row">
             <a href="#" class="brand-identity-link" id="brandHomeLink">
                 <svg class="brand-header-logo" viewBox="0 0 120 120" width="38" height="38" aria-hidden="true">
-                    <rect width="120" height="120" rx="60" fill="#090806"/>
-                    <rect x="34" y="24" width="52" height="68" fill="none" stroke="#ffffff" stroke-width="2.2" opacity="0.88"/>
-                    <polygon points="60,18 104,94 16,94" fill="#090806" stroke="#f2c96b" stroke-width="3.2"/>
-                    <text x="60" y="68" text-anchor="middle" fill="#f2c96b" font-family="Cinzel, serif" font-size="30" font-weight="700">VIP</text>
-                    <text x="60" y="84" text-anchor="middle" fill="#ffffff" font-family="Tajawal, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">STORE</text>
+                    <rect width="120" height="120" rx="60" fill="#10152e"/>
+                    <rect x="34" y="24" width="52" height="68" fill="none" stroke="#d8a7b8" stroke-width="2" opacity="0.82"/>
+                    <polygon points="60,18 104,94 16,94" fill="#16122b" stroke="#ecd6a6" stroke-width="2.8"/>
+                    <text x="60" y="68" text-anchor="middle" fill="#ecd6a6" font-family="Cinzel, serif" font-size="30" font-weight="700">VIP</text>
+                    <text x="60" y="84" text-anchor="middle" fill="#f7f6fc" font-family="Tajawal, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">STORE</text>
                 </svg>
                 <span class="brand-title-text">VIP STORE</span>
             </a>
@@ -1385,7 +1423,7 @@
             <div class="controls-left">
                 <button type="button" class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
                 <div class="search-box-wrap">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gold-bright); flex-shrink: 0;" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--rose-mist); flex-shrink: 0;" aria-hidden="true">
                         <circle cx="11" cy="11" r="7"></circle>
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                     </svg>
@@ -1461,11 +1499,11 @@
         <div class="hero-content-layer">
             <div class="hero-center-emblem">
                 <svg class="hero-center-logo" viewBox="0 0 140 140" width="96" height="96" aria-label="VIP STORE Emblem">
-                    <rect width="140" height="140" rx="70" fill="#090806"/>
-                    <rect x="40" y="28" width="60" height="80" fill="none" stroke="#ffffff" stroke-width="2.4" opacity="0.88"/>
-                    <polygon points="70,20 122,110 18,110" fill="#090806" stroke="#f2c96b" stroke-width="3.6"/>
-                    <text x="70" y="80" text-anchor="middle" fill="#f2c96b" font-family="Cinzel, serif" font-size="36" font-weight="700">VIP</text>
-                    <text x="70" y="99" text-anchor="middle" fill="#ffffff" font-family="Tajawal, sans-serif" font-size="13" font-weight="700" letter-spacing="1.8">STORE</text>
+                    <rect width="140" height="140" rx="70" fill="#10152e"/>
+                    <rect x="40" y="28" width="60" height="80" fill="none" stroke="#d8a7b8" stroke-width="2.2" opacity="0.82"/>
+                    <polygon points="70,20 122,110 18,110" fill="#18122e" stroke="#ecd6a6" stroke-width="3.2"/>
+                    <text x="70" y="80" text-anchor="middle" fill="#ecd6a6" font-family="Cinzel, serif" font-size="36" font-weight="700">VIP</text>
+                    <text x="70" y="99" text-anchor="middle" fill="#f7f6fc" font-family="Tajawal, sans-serif" font-size="13" font-weight="700" letter-spacing="1.8">STORE</text>
                 </svg>
                 <div class="hero-emblem-caption">ORIGINAL FACTORY SOURCE • PI VERIFIED</div>
             </div>
@@ -1529,7 +1567,7 @@
 
         <section class="products-showcase" id="productsShowcase">
             <div class="showcase-top">
-                <h2 id="showcaseTitle" style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--gold-bright);"></h2>
+                <h2 id="showcaseTitle" style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--champagne-bright);"></h2>
                 <button type="button" class="btn-gold-ghost" id="backHomeBtn" data-i18n="backHome">← Back to Storefront</button>
             </div>
             <div class="filter-pills-row" id="filterChipsRow"></div>
@@ -1600,8 +1638,8 @@
             <button type="button" class="close-btn" id="closeCartDrawerBtn">×</button>
         </div>
         <div id="cartItemsContainer" style="display: flex; flex-direction: column; gap: 10px; flex: 1;"></div>
-        <div style="border-top: 1px solid var(--border-gold); padding-top: 12px;">
-            <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-weight: 700; color: var(--gold-bright);">
+        <div style="border-top: 1px solid var(--border-subtle); padding-top: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-weight: 700; color: var(--champagne-bright);">
                 <span data-i18n="total">Total:</span>
                 <span id="cartTotalAmount">0.00 π</span>
             </div>
@@ -1615,7 +1653,7 @@
     <div class="modal-overlay" id="infoModal">
         <div class="modal-card">
             <button type="button" class="close-btn" id="closeInfoModalBtn" style="position: absolute; top: 14px; right: 16px;">×</button>
-            <h4 id="infoModalTitle" style="color: var(--gold-bright); font-size: 1.2rem; margin-bottom: 10px;"></h4>
+            <h4 id="infoModalTitle" style="color: var(--champagne-bright); font-size: 1.2rem; margin-bottom: 10px;"></h4>
             <p id="infoModalBody" style="color: var(--text-muted); line-height: 1.65; font-size: 0.9rem; white-space: pre-line;"></p>
         </div>
     </div>
@@ -1765,7 +1803,7 @@
                     zh: "Master Quality 精织提花夹克，剪裁利落考究。"
                 },
                 pricePi: 145,
-                img: "https://placehold.co/400x280/15120c/f2c96b?text=Clothing"
+                img: "https://placehold.co/400x280/141936/ecd6a6?text=Clothing"
             },
             {
                 id: "p2",
@@ -1788,7 +1826,7 @@
                     zh: "多片式立体雕塑鞋底，搭配透气网布与优质皮革。"
                 },
                 pricePi: 110,
-                img: "https://placehold.co/400x280/15120c/f2c96b?text=Footwear"
+                img: "https://placehold.co/400x280/1b1333/d8a7b8?text=Footwear"
             },
             {
                 id: "p3",
@@ -1811,7 +1849,7 @@
                     zh: "904L 精钢表壳搭配精密自动上链机械机芯。"
                 },
                 pricePi: 320,
-                img: "https://placehold.co/400x280/15120c/f2c96b?text=Watches"
+                img: "https://placehold.co/400x280/122436/8cc4b8?text=Watches"
             },
             {
                 id: "p4",
@@ -1834,7 +1872,7 @@
                     zh: "符合登机尺寸的四轮旅行箱，配备隐藏式伸缩拉杆。"
                 },
                 pricePi: 260,
-                img: "https://placehold.co/400x280/15120c/f2c96b?text=Luggage"
+                img: "https://placehold.co/400x280/141936/ecd6a6?text=Luggage"
             },
             {
                 id: "p5",
@@ -1857,7 +1895,7 @@
                     zh: "全粒面头层牛皮挺括包身，配以标志性金属锁扣。"
                 },
                 pricePi: 195,
-                img: "https://placehold.co/400x280/15120c/f2c96b?text=Handbags"
+                img: "https://placehold.co/400x280/1b1333/d8a7b8?text=Handbags"
             },
             {
                 id: "p6",
@@ -1880,7 +1918,7 @@
                     zh: "双面可用小牛皮腰带，搭配拉丝金色品牌扣头。"
                 },
                 pricePi: 75,
-                img: "https://placehold.co/400x280/15120c/f2c96b?text=Accessories"
+                img: "https://placehold.co/400x280/122436/8cc4b8?text=Accessories"
             }
         ];
 
@@ -2213,6 +2251,7 @@
         const PI_SANDBOX = false;
         const PI_EXTERNAL_SCOPES = "username wallet_address";
         const SYNC_CHANNEL = "vip_store_pi_pioneers_sync_948271";
+        const PI_SESSION_STORAGE_KEY = "vip_store_pi_user";
 
         // تجاهل أخطاء انتهاء مهلة رسائل Pi عند التشغيل خارج بيئة Pi المدمجة
         window.addEventListener("unhandledrejection", (event) => {
@@ -2721,7 +2760,7 @@
                 const pName = getProdName(prod);
                 const pDesc = getProdDesc(prod);
                 card.innerHTML = `
-                    <img src="${prod.img}" alt="${pName}" class="product-img" onerror="this.src='https://placehold.co/400x280/15120c/f2c96b?text=VIP+STORE'">
+                    <img src="${prod.img}" alt="${pName}" class="product-img" onerror="this.src='https://placehold.co/400x280/141936/ecd6a6?text=VIP+STORE'">
                     <div class="product-body">
                         <div>
                             <div class="product-title">${pName}</div>
@@ -2822,10 +2861,10 @@
                 row.className = "cart-item-row";
                 row.innerHTML = `
                     <div style="display:flex;align-items:center;gap:10px;">
-                        <img src="${prod.img}" alt="${pName}" onerror="this.src='https://placehold.co/80x80/15120c/f2c96b?text=VIP'">
+                        <img src="${prod.img}" alt="${pName}" onerror="this.src='https://placehold.co/80x80/141936/ecd6a6?text=VIP'">
                         <div>
                             <div style="font-size:0.86rem;font-weight:700;">${pName}</div>
-                            <div style="font-size:0.78rem;color:var(--gold-bright);">${prod.pricePi} π × ${entry.qty}</div>
+                            <div style="font-size:0.78rem;color:var(--champagne-bright);">${prod.pricePi} π × ${entry.qty}</div>
                         </div>
                     </div>
                     <button type="button" class="close-btn" aria-label="Remove">×</button>
@@ -2896,7 +2935,7 @@
                 }
             }
 
-            // تشغيل مشهد النجوم اللامعة داخل البنر
+            // تشغيل مشهد النقاط المضيئة الهادئة بألوان متناغمة داخل البنر
             (function startHeroMotionVideoScene() {
                 const canvas = document.getElementById("heroMotionCanvas");
                 const banner = document.getElementById("heroBannerWrapper");
@@ -2908,20 +2947,31 @@
                 let height = 0;
                 let frameTick = 0;
 
-                const twinklingStars = Array.from({ length: 76 }, (_, idx) => ({
-                    xRatio: ((idx * 43 + 17) % 100) / 100,
-                    yRatio: ((idx * 67 + 29) % 100) / 100,
-                    radius: 0.9 + (idx % 3) * 0.65,
-                    vx: (((idx % 9) - 4) * 0.024),
-                    vy: (((idx % 7) - 3) * 0.019),
-                    freqX: 0.004 + (idx % 6) * 0.0008,
-                    freqY: 0.0035 + (idx % 5) * 0.0009,
-                    ampX: 3.5 + (idx % 4) * 1.5,
-                    ampY: 3 + (idx % 3) * 1.4,
-                    twinkleSpeed: 0.009 + (idx % 7) * 0.0024,
-                    phase: idx * 0.83,
-                    hasSparkleCross: idx % 3 === 0
-                }));
+                const paletteSparks = [
+                    [236, 214, 166], // شمبانيا هادئ
+                    [216, 167, 184], // وردي غباري ناعم
+                    [140, 196, 184], // نعناعي راقٍ
+                    [196, 178, 245]  // لافندر أرجواني هادئ
+                ];
+
+                const twinklingStars = Array.from({ length: 68 }, (_, idx) => {
+                    const rgb = paletteSparks[idx % paletteSparks.length];
+                    return {
+                        xRatio: ((idx * 43 + 17) % 100) / 100,
+                        yRatio: ((idx * 67 + 29) % 100) / 100,
+                        radius: 0.9 + (idx % 3) * 0.6,
+                        vx: (((idx % 9) - 4) * 0.022),
+                        vy: (((idx % 7) - 3) * 0.018),
+                        freqX: 0.004 + (idx % 6) * 0.0008,
+                        freqY: 0.0035 + (idx % 5) * 0.0009,
+                        ampX: 3.5 + (idx % 4) * 1.4,
+                        ampY: 3 + (idx % 3) * 1.3,
+                        twinkleSpeed: 0.009 + (idx % 7) * 0.0022,
+                        phase: idx * 0.83,
+                        hasSparkleCross: idx % 4 === 0,
+                        rgb
+                    };
+                });
 
                 function resizeHeroCanvas() {
                     const rect = banner.getBoundingClientRect();
@@ -2954,18 +3004,19 @@
                         const py = rawY < 0 ? rawY + height : rawY;
 
                         const shimmerWave = 0.5 + 0.5 * Math.sin(frameTick * star.twinkleSpeed + star.phase);
-                        const alpha = (0.24 + Math.pow(shimmerWave, 2.0) * 0.74).toFixed(3);
+                        const alpha = (0.22 + Math.pow(shimmerWave, 2.0) * 0.68).toFixed(3);
+                        const [r, g, b] = star.rgb;
 
                         ctx.save();
                         ctx.beginPath();
                         ctx.arc(px, py, star.radius, 0, Math.PI * 2);
-                        ctx.fillStyle = `rgba(250, 224, 152, ${alpha})`;
+                        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
                         ctx.fill();
 
-                        if (star.hasSparkleCross && shimmerWave > 0.5) {
-                            const rayLen = star.radius * (2.4 + shimmerWave * 1.9);
-                            const rayAlpha = ((shimmerWave - 0.5) * 1.5).toFixed(3);
-                            ctx.strokeStyle = `rgba(255, 238, 184, ${rayAlpha})`;
+                        if (star.hasSparkleCross && shimmerWave > 0.52) {
+                            const rayLen = star.radius * (2.2 + shimmerWave * 1.7);
+                            const rayAlpha = ((shimmerWave - 0.52) * 1.4).toFixed(3);
+                            ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${rayAlpha})`;
                             ctx.lineWidth = 0.75;
                             ctx.beginPath();
                             ctx.moveTo(px - rayLen, py);
