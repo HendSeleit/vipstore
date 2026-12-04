@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 
     <style>
-        /* متغيرات الألوان والحدود الخاصة بـ VIP STORE (كحلي + أرجواني ملكي هادئ + ذهبي راقي) */
+        /* متغيرات الألوان والحدود الخاصة بـ VIP STORE */
         :root {
             --bg-dark: #0a0b16;
             --bg-deep: #060710;
@@ -62,10 +62,8 @@
 
         /* شريط الأخبار العلوي المتحرك في سطر واحد */
         .top-ticker-bar {
-            display: flex !important;
+            display: flex;
             align-items: center;
-            visibility: visible !important;
-            opacity: 1 !important;
             width: 100%;
             min-height: 28px;
             background: #070812;
@@ -124,8 +122,6 @@
             background-color: #0b0c1b;
             border-bottom: 1px solid var(--border-gold);
             box-shadow: 0 6px 20px rgba(4, 5, 12, 0.88);
-            transform: translateZ(0);
-            -webkit-transform: translateZ(0);
             isolation: isolate;
             direction: ltr;
         }
@@ -179,7 +175,6 @@
             direction: ltr;
         }
 
-        /* يسار شريط التحكم: القائمة المنسدلة والبحث */
         .controls-left {
             display: flex;
             align-items: center;
@@ -321,7 +316,6 @@
             background: rgba(220, 68, 68, 0.26);
         }
 
-        /* يمين شريط التحكم: اللغة، السلة، تسجيل الخروج (سهم)، تسجيل الدخول (أيقونة شخص) */
         .controls-right {
             display: flex;
             align-items: center;
@@ -407,7 +401,7 @@
             color: var(--gold-bright);
         }
 
-        /* البنر الرئيسي مع الفيديو الخلفي */
+        /* البنر الرئيسي مع الحركة البصرية والفيديو الخلفي */
         .hero-banner-wrapper {
             position: relative;
             width: 100%;
@@ -421,7 +415,6 @@
             direction: ltr;
         }
 
-        /* حركة بصرية متواصلة داخل البنر لدعم الفيديو وتأمين الحركة حتى بدون ملف فيديو خارجي */
         .hero-animated-motion-layer {
             position: absolute;
             inset: 0;
@@ -434,41 +427,6 @@
             z-index: 1;
         }
 
-        /* طبقة بريق ذهبي متلألئ تعمل مباشرة عبر CSS لضمان الظهور الفوري على الموبايل واللابتوب */
-        .hero-glimmer-sparkles-layer {
-            position: absolute;
-            inset: 0;
-            overflow: hidden;
-            pointer-events: none;
-            z-index: 4;
-        }
-
-        .glimmer-speck {
-            position: absolute;
-            border-radius: 999px;
-            background: radial-gradient(circle, #fff5cc 0%, rgba(242, 201, 107, 0.92) 48%, rgba(242, 201, 107, 0) 75%);
-            box-shadow: 0 0 8px rgba(242, 201, 107, 0.85);
-            opacity: 0.25;
-            will-change: transform, opacity;
-            animation: speckTwinkleDrift var(--dur, 7s) ease-in-out var(--delay, 0s) infinite alternate;
-        }
-
-        @keyframes speckTwinkleDrift {
-            0% {
-                opacity: 0.22;
-                transform: translate3d(0, 0, 0) scale(0.75);
-            }
-            50% {
-                opacity: 0.95;
-                transform: translate3d(var(--dx, 10px), var(--dy, -8px), 0) scale(1.25);
-            }
-            100% {
-                opacity: 0.35;
-                transform: translate3d(calc(var(--dx, 10px) * -0.6), calc(var(--dy, -8px) * 0.7), 0) scale(0.9);
-            }
-        }
-
-        /* كانفاس المشهد المتحرك للفيديو داخل البنر */
         .hero-motion-canvas {
             position: absolute;
             inset: 0;
@@ -622,7 +580,6 @@
             direction: ltr;
         }
 
-        /* شريط الإحصائيات */
         .stats-strip {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -652,7 +609,6 @@
             color: var(--text-muted);
         }
 
-        /* قسم الأقسام الستة */
         .section-heading {
             text-align: center;
             margin-bottom: 22px;
@@ -744,7 +700,6 @@
             flex-shrink: 0;
         }
 
-        /* بطاقات الثقة الثلاث */
         .assurance-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -889,7 +844,7 @@
             font-family: inherit;
         }
 
-        /* الفوتر وخريطة الموقع والروابط القانونية */
+        /* الفوتر */
         .site-footer {
             background: var(--bg-deep);
             border-top: 1px solid var(--border-gold);
@@ -1025,7 +980,7 @@
             position: fixed;
             top: 0;
             bottom: 0;
-            width: fit-content !important;
+            width: fit-content;
             min-width: 220px;
             max-width: min(295px, 84vw);
             height: 100dvh;
@@ -1037,33 +992,17 @@
             display: none;
             flex-direction: column;
             gap: 8px;
-            overflow-y: auto !important;
+            overflow-y: auto;
             overflow-x: hidden;
             overscroll-behavior: contain;
             -webkit-overflow-scrolling: touch;
             touch-action: pan-y;
-            scrollbar-width: thin;
-            scrollbar-color: rgba(232, 195, 108, 0.55) rgba(255, 255, 255, 0.04);
             direction: ltr;
-        }
-
-        .side-drawer::-webkit-scrollbar {
-            width: 5px;
-        }
-
-        .side-drawer::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 999px;
-        }
-
-        .side-drawer::-webkit-scrollbar-thumb {
-            background: rgba(232, 195, 108, 0.48);
-            border-radius: 999px;
         }
 
         .drawer-section-top,
         .drawer-section-bottom {
-            display: flex !important;
+            display: flex;
             flex-direction: column;
             gap: 8px;
             flex-shrink: 0;
@@ -1071,10 +1010,10 @@
 
         .drawer-divider-spaced {
             position: relative;
-            display: block !important;
+            display: block;
             height: 1px;
             min-height: 1px;
-            margin: 22px 4px 24px;
+            margin: 20px 4px;
             background: linear-gradient(
                 90deg,
                 transparent 0%,
@@ -1207,7 +1146,6 @@
         /* مقاسات شاشات اللابتوب */
         @media (min-width: 761px) {
             #navDrawer.side-drawer {
-                width: fit-content !important;
                 min-width: 225px;
                 max-width: 290px;
                 max-height: 82dvh;
@@ -1217,9 +1155,6 @@
                 border-radius: 16px;
                 padding: 18px 16px 22px;
                 box-shadow: 0 18px 45px rgba(0, 0, 0, 0.72);
-            }
-            #navDrawer .drawer-divider-spaced {
-                margin: 22px 4px 24px;
             }
             .hero-banner-wrapper {
                 min-height: clamp(410px, 50vh, 540px);
@@ -1266,19 +1201,15 @@
         /* مقاسات الموبايل */
         @media (max-width: 760px) {
             .site-header {
-                position: relative !important;
-                top: auto !important;
+                position: relative;
+                top: auto;
             }
             .top-ticker-bar {
-                display: flex !important;
-                visibility: visible !important;
-                opacity: 1 !important;
                 min-height: 24px;
                 padding: 4px 0;
             }
             .top-ticker-track {
                 font-size: 0.65rem;
-                font-weight: 400;
                 letter-spacing: 0.4px;
                 animation-duration: 64s;
             }
@@ -1332,71 +1263,22 @@
             }
             .hero-banner-wrapper {
                 min-height: 340px;
-                display: flex !important;
-                visibility: visible !important;
-                opacity: 1 !important;
-            }
-            .hero-animated-motion-layer {
-                display: block !important;
-                opacity: 1 !important;
-                visibility: visible !important;
-                z-index: 1 !important;
-            }
-            .hero-glimmer-sparkles-layer {
-                display: block !important;
-                opacity: 1 !important;
-                visibility: visible !important;
-                z-index: 4 !important;
-            }
-            .hero-motion-canvas {
-                display: block !important;
-                width: 100% !important;
-                height: 100% !important;
-                opacity: 1 !important;
-                visibility: visible !important;
-                z-index: 3 !important;
             }
             .hero-banner-video {
-                display: none !important;
-                width: 0 !important;
-                height: 0 !important;
-                opacity: 0 !important;
-                visibility: hidden !important;
-            }
-            .hero-banner-overlay {
-                display: block !important;
-                background: linear-gradient(
-                    180deg,
-                    rgba(10, 11, 24, 0.14) 0%,
-                    rgba(26, 18, 44, 0.24) 55%,
-                    rgba(10, 11, 24, 0.68) 100%
-                ) !important;
-                z-index: 3 !important;
+                display: none;
             }
             .hero-content-layer {
-                display: flex !important;
                 min-height: 340px;
                 padding: 18px 14px 20px;
-                visibility: visible !important;
-                opacity: 1 !important;
-                z-index: 6 !important;
-            }
-            .hero-center-emblem {
-                display: flex !important;
-                visibility: visible !important;
-                opacity: 1 !important;
             }
             .hero-center-logo {
                 width: 74px;
                 height: 74px;
             }
             .hero-emblem-caption {
-                display: none !important;
+                display: none;
             }
             .hero-bottom-left-info {
-                display: block !important;
-                visibility: visible !important;
-                opacity: 1 !important;
                 margin-top: 10px;
             }
             .hero-kicker {
@@ -1404,9 +1286,6 @@
                 font-weight: 700;
                 letter-spacing: 0.6px;
                 margin-bottom: 5px;
-                display: block !important;
-                visibility: visible !important;
-                opacity: 1 !important;
             }
             .hero-desc-text {
                 font-size: 0.78rem;
@@ -1416,76 +1295,29 @@
                 gap: 10px;
                 margin-bottom: 24px;
             }
-            #homeView {
-                display: block !important;
-                visibility: visible !important;
-                opacity: 1 !important;
-            }
-            #categoriesSection {
-                display: block !important;
-                visibility: visible !important;
-                opacity: 1 !important;
-                width: 100% !important;
-                margin-bottom: 18px !important;
-            }
             .categories-grid {
-                display: grid !important;
-                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 10px;
-                width: 100% !important;
-                min-height: 240px;
-                visibility: visible !important;
-                opacity: 1 !important;
             }
             .category-card {
-                display: flex !important;
                 padding: 12px 10px;
                 gap: 8px;
                 align-items: flex-start;
                 flex-direction: column;
-                width: 100% !important;
-                min-width: 0 !important;
-                height: auto !important;
-                overflow: visible !important;
-                visibility: visible !important;
-                opacity: 1 !important;
-            }
-            .category-info {
-                display: block !important;
-                width: 100% !important;
-                visibility: visible !important;
-                opacity: 1 !important;
             }
             .category-info h3 {
-                display: block !important;
                 font-size: 1.02rem;
                 line-height: 1.25;
                 margin-bottom: 5px;
-                visibility: visible !important;
-                opacity: 1 !important;
             }
             .category-info p {
-                display: block !important;
                 font-size: 0.74rem;
                 line-height: 1.38;
                 margin-bottom: 8px;
-                -webkit-line-clamp: unset !important;
-                line-clamp: unset !important;
-                overflow: visible !important;
-                visibility: visible !important;
-                opacity: 1 !important;
-            }
-            .explore-pill {
-                display: inline-block !important;
-                visibility: visible !important;
-                opacity: 1 !important;
             }
             .category-icon-box {
-                display: flex !important;
                 width: 34px;
                 height: 34px;
-                visibility: visible !important;
-                opacity: 1 !important;
             }
             .assurance-grid {
                 grid-template-columns: 1fr;
@@ -1499,7 +1331,7 @@
     </style>
 </head>
 <body>
-    <!-- شريط الأخبار العلوي المتحرك في سطر واحد -->
+    <!-- شريط الأخبار العلوي المتحرك -->
     <div class="top-ticker-bar" id="topTickerBar">
         <div class="top-ticker-track" id="topTickerTrack">
             <div class="top-ticker-group">
@@ -1521,7 +1353,6 @@
     <header class="site-header">
         <div class="header-top-brand-row">
             <a href="#" class="brand-identity-link" id="brandHomeLink">
-                <!-- الشعار الذهبي الأصلي (VIP STORE) -->
                 <svg class="brand-header-logo" viewBox="0 0 120 120" width="38" height="38" aria-hidden="true">
                     <rect width="120" height="120" rx="60" fill="#090806"/>
                     <rect x="34" y="24" width="52" height="68" fill="none" stroke="#ffffff" stroke-width="2.2" opacity="0.88"/>
@@ -1534,7 +1365,6 @@
         </div>
 
         <div class="header-controls-row">
-            <!-- يسار الشريط: السيرش والقائمة المنسدلة -->
             <div class="controls-left">
                 <button type="button" class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
                 <div class="search-box-wrap">
@@ -1549,7 +1379,6 @@
 
             <div class="controls-spacer"></div>
 
-            <!-- يمين الشريط (مع row-reverse ليبدأ من أقصى اليمين: اللغة، السلة، الخروج، الدخول) -->
             <div class="controls-right">
                 <div class="lang-dropdown-wrap">
                     <button type="button" class="lang-switch-btn" id="langMenuBtn">
@@ -1595,11 +1424,10 @@
         <div class="pi-user-banner" id="piStatusBanner" style="display: none;"></div>
     </header>
 
-    <!-- البنر الرئيسي مع الفيديو الخلفي والشعار والأزرار -->
+    <!-- البنر الرئيسي -->
     <section class="hero-banner-wrapper" id="heroBannerWrapper">
         <div class="hero-animated-motion-layer" aria-hidden="true"></div>
         <canvas id="heroMotionCanvas" class="hero-motion-canvas" aria-hidden="true"></canvas>
-        <div class="hero-glimmer-sparkles-layer" id="heroGlimmerLayer" aria-hidden="true"></div>
         <video
             id="heroBannerVideo"
             class="hero-banner-video"
@@ -1640,7 +1468,6 @@
     <!-- المحتوى الرئيسي -->
     <main class="main-container">
         <div id="homeView">
-            <!-- شريط الإحصائيات -->
             <section class="stats-strip">
                 <div class="stat-box">
                     <div class="stat-num">2013</div>
@@ -1660,77 +1487,14 @@
                 </div>
             </section>
 
-            <!-- الأقسام الستة -->
             <section id="categoriesSection">
                 <div class="section-heading">
                     <h2 data-i18n="categoriesTitle">Signature Departments</h2>
                     <p data-i18n="categoriesSubtitle">Curated Master Quality collections across luxury maisons</p>
                 </div>
-                <div class="categories-grid" id="categoriesGrid">
-                    <button type="button" class="category-card" data-cat-id="clothing">
-                        <div class="category-info">
-                            <h3>Clothing</h3>
-                            <p>Dior, Louis Vuitton, Balenciaga, Givenchy, Valentino &amp; Balmain Master Quality apparel.</p>
-                            <span class="explore-pill">Explore</span>
-                        </div>
-                        <div class="category-icon-box">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2l4 3h4l4-3 4 4-3 3v13H5V9L2 6l4-4z"/></svg>
-                        </div>
-                    </button>
-                    <button type="button" class="category-card" data-cat-id="shoes">
-                        <div class="category-info">
-                            <h3>Shoes &amp; Footwear</h3>
-                            <p>Louboutin, Dior, Balenciaga, Valentino &amp; Versace signature sneakers and heels.</p>
-                            <span class="explore-pill">Explore</span>
-                        </div>
-                        <div class="category-icon-box">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 16h18v3H3z"/><path d="M5 16l2-7 5 2 3-3 4 4v4"/></svg>
-                        </div>
-                    </button>
-                    <button type="button" class="category-card" data-cat-id="watches">
-                        <div class="category-info">
-                            <h3>Luxury Watches</h3>
-                            <p>Rolex, Audemars Piguet &amp; Richard Mille Master Quality timepieces.</p>
-                            <span class="explore-pill">Explore</span>
-                        </div>
-                        <div class="category-icon-box">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 1"/><path d="M9 6l1-3h4l1 3"/><path d="M9 18l1 3h4l1-3"/></svg>
-                        </div>
-                    </button>
-                    <button type="button" class="category-card" data-cat-id="luggage">
-                        <div class="category-info">
-                            <h3>Travel Luggage</h3>
-                            <p>Louis Vuitton &amp; Rimowa-style luxury rolling trunks and travel duffels.</p>
-                            <span class="explore-pill">Explore</span>
-                        </div>
-                        <div class="category-icon-box">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="7" width="12" height="12" rx="2"/><path d="M9 7V4h6v3"/><path d="M8 19v2M16 19v2"/></svg>
-                        </div>
-                    </button>
-                    <button type="button" class="category-card" data-cat-id="bags">
-                        <div class="category-info">
-                            <h3>Bags &amp; Handbags</h3>
-                            <p>Dior, Louis Vuitton, Balenciaga, Givenchy &amp; Valentino handbags and totes.</p>
-                            <span class="explore-pill">Explore</span>
-                        </div>
-                        <div class="category-icon-box">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V5a3 3 0 0 1 6 0v3"/></svg>
-                        </div>
-                    </button>
-                    <button type="button" class="category-card" data-cat-id="accessories">
-                        <div class="category-info">
-                            <h3>Brand Accessories</h3>
-                            <p>Belts, scarves, caps, sunglasses &amp; jewelry from all 11 luxury maisons.</p>
-                            <span class="explore-pill">Explore</span>
-                        </div>
-                        <div class="category-icon-box">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15 9 22 9 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9 9 9"/></svg>
-                        </div>
-                    </button>
-                </div>
+                <div class="categories-grid" id="categoriesGrid"></div>
             </section>
 
-            <!-- بطاقات الثقة الثلاث -->
             <section class="assurance-grid">
                 <div class="assurance-card">
                     <h4 data-i18n="assurance1Title">Original Factory Source</h4>
@@ -1747,7 +1511,6 @@
             </section>
         </div>
 
-        <!-- الصفحة الفرعية للمنتجات والفلاتر -->
         <section class="products-showcase" id="productsShowcase">
             <div class="showcase-top">
                 <h2 id="showcaseTitle" style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--gold-bright);"></h2>
@@ -1832,7 +1595,7 @@
         </div>
     </aside>
 
-    <!-- نافذة الشروط والسياسات والمعلومات -->
+    <!-- نافذة المعلومات والسياسات -->
     <div class="modal-overlay" id="infoModal">
         <div class="modal-card">
             <button type="button" class="close-btn" id="closeInfoModalBtn" style="position: absolute; top: 14px; right: 16px;">×</button>
@@ -1845,7 +1608,6 @@
     <div class="toast-notice" id="toastNotice"></div>
 
     <script>
-        // تعريف الأقسام الستة المطلوبة بجميع اللغات
         const CATEGORIES = [
             {
                 id: "clothing",
@@ -1962,16 +1724,6 @@
                 }
             }
         ];
-
-        function getCatName(cat) {
-            if (!cat) return "";
-            return (cat.names && cat.names[currentLang]) || (cat.names && cat.names.en) || "";
-        }
-
-        function getCatDesc(cat) {
-            if (!cat) return "";
-            return (cat.descs && cat.descs[currentLang]) || (cat.descs && cat.descs.en) || "";
-        }
 
         const BRANDS = ["Dior", "Louis Vuitton", "Balenciaga", "Givenchy", "Valentino", "Balmain", "Louboutin", "Versace", "Rolex", "Audemars Piguet", "Richard Mille"];
 
@@ -2115,16 +1867,6 @@
                 img: "https://placehold.co/400x280/15120c/f2c96b?text=Accessories"
             }
         ];
-
-        function getProdName(prod) {
-            if (!prod) return "";
-            return (prod.names && prod.names[currentLang]) || (prod.names && prod.names.en) || "";
-        }
-
-        function getProdDesc(prod) {
-            if (!prod) return "";
-            return (prod.descs && prod.descs[currentLang]) || (prod.descs && prod.descs.en) || "";
-        }
 
         const UI_TEXT = {
             en: {
@@ -2444,6 +2186,26 @@
         let cart = [];
         let piUser = null;
 
+        function getCatName(cat) {
+            if (!cat) return "";
+            return (cat.names && cat.names[currentLang]) || (cat.names && cat.names.en) || "";
+        }
+
+        function getCatDesc(cat) {
+            if (!cat) return "";
+            return (cat.descs && cat.descs[currentLang]) || (cat.descs && cat.descs.en) || "";
+        }
+
+        function getProdName(prod) {
+            if (!prod) return "";
+            return (prod.names && prod.names[currentLang]) || (prod.names && prod.names.en) || "";
+        }
+
+        function getProdDesc(prod) {
+            if (!prod) return "";
+            return (prod.descs && prod.descs[currentLang]) || (prod.descs && prod.descs.en) || "";
+        }
+
         function showToast(msg) {
             const el = document.getElementById("toastNotice");
             if (!el) return;
@@ -2473,7 +2235,6 @@
         function setLanguage(lang) {
             currentLang = UI_TEXT[lang] ? lang : "en";
             document.documentElement.lang = currentLang;
-            // تثبيت اتجاه التخطيط العام LTR لكل اللغات حتى تظل جميع الأماكن والاتجاهات ثابتة
             document.documentElement.dir = "ltr";
             document.body.dir = "ltr";
             document.getElementById("currentLangCode").textContent = currentLang.toUpperCase();
@@ -2519,7 +2280,6 @@
             }
         }
 
-        // تكامل تسجيل الدخول والدفع عبر شبكة Pi
         function initPiSdk() {
             if (window.Pi && typeof window.Pi.init === "function") {
                 try {
@@ -2900,7 +2660,7 @@
                 }
             }
 
-            // تشغيل مشهد النجوم اللامعة الصغيرة داخل البنر على الموبايل واللابتوب
+            // تشغيل مشهد النجوم اللامعة داخل البنر
             (function startHeroMotionVideoScene() {
                 const canvas = document.getElementById("heroMotionCanvas");
                 const banner = document.getElementById("heroBannerWrapper");
@@ -3051,7 +2811,6 @@
             document.getElementById("closeCartDrawerBtn").addEventListener("click", closeAllDrawers);
             document.getElementById("drawerBackdrop").addEventListener("click", closeAllDrawers);
 
-            // منع تمرير الصفحة الخلفية عند السحب باللمس أو عجلة الماوس أثناء فتح القائمة الجانبية أو السلة
             document.getElementById("drawerBackdrop").addEventListener("touchmove", (e) => {
                 e.preventDefault();
             }, { passive: false });
