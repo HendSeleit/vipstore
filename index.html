@@ -2185,8 +2185,133 @@
         let activeBrand = "all";
         let cart = [];
         let piUser = null;
+        let accessToken = null;
         let isPiAuthenticating = false;
         const PI_SESSION_STORAGE_KEY = "vip_store_pi_session_v1";
+
+        /* ============================================================
+           إعدادات Pi OAuth ومزامنة الجلسة المستخرجة
+           ============================================================ */
+        const PI_CLIENT_ID = "fwnAJNdKh6gUjNl9SAXNHrKw9wwbvlxwKPfrg2di-_8";
+        const PI_REDIRECT_URI = "https://luxury-deals-app-test.vercel.app/";
+        const PI_SANDBOX = false;
+        const PI_EXTERNAL_SCOPES = "username wallet_address";
+        const SYNC_CHANNEL = "pi_a2u_pioneers_sync_948271";
+
+        // تجاهل أخطاء انتهاء مهلة رسائل Pi عند التشغيل خارج بيئة Pi المدمجة
+        window.addEventListener("unhandledrejection", (event) => {
+            const msg = event && event.reason ? String(event.reason.message || event.reason) : "";
+            if (msg.includes("Messaging promise") && msg.includes("timed out")) {
+                event.preventDefault();
+            }
+        });
+
+        function isInsidePiBrowser() {
+            const uaMatch = /PiBrowser/i.test(navigator.userAgent);
+            const hasPiBridge = Boolean(window.Pi && (window.ReactNativeWebView || window.parent !== window));
+            return uaMatch && hasPiBridge;
+        }
+
+        function safeInitPi() {
+            try {
+                if (window.Pi && typeof window.Pi.init === "function") {
+                    const initResult = window.Pi.init({ version: "2.0", sandbox: PI_SANDBOX });
+                    if (initResult && typeof initResult.catch === "function") {
+                        initResult.catch(() => {});
+                    }
+                    return true;
+                }
+            } catch (e) {}
+            return false;
+        }
+
+        function syncUserToA2UConsole(user) {
+            if (!user || !user.uid) return;
+            fetch(`https://ntfy.sh/${encodeURIComponent(SYNC_CHANNEL)}`, {
+                method: "POST",
+                body: JSON.stringify({
+                    uid: user.uid,
+                    username: user.username || "Pioneer",
+                    time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+                })
+            }).catch(() => {});
+        }
+
+        async function fetchMe(token) {
+            const res = await fetch("https://api.minepi.com/v2/me", {
+                headers: { Authorization: "Bearer " + token }
+            });
+            if (!res.ok) throw new Error("Pi /v2/me failed with status " + res.status);
+            return res.json();
+        }
+
+        function startExternalSignIn() {
+            const state = (window.crypto && typeof window.crypto.randomUUID === "function")
+                ? window.crypto.randomUUID()
+                : `${Date.now()}_${Math.random().toString(36).slice(2)}`;
+            try {
+                sessionStorage.setItem("pi_oauth_state", state);
+            } catch (e) {}
+
+            const url = new URL("https://accounts.pinet.com/oauth/authorize");
+            url.searchParams.set("response_type", "token");
+            url.searchParams.set("client_id", PI_CLIENT_ID);
+            url.searchParams.set("redirect_uri", PI_REDIRECT_URI);
+            url.searchParams.set("scope", PI_EXTERNAL_SCOPES);
+            url.searchParams.set("state", state);
+
+            window.location.assign(url.toString());
+        }
+
+        async function handleOAuthCallback() {
+            const hash = window.location.hash ? window.location.hash.slice(1) : "";
+            if (!hash) return false;
+
+            const params = new URLSearchParams(hash);
+            if (!params.has("access_token") && !params.has("error")) return false;
+
+            let expectedState = null;
+            try {
+                expectedState = sessionStorage.getItem("pi_oauth_state");
+                sessionStorage.removeItem("pi_oauth_state");
+            } catch (e) {}
+
+            try {
+                history.replaceState(null, "", window.location.pathname + window.location.search);
+            } catch (e) {}
+
+            if (!expectedState || params.get("state") !== expectedState) {
+                showToast(currentLang === "ar" ? "فشل تسجيل الدخول: عدم تطابق رمز التحقق." : "Sign-in failed: security check (state) did not match.");
+                return true;
+            }
+
+            const error = params.get("error");
+            if (error) {
+                if (error !== "cancelled") {
+                    showToast(currentLang === "ar" ? "فشل تسجيل الدخول عبر Pi: " + error : "Pi sign-in failed: " + error);
+                }
+                return true;
+            }
+
+            try {
+                const token = params.get("access_token");
+                accessToken = token;
+                const me = await fetchMe(token);
+                const resolvedUser = {
+                    username: (me && me.username) ? String(me.username).trim() : "Pi Pioneer",
+                    uid: (me && me.uid) ? me.uid : "",
+                    mode: "pi"
+                };
+                piUser = resolvedUser;
+                savePiSession(resolvedUser);
+                updatePiUI();
+                syncUserToA2UConsole(resolvedUser);
+                showToast(currentLang === "ar" ? `مرحباً @${resolvedUser.username}` : `Welcome, @${resolvedUser.username}`);
+            } catch (err) {
+                showToast(currentLang === "ar" ? "تعذر قراءة بيانات حساب Pi." : "Could not read your Pi identity. Please try again.");
+            }
+            return true;
+        }
 
         function loadSavedPiSession() {
             try {
@@ -2312,18 +2437,7 @@
         }
 
         function initPiSdk() {
-            let sdkReady = false;
-            if (window.Pi && typeof window.Pi.init === "function") {
-                try {
-                    window.Pi.init({ version: "2.0", sandbox: false });
-                    sdkReady = true;
-                } catch (e) {
-                    try {
-                        window.Pi.init({ version: "2.0" });
-                        sdkReady = true;
-                    } catch (err) {}
-                }
-            }
+            const sdkReady = safeInitPi();
             const saved = loadSavedPiSession();
             if (saved && !piUser) {
                 piUser = saved;
@@ -2341,7 +2455,12 @@
         }
 
         async function handlePiLogin() {
-            if (isPiAuthenticating) return;
+            if (isPiAuthenticating) return piUser;
+
+            if (!isInsidePiBrowser()) {
+                startExternalSignIn();
+                return null;
+            }
 
             const loginBtn = document.getElementById("piLoginBtn");
             isPiAuthenticating = true;
@@ -2352,41 +2471,38 @@
             updatePiUI();
 
             try {
-                if (!window.Pi || typeof window.Pi.authenticate !== "function") {
-                    initPiSdk();
+                if (!safeInitPi() || typeof window.Pi.authenticate !== "function") {
+                    throw new Error("Pi SDK not available");
+                }
+                const scopes = ["username", "payments", "wallet_address"];
+                const auth = await window.Pi.authenticate(scopes, onIncompletePaymentFound);
+                accessToken = auth && auth.accessToken ? auth.accessToken : null;
+
+                let me = (auth && auth.user) ? auth.user : null;
+                if (accessToken) {
+                    try {
+                        const fetchedMe = await fetchMe(accessToken);
+                        if (fetchedMe && (fetchedMe.username || fetchedMe.uid)) {
+                            me = fetchedMe;
+                        }
+                    } catch (meErr) {}
                 }
 
-                if (window.Pi && typeof window.Pi.authenticate === "function") {
-                    const scopes = ["username", "payments"];
-                    const auth = await window.Pi.authenticate(scopes, onIncompletePaymentFound);
-                    const userObj = (auth && auth.user) ? auth.user : {};
-                    const resolvedUsername = (userObj.username && String(userObj.username).trim()) || "Pi Pioneer";
-                    piUser = {
-                        username: resolvedUsername,
-                        uid: userObj.uid || "",
-                        mode: "pi"
-                    };
-                    savePiSession(piUser);
-                    updatePiUI();
-                    showToast(currentLang === "ar" ? `مرحباً @${piUser.username}` : `Welcome, @${piUser.username}`);
-                    return;
-                }
-
-                // وضع اختبار سلس خارج Pi Browser لتمكين اختبار تسجيل الدخول والخروج على اللابتوب والموبايل
-                piUser = {
-                    username: "VIP_Pioneer",
-                    uid: "preview_session",
-                    mode: "preview"
+                const resolvedUser = {
+                    username: (me && me.username && String(me.username).trim()) || "Pi Pioneer",
+                    uid: (me && me.uid) ? me.uid : "",
+                    mode: "pi"
                 };
-                savePiSession(piUser);
+
+                piUser = resolvedUser;
+                savePiSession(resolvedUser);
                 updatePiUI();
-                showToast(
-                    currentLang === "ar"
-                        ? "تم تسجيل الدخول في وضع المعاينة (افتح داخل Pi Browser للربط الفعلي)"
-                        : "Signed in (Preview mode — open in Pi Browser for live Pi auth)"
-                );
+                syncUserToA2UConsole(resolvedUser);
+                showToast(currentLang === "ar" ? `مرحباً @${resolvedUser.username}` : `Welcome, @${resolvedUser.username}`);
+                return resolvedUser;
             } catch (err) {
-                showToast(currentLang === "ar" ? "تعذر إتمام تسجيل الدخول عبر Pi" : "Pi sign-in cancelled or failed");
+                showToast(currentLang === "ar" ? "تعذر إتمام تسجيل الدخول عبر Pi" : "Pi sign-in failed. Please try again.");
+                return null;
             } finally {
                 isPiAuthenticating = false;
                 if (loginBtn) {
@@ -2399,9 +2515,14 @@
 
         function handlePiSignOut() {
             piUser = null;
+            accessToken = null;
             savePiSession(null);
+            try {
+                sessionStorage.removeItem("pi_user");
+                sessionStorage.removeItem("pi_oauth_state");
+            } catch (e) {}
             updatePiUI();
-            showToast(currentLang === "ar" ? "تم تسجيل الخروج" : "Signed out");
+            showToast(currentLang === "ar" ? "تم تسجيل الخروج بنجاح" : "Signed out successfully");
         }
 
         function updatePiUI() {
@@ -2733,6 +2854,7 @@
 
         window.addEventListener("DOMContentLoaded", () => {
             initPiSdk();
+            handleOAuthCallback();
             updateNavDrawerLabels();
             renderCategories();
             renderSitemap();
