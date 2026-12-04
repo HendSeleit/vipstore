@@ -284,9 +284,9 @@
         }
 
         .pi-login-icon-btn {
-            background: linear-gradient(135deg, #c99b3c, #f2c96b);
-            color: #120e07;
-            border: none;
+            background: rgba(242, 201, 107, 0.1);
+            color: var(--gold-bright);
+            border: 1px solid var(--border-gold);
             border-radius: 10px;
             height: 36px;
             padding: 0 10px;
@@ -303,8 +303,13 @@
             flex-shrink: 0;
         }
 
+        .pi-login-icon-btn:hover {
+            background: rgba(242, 201, 107, 0.2);
+            border-color: var(--border-gold-strong);
+        }
+
         .pi-login-icon-btn.signed-in {
-            background: rgba(242, 201, 107, 0.18);
+            background: rgba(242, 201, 107, 0.22);
             color: var(--gold-bright);
             border: 1px solid var(--border-gold-strong);
         }
