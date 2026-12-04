@@ -1025,19 +1025,60 @@
             position: fixed;
             top: 0;
             bottom: 0;
-            width: min(350px, 88vw);
+            width: fit-content;
+            min-width: 220px;
+            max-width: min(300px, 84vw);
             height: 100dvh;
+            max-height: 100dvh;
             background: var(--bg-modal);
             border: 1px solid var(--border-gold-strong);
             z-index: 170;
-            padding: 18px;
+            padding: 18px 16px 22px;
             display: none;
             flex-direction: column;
-            gap: 10px;
-            overflow-y: auto;
+            gap: 9px;
+            overflow-y: auto !important;
+            overflow-x: hidden;
             overscroll-behavior: contain;
             -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(232, 195, 108, 0.45) rgba(255, 255, 255, 0.04);
             direction: ltr;
+        }
+
+        .side-drawer::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .side-drawer::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 999px;
+        }
+
+        .side-drawer::-webkit-scrollbar-thumb {
+            background: rgba(232, 195, 108, 0.48);
+            border-radius: 999px;
+        }
+
+        .drawer-section-top,
+        .drawer-section-bottom {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .drawer-divider-spaced {
+            position: relative;
+            height: 1px;
+            margin: 18px 2px 20px;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(232, 195, 108, 0.55) 50%,
+                transparent 100%
+            );
+            flex-shrink: 0;
         }
 
         .side-drawer.left-drawer {
@@ -1078,12 +1119,15 @@
             background: rgba(242, 201, 107, 0.08);
             border: 1px solid var(--border-gold);
             color: #ffffff;
-            padding: 10px 12px;
+            padding: 9px 12px;
             border-radius: 10px;
             text-align: left;
-            font-size: 0.88rem;
+            font-size: 0.84rem;
+            line-height: 1.35;
+            white-space: nowrap;
             cursor: pointer;
             font-family: inherit;
+            flex-shrink: 0;
         }
 
         .drawer-nav-btn:hover {
@@ -1203,6 +1247,10 @@
 
         /* مقاسات الموبايل */
         @media (max-width: 760px) {
+            .site-header {
+                position: relative !important;
+                top: auto !important;
+            }
             .top-ticker-bar {
                 display: flex !important;
                 visibility: visible !important;
@@ -1726,13 +1774,26 @@
             <h4 data-i18n="menuTitle">Navigation</h4>
             <button type="button" class="close-btn" id="closeNavDrawerBtn">×</button>
         </div>
-        <button type="button" class="drawer-nav-btn" data-cat="all" data-i18n="allDepartments">All Departments</button>
-        <button type="button" class="drawer-nav-btn" data-cat="clothing" data-cat-nav="clothing">Clothing</button>
-        <button type="button" class="drawer-nav-btn" data-cat="shoes" data-cat-nav="shoes">Shoes & Footwear</button>
-        <button type="button" class="drawer-nav-btn" data-cat="watches" data-cat-nav="watches">Luxury Watches</button>
-        <button type="button" class="drawer-nav-btn" data-cat="luggage" data-cat-nav="luggage">Travel Luggage</button>
-        <button type="button" class="drawer-nav-btn" data-cat="bags" data-cat-nav="bags">Bags & Handbags</button>
-        <button type="button" class="drawer-nav-btn" data-cat="accessories" data-cat-nav="accessories">Brand Accessories</button>
+
+        <div class="drawer-section-top">
+            <button type="button" class="drawer-nav-btn" data-nav-action="home" data-i18n="navHome">HOME</button>
+            <button type="button" class="drawer-nav-btn" data-nav-action="about" data-i18n="navAboutUs">ABOUT US</button>
+            <button type="button" class="drawer-nav-btn" data-nav-action="services" data-i18n="navOurServices">OUR SERVICES</button>
+            <button type="button" class="drawer-nav-btn" data-nav-action="vip" data-i18n="navVipMembership">VIP MEMBERSHIP SUBSCRIPTION</button>
+            <button type="button" class="drawer-nav-btn" data-nav-action="contact" data-i18n="navContactUs">CONTACT US</button>
+        </div>
+
+        <div class="drawer-divider-spaced" aria-hidden="true"></div>
+
+        <div class="drawer-section-bottom">
+            <button type="button" class="drawer-nav-btn" data-cat="all" data-i18n="allDepartments">All Departments</button>
+            <button type="button" class="drawer-nav-btn" data-cat="clothing" data-cat-nav="clothing">Clothing</button>
+            <button type="button" class="drawer-nav-btn" data-cat="shoes" data-cat-nav="shoes">Shoes & Footwear</button>
+            <button type="button" class="drawer-nav-btn" data-cat="watches" data-cat-nav="watches">Luxury Watches</button>
+            <button type="button" class="drawer-nav-btn" data-cat="luggage" data-cat-nav="luggage">Travel Luggage</button>
+            <button type="button" class="drawer-nav-btn" data-cat="bags" data-cat-nav="bags">Bags & Handbags</button>
+            <button type="button" class="drawer-nav-btn" data-cat="accessories" data-cat-nav="accessories">Brand Accessories</button>
+        </div>
     </aside>
 
     <!-- درج السلة -->
@@ -2050,6 +2111,11 @@
         const UI_TEXT = {
             en: {
                 searchPlaceholder: "Search...",
+                navHome: "HOME",
+                navAboutUs: "ABOUT US",
+                navOurServices: "OUR SERVICES",
+                navVipMembership: "VIP MEMBERSHIP SUBSCRIPTION",
+                navContactUs: "CONTACT US",
                 heroKicker: "Premier Luxury Houses",
                 heroDesc: "Authentic-grade apparel, footwear, horology, travel trunks, handbags, and accessories sourced directly from the original partner factories of the world's most prestigious maisons.",
                 exploreCollection: "Explore Collection",
@@ -2089,6 +2155,11 @@
             },
             ar: {
                 searchPlaceholder: "بحث...",
+                navHome: "HOME",
+                navAboutUs: "ABOUT US",
+                navOurServices: "OUR SERVICES",
+                navVipMembership: "VIP MEMBERSHIP SUBSCRIPTION",
+                navContactUs: "CONTACT US",
                 heroKicker: "أرقى دور الفخامة العالمية",
                 heroDesc: "أزياء، أحذية، ساعات، حقائب سفر، حقائب يد وإكسسوارات بمستوى عالٍ مباشرة من المصانع الشريكة لأرقى الدور العالمية.",
                 exploreCollection: "استكشف المجموعة",
@@ -2128,45 +2199,55 @@
             },
             fr: {
                 searchPlaceholder: "Rechercher...",
+                navHome: "HOME",
+                navAboutUs: "ABOUT US",
+                navOurServices: "OUR SERVICES",
+                navVipMembership: "VIP MEMBERSHIP SUBSCRIPTION",
+                navContactUs: "CONTACT US",
                 heroKicker: "Maisons de Luxe d'Exception",
-                heroDesc: "Prêt-à-porter, chaussures, horlogerie, malles de voyage, sacs à main et accessoires issus des ateliers partenaires.",
-                exploreCollection: "Explorer la Collection",
-                vipMembership: "Adhésion VIP",
+                heroDesc: "Vêtements, chaussures, horlogerie, bagages de voyage, sacs à main et accessoires de qualité Master Quality issus directement des usines partenaires.",
+                exploreCollection: "Découvrir la Collection",
+                vipMembership: "Abonnement VIP",
                 stat1: "13 Ans d'Héritage Luxe",
-                stat2: "Commandes Mondiales Livrées",
+                stat2: "Commandes Mondiales Honorées",
                 stat3: "Jours de Livraison Express Mondiale",
-                stat4: "Garantie Retour Sous 7 Jours",
+                stat4: "Garantie de Retour 7 Jours",
                 categoriesTitle: "Départements Signature",
-                categoriesSubtitle: "Collections sélectionnées Master Quality",
-                explore: "Explorer",
+                categoriesSubtitle: "Collections Master Quality sélectionnées par maison",
+                explore: "Découvrir",
                 allMaisons: "Toutes les Maisons",
                 searchLabel: "Recherche :",
                 noMatchingItems: "Aucun article correspondant trouvé.",
-                assurance1Title: "Source Usine d'Origine",
-                assurance1Desc: "Chaque pièce respecte les standards Master Quality des ateliers partenaires internationaux.",
-                assurance2Title: "Expédition Mondiale 9–12 Jours",
-                assurance2Desc: "Après confirmation du paiement, inspection qualité privée et livraison en 9 à 12 jours.",
+                assurance1Title: "Source d'Usine d'Origine",
+                assurance1Desc: "Chaque pièce respecte les normes Master Quality auprès des ateliers partenaires.",
+                assurance2Title: "Expédition Mondiale en 9–12 Jours",
+                assurance2Desc: "Après confirmation du paiement, inspection qualité privée et livraison en 9 à 12 jours dans le monde entier.",
                 assurance3Title: "Protection Retour 7 Jours",
-                assurance3Desc: "Politique de retour sous 7 jours en cas de défaut ou problème constaté à la réception.",
-                backHome: "← Retour à l'Accueil",
+                assurance3Desc: "Politique de retour de 7 jours en cas de défaut ou de problème avec l'article reçu.",
+                backHome: "← Retour à la Boutique",
                 addToCart: "Ajouter au Panier",
-                newsletterTitle: "DÉPÊCHE PRIVÉE VIP",
-                newsletterDesc: "Recevez des invitations privées et éditions limitées en Pi.",
+                newsletterTitle: "DISPATCH PRIVÉ VIP",
+                newsletterDesc: "Recevez des invitations privées, allocations limitées et offres Pi.",
                 emailPlaceholder: "Entrez votre e-mail",
-                subscribe: "S'INSCRIRE",
+                subscribe: "S'ABONNER",
                 sitemap: "PLAN DU SITE",
-                terms: "CONDITIONS",
-                privacy: "CONFIDENTIALITÉ",
+                terms: "CONDITIONS GÉNÉRALES",
+                privacy: "POLITIQUE DE CONFIDENTIALITÉ",
                 shipping: "LIVRAISON & RETOURS",
                 menuTitle: "Navigation",
                 allDepartments: "Tous les Départements",
                 cartTitle: "Panier",
                 total: "Total :",
                 payWithPi: "Payer avec Pi",
-                emptyCart: "Votre panier est vide."
+                emptyCart: "Votre panier est actuellement vide."
             },
             es: {
                 searchPlaceholder: "Buscar...",
+                navHome: "HOME",
+                navAboutUs: "ABOUT US",
+                navOurServices: "OUR SERVICES",
+                navVipMembership: "VIP MEMBERSHIP SUBSCRIPTION",
+                navContactUs: "CONTACT US",
                 heroKicker: "Casas de Lujo Exclusivas",
                 heroDesc: "Ropa, calzado, relojería, maletas de viaje, bolsos y accesorios directos de fábricas asociadas.",
                 exploreCollection: "Explorar Colección",
@@ -2206,6 +2287,11 @@
             },
             de: {
                 searchPlaceholder: "Suchen...",
+                navHome: "HOME",
+                navAboutUs: "ABOUT US",
+                navOurServices: "OUR SERVICES",
+                navVipMembership: "VIP MEMBERSHIP SUBSCRIPTION",
+                navContactUs: "CONTACT US",
                 heroKicker: "Exklusive Luxushäuser",
                 heroDesc: "Bekleidung, Schuhe, Uhren, Reisekoffer, Handtaschen und Accessoires direkt aus Partnermanufakturen.",
                 exploreCollection: "Kollektion Entdecken",
@@ -2245,6 +2331,11 @@
             },
             zh: {
                 searchPlaceholder: "搜索...",
+                navHome: "HOME",
+                navAboutUs: "ABOUT US",
+                navOurServices: "OUR SERVICES",
+                navVipMembership: "VIP MEMBERSHIP SUBSCRIPTION",
+                navContactUs: "CONTACT US",
                 heroKicker: "甄选全球奢华品牌直供",
                 heroDesc: "甄选服饰、鞋履、腕表、旅行箱包、手袋及配饰，源自全球知名奢华品牌合作工厂。",
                 exploreCollection: "探索系列",
@@ -2308,6 +2399,24 @@
                 titleAr: "معايير Master Quality",
                 bodyEn: "Pieces are sourced from partner manufacturing facilities producing Master Quality apparel, footwear, watches, trunks, bags, and accessories.",
                 bodyAr: "يتم توفير القطع من منشآت تصنيع شريكة تقدم أزياء وأحذية وساعات وحقائب سفر وإكسسوارات بمعايير Master Quality."
+            },
+            about: {
+                titleEn: "ABOUT US",
+                titleAr: "من نحن — ABOUT US",
+                bodyEn: "Established in 2013 with over 4,500 completed global orders, VIP STORE curates Master Quality apparel, footwear, watches, luggage, bags, and accessories sourced from partner factories.",
+                bodyAr: "تأسس متجر VIP STORE عام ٢٠١٣ مع أكثر من ٤٬٥٠٠ طلب عالمي مكتمل، ويوفر أزياء وأحذية وساعات وحقائب وإكسسوارات بمعايير Master Quality من مصانع شريكة."
+            },
+            services: {
+                titleEn: "OUR SERVICES",
+                titleAr: "خدماتنا — OUR SERVICES",
+                bodyEn: "Private quality inspection before dispatch, 9–12 days worldwide express delivery, 7-day return protection for defective items, and seamless Pi Network checkout.",
+                bodyAr: "فحص جودة خاص قبل الشحن، وشحن سريع عالمياً خلال ٩–١٢ يوماً، وضمان إرجاع خلال ٧ أيام عند وجود أي خلل، مع دعم الدفع عبر شبكة Pi."
+            },
+            contact: {
+                titleEn: "CONTACT US",
+                titleAr: "تواصل معنا — CONTACT US",
+                bodyEn: "For VIP concierge support, custom orders, or membership assistance, reach out through our official Pi channels or subscribe to Private VIP Dispatch.",
+                bodyAr: "للتواصل مع خدمة عملاء VIP وطلبات كبار الشخصيات أو الاستفسار عن العضوية، يمكنك التواصل عبر قنواتنا الرسمية أو الاشتراك في النشرة الخاصة."
             }
         };
 
@@ -2935,10 +3044,34 @@
 
             document.querySelectorAll("#navDrawer .drawer-nav-btn").forEach(btn => {
                 btn.addEventListener("click", () => {
+                    const navAction = btn.getAttribute("data-nav-action");
                     const cat = btn.getAttribute("data-cat");
                     closeAllDrawers();
+
+                    if (navAction === "home") {
+                        backToHome();
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                        return;
+                    }
+                    if (navAction === "about") {
+                        openPolicyModal("about");
+                        return;
+                    }
+                    if (navAction === "services") {
+                        openPolicyModal("services");
+                        return;
+                    }
+                    if (navAction === "vip") {
+                        openPolicyModal("authenticity");
+                        return;
+                    }
+                    if (navAction === "contact") {
+                        openPolicyModal("contact");
+                        return;
+                    }
+
                     if (cat === "all") backToHome();
-                    else openShowcase(cat, "all");
+                    else if (cat) openShowcase(cat, "all");
                 });
             });
 
