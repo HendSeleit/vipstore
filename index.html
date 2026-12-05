@@ -934,6 +934,140 @@
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
         }
 
+        /* نافذة التأكيد الفاخرة والناعمة عند تسجيل الخروج أو محاولة مغادرة المتجر */
+        .luxury-confirm-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 6, 16, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 220;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.34s ease;
+            touch-action: none;
+        }
+
+        .luxury-confirm-overlay.open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .luxury-confirm-dialog {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(124, 86, 186, 0.25) 0%, transparent 62%),
+                linear-gradient(165deg, rgba(22, 26, 56, 0.96) 0%, rgba(12, 14, 32, 0.98) 100%);
+            border: 1px solid var(--border-accent);
+            border-radius: 22px;
+            padding: 28px 24px 24px;
+            text-align: center;
+            box-shadow:
+                0 24px 54px rgba(0, 0, 0, 0.78),
+                0 0 0 1px rgba(236, 214, 166, 0.08) inset;
+            transform: translateY(18px) scale(0.96);
+            transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+            direction: ltr;
+        }
+
+        .luxury-confirm-overlay.open .luxury-confirm-dialog {
+            transform: translateY(0) scale(1);
+        }
+
+        .luxury-confirm-crest {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, rgba(236, 214, 166, 0.14), rgba(110, 68, 168, 0.22));
+            border: 1px solid var(--border-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--champagne-bright);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+        }
+
+        .luxury-confirm-kicker {
+            font-family: 'Cinzel', serif;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: var(--rose-mist);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .luxury-confirm-title {
+            font-family: 'Cormorant Garamond', 'Tajawal', serif;
+            font-size: 1.54rem;
+            font-weight: 700;
+            color: var(--champagne-bright);
+            margin-bottom: 10px;
+            line-height: 1.25;
+        }
+
+        .luxury-confirm-desc {
+            font-size: 0.88rem;
+            line-height: 1.62;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+        }
+
+        .luxury-confirm-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .luxury-btn-stay {
+            flex: 1;
+            background: linear-gradient(135deg, #6e44a8, #385b9c);
+            color: #ffffff;
+            border: 1px solid var(--border-accent);
+            border-radius: 12px;
+            padding: 11px 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.22s ease;
+            box-shadow: 0 6px 18px rgba(56, 91, 156, 0.35);
+        }
+
+        .luxury-btn-stay:hover {
+            filter: brightness(1.12);
+            border-color: var(--champagne-bright);
+            transform: translateY(-1px);
+        }
+
+        .luxury-btn-leave {
+            flex: 1;
+            background: rgba(216, 167, 184, 0.1);
+            color: var(--rose-mist);
+            border: 1px solid rgba(216, 167, 184, 0.32);
+            border-radius: 12px;
+            padding: 11px 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.22s ease;
+        }
+
+        .luxury-btn-leave:hover {
+            background: rgba(216, 167, 184, 0.2);
+            border-color: var(--rose-mist);
+            color: #ffffff;
+        }
+
         /* مقاسات شاشات اللابتوب */
         @media (min-width: 761px) {
             #navDrawer.side-drawer {
@@ -1721,6 +1855,24 @@
             <button type="button" class="close-btn" id="closeInfoModalBtn" style="position: absolute; top: 14px; right: 16px;">×</button>
             <h4 id="infoModalTitle" style="color: var(--champagne-bright); font-size: 1.2rem; margin-bottom: 10px;"></h4>
             <p id="infoModalBody" style="color: var(--text-muted); line-height: 1.65; font-size: 0.9rem; white-space: pre-line;"></p>
+        </div>
+    </div>
+
+    <!-- نافذة التأكيد الملكية الناعمة قبل تسجيل الخروج أو مغادرة المتجر -->
+    <div class="luxury-confirm-overlay" id="luxuryConfirmModal" role="dialog" aria-modal="true" aria-labelledby="luxuryConfirmTitle">
+        <div class="luxury-confirm-dialog">
+            <div class="luxury-confirm-crest" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8L12 2Z"></path>
+                </svg>
+            </div>
+            <div class="luxury-confirm-kicker">VIP STORE CONCIERGE</div>
+            <h4 class="luxury-confirm-title" id="luxuryConfirmTitle">Confirm Departure</h4>
+            <p class="luxury-confirm-desc" id="luxuryConfirmDesc">Are you sure you wish to leave VIP STORE?</p>
+            <div class="luxury-confirm-actions">
+                <button type="button" class="luxury-btn-stay" id="luxuryConfirmStayBtn">Stay in Boutique</button>
+                <button type="button" class="luxury-btn-leave" id="luxuryConfirmLeaveBtn">Confirm</button>
+            </div>
         </div>
     </div>
 
@@ -3659,12 +3811,96 @@
             const hasOpenDrawer =
                 document.getElementById("navDrawer").classList.contains("open") ||
                 document.getElementById("cartDrawer").classList.contains("open") ||
-                document.getElementById("infoModal").classList.contains("open");
+                document.getElementById("infoModal").classList.contains("open") ||
+                document.getElementById("luxuryConfirmModal").classList.contains("open");
             document.documentElement.classList.toggle("scroll-locked", hasOpenDrawer);
             document.body.classList.toggle("scroll-locked", hasOpenDrawer);
         }
 
-        function closeAllDrawers() {
+        let luxuryConfirmCallback = null;
+
+        function getConfirmCopy(type) {
+            const isAr = currentLang === "ar";
+            if (type === "signout") {
+                return isAr ? {
+                    title: "تأكيد تسجيل الخروج",
+                    desc: "هل ترغب بالتأكيد في تسجيل الخروج من حسابك في VIP STORE؟",
+                    stay: "البقاء في المتجر",
+                    leave: "تسجيل الخروج"
+                } : {
+                    title: "Confirm Sign Out",
+                    desc: "Are you sure you wish to sign out from your VIP STORE session?",
+                    stay: "Stay Connected",
+                    leave: "Sign Out"
+                };
+            }
+            return isAr ? {
+                title: "مغادرة VIP STORE؟",
+                desc: "يبدو أنك على وشك مغادرة بوتيك VIP STORE أو العودة للصفحة السابقة. هل تود المتابعة؟",
+                stay: "البقاء في البوتيك",
+                leave: "مغادرة المتجر"
+            } : {
+                title: "Leaving VIP STORE?",
+                desc: "You are about to navigate away from VIP STORE Boutique. Would you like to remain here or proceed?",
+                stay: "Stay in Boutique",
+                leave: "Leave Store"
+            };
+        }
+
+        function openLuxuryConfirmModal(type, onConfirm) {
+            const modal = document.getElementById("luxuryConfirmModal");
+            if (!modal) return;
+            const copy = getConfirmCopy(type);
+            document.getElementById("luxuryConfirmTitle").textContent = copy.title;
+            document.getElementById("luxuryConfirmDesc").textContent = copy.desc;
+            document.getElementById("luxuryConfirmStayBtn").textContent = copy.stay;
+            document.getElementById("luxuryConfirmLeaveBtn").textContent = copy.leave;
+            luxuryConfirmCallback = typeof onConfirm === "function" ? onConfirm : null;
+            modal.classList.add("open");
+            syncBodyScrollLock();
+        }
+
+        function closeLuxuryConfirmModal() {
+            const modal = document.getElementById("luxuryConfirmModal");
+            if (!modal) return;
+            modal.classList.remove("open");
+            luxuryConfirmCallback = null;
+            syncBodyScrollLock();
+        }
+
+        /* ============================================================
+           حماية ضد الرجوع أو السحب بالخطأ على الموبايل + تأكيد تسجيل الخروج
+           ============================================================ */
+        let allowExitNavigation = false;
+
+        function initNavigationExitGuard() {
+            try {
+                history.replaceState({ vipStoreBase: true }, "", window.location.href);
+                history.pushState({ vipStoreGuard: true }, "", window.location.href);
+            } catch (e) {}
+
+            window.addEventListener("popstate", () => {
+                if (allowExitNavigation) return;
+
+                // إعادة تثبيت الحالة لمنع الخروج الفوري غير المقصود
+                try {
+                    history.pushState({ vipStoreGuard: true }, "", window.location.href);
+                } catch (e) {}
+
+                openLuxuryConfirmModal("leave", () => {
+                    allowExitNavigation = true;
+                    window.history.go(-2);
+                });
+            });
+
+            window.addEventListener("beforeunload", (e) => {
+                if (allowExitNavigation) return;
+                e.preventDefault();
+                e.returnValue = "";
+            });
+        }
+
+        function closeDrawers() {
             document.getElementById("navDrawer").classList.remove("open");
             document.getElementById("cartDrawer").classList.remove("open");
             document.getElementById("drawerBackdrop").classList.remove("open");
@@ -3672,102 +3908,164 @@
         }
 
         function openDrawer(id) {
-            closeAllDrawers();
-            document.getElementById("langDropdownMenu").classList.remove("open");
+            closeDrawers();
             document.getElementById(id).classList.add("open");
             document.getElementById("drawerBackdrop").classList.add("open");
             syncBodyScrollLock();
         }
 
-        function openPolicyModal(key) {
-            const p = POLICIES[key];
-            if (!p) return;
-            closeAllDrawers();
-            const isRtlLang = ["ar", "fa", "ur"].includes(currentLang);
-            document.getElementById("infoModalTitle").textContent = isRtlLang ? p.titleAr : p.titleEn;
-            document.getElementById("infoModalBody").textContent = isRtlLang ? p.bodyAr : p.bodyEn;
+        function openModal(title, body) {
+            document.getElementById("infoModalTitle").textContent = title;
+            document.getElementById("infoModalBody").textContent = body;
             document.getElementById("infoModal").classList.add("open");
             syncBodyScrollLock();
         }
 
+        function closeModal() {
+            document.getElementById("infoModal").classList.remove("open");
+            syncBodyScrollLock();
+        }
+
         function updatePiUI() {
-            const loginBtn = document.getElementById("piLoginBtn");
-            const shortLabel = document.getElementById("piUserShortLabel");
+            const btn = document.getElementById("piLoginBtn");
+            const label = document.getElementById("piUserShortLabel");
             const banner = document.getElementById("piStatusBanner");
-            if (!loginBtn || !shortLabel || !banner) return;
+            const logoutBtn = document.getElementById("piLogoutArrowBtn");
+
+            if (logoutBtn) logoutBtn.style.display = "inline-flex";
 
             if (piUser && piUser.username) {
-                loginBtn.classList.add("signed-in");
-                shortLabel.textContent = `@${piUser.username}`;
+                btn.classList.add("signed-in");
+                label.textContent = `@${piUser.username}`;
                 banner.style.display = "block";
                 banner.textContent = currentLang === "ar"
-                    ? `مرحباً بك في VIP STORE @${piUser.username} (متصل عبر Pi)`
-                    : `VIP STORE Connected as @${piUser.username} via Pi`;
+                    ? `VIP STORE — متصل عبر Pi: @${piUser.username}`
+                    : `VIP STORE — Connected with Pi: @${piUser.username}`;
             } else {
-                loginBtn.classList.remove("signed-in");
-                shortLabel.textContent = "👤";
+                btn.classList.remove("signed-in");
+                label.textContent = "👤";
                 banner.style.display = "none";
-                banner.textContent = "";
             }
         }
 
-        async function handlePiLogin() {
-            if (isPiAuthenticating) return;
-            initPiSdk();
-
-            if (!isInsidePiBrowser()) {
-                startExternalSignIn();
-                return;
-            }
-
-            isPiAuthenticating = true;
-            const loginBtn = document.getElementById("piLoginBtn");
-            const shortLabel = document.getElementById("piUserShortLabel");
-            const prevText = shortLabel ? shortLabel.textContent : "👤";
-            if (loginBtn) loginBtn.disabled = true;
-            if (shortLabel) shortLabel.textContent = "...";
-
-            try {
-                if (!window.Pi || typeof window.Pi.authenticate !== "function") {
-                    throw new Error("Pi SDK authenticate unavailable");
-                }
-                const auth = await window.Pi.authenticate(["username", "payments", "wallet_address"], () => {});
-                accessToken = (auth && auth.accessToken) || null;
-                let resolvedUser = {
-                    username: (auth && auth.user && auth.user.username) ? String(auth.user.username).trim() : "Pi Pioneer",
-                    uid: (auth && auth.user && auth.user.uid) ? auth.user.uid : "",
-                    store: PI_STORE_NAME,
-                    mode: "pi"
-                };
-                if (accessToken) {
-                    try {
-                        const me = await fetchMe(accessToken);
-                        if (me && me.username) {
-                            resolvedUser.username = String(me.username).trim();
-                            resolvedUser.uid = me.uid || resolvedUser.uid;
-                        }
-                    } catch (e) {}
-                }
-                piUser = resolvedUser;
-                savePiSession(resolvedUser);
-                updatePiUI();
-                syncUserToA2UConsole(resolvedUser);
-                showToast(currentLang === "ar" ? `تم تسجيل الدخول @${resolvedUser.username}` : `Signed in as @${resolvedUser.username}`);
-            } catch (err) {
-                if (shortLabel) shortLabel.textContent = prevText;
-                showToast(currentLang === "ar" ? "تعذر تسجيل الدخول عبر Pi" : "Pi sign-in failed. Please try again.");
-            } finally {
-                isPiAuthenticating = false;
-                if (loginBtn) loginBtn.disabled = false;
-            }
-        }
-
-        function handlePiSignOut() {
+        function executePiSignOut() {
             piUser = null;
             accessToken = null;
             savePiSession(null);
             updatePiUI();
-            showToast(currentLang === "ar" ? "تم تسجيل الخروج" : "Signed out");
+            showToast(currentLang === "ar" ? "تم تسجيل الخروج من VIP STORE" : "Signed out from VIP STORE");
+        }
+
+        function handlePiSignOut() {
+            openLuxuryConfirmModal("signout", executePiSignOut);
+        }
+
+        async function handlePiLogin() {
+            if (isPiAuthenticating) return;
+            if (!isInsidePiBrowser()) {
+                startExternalSignIn();
+                return;
+            }
+            isPiAuthenticating = true;
+            try {
+                safeInitPi();
+                const auth = await window.Pi.authenticate(["username", "payments", "wallet_address"], () => {});
+                accessToken = auth.accessToken;
+                const me = await fetchMe(auth.accessToken);
+                piUser = {
+                    username: (me && me.username) ? String(me.username).trim() : "Pi Pioneer",
+                    uid: (me && me.uid) ? me.uid : "",
+                    store: PI_STORE_NAME,
+                    mode: "pi"
+                };
+                savePiSession(piUser);
+                updatePiUI();
+                syncUserToA2UConsole(piUser);
+                showToast(currentLang === "ar" ? `مرحباً بك في VIP STORE @${piUser.username}` : `Welcome to VIP STORE, @${piUser.username}`);
+            } catch (e) {
+                showToast(currentLang === "ar" ? "تعذر تسجيل الدخول عبر Pi" : "Pi sign-in failed or cancelled");
+            } finally {
+                isPiAuthenticating = false;
+            }
+        }
+
+        function renderFilteredProducts() {
+            const grid = document.getElementById("productsGrid");
+            const chipsRow = document.getElementById("filterChipsRow");
+            const titleEl = document.getElementById("showcaseTitle");
+            const q = document.getElementById("searchInput").value.trim().toLowerCase();
+
+            const catObj = CATEGORIES.find(c => c.id === activeCat);
+            if (q) {
+                titleEl.textContent = `${t("searchLabel")} "${document.getElementById("searchInput").value.trim()}"`;
+            } else if (catObj) {
+                titleEl.textContent = getCatName(catObj);
+            } else if (activeBrand !== "all") {
+                titleEl.textContent = activeBrand;
+            } else {
+                titleEl.textContent = t("allDepartments");
+            }
+
+            chipsRow.innerHTML = "";
+            const allChip = document.createElement("button");
+            allChip.type = "button";
+            allChip.className = "filter-chip" + (activeBrand === "all" ? " active" : "");
+            allChip.textContent = t("allMaisons");
+            allChip.addEventListener("click", () => {
+                activeBrand = "all";
+                renderFilteredProducts();
+            });
+            chipsRow.appendChild(allChip);
+
+            BRANDS.forEach(b => {
+                const chip = document.createElement("button");
+                chip.type = "button";
+                chip.className = "filter-chip" + (activeBrand === b ? " active" : "");
+                chip.textContent = b;
+                chip.addEventListener("click", () => {
+                    activeBrand = b;
+                    renderFilteredProducts();
+                });
+                chipsRow.appendChild(chip);
+            });
+
+            const filtered = PRODUCTS.filter(p => {
+                const matchCat = activeCat === "all" || p.cat === activeCat;
+                const matchBrand = activeBrand === "all" || p.brand === activeBrand;
+                const pName = getProdName(p).toLowerCase();
+                const pDesc = getProdDesc(p).toLowerCase();
+                const matchQ = !q || pName.includes(q) || pDesc.includes(q) || p.brand.toLowerCase().includes(q);
+                return matchCat && matchBrand && matchQ;
+            });
+
+            grid.innerHTML = "";
+            if (filtered.length === 0) {
+                grid.innerHTML = `<p style="color: var(--text-muted);">${t("noMatchingItems")}</p>`;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const pName = getProdName(item);
+                const pDesc = getProdDesc(item);
+                const card = document.createElement("div");
+                card.className = "product-card";
+                card.innerHTML = `
+                    <img src="${item.img}" alt="${pName}" class="product-img" onerror="this.src='https://placehold.co/400x280/141936/ecd6a6?text=VIP'">
+                    <div class="product-body">
+                        <div>
+                            <div style="font-size:0.74rem;color:var(--rose-mist);font-weight:700;margin-bottom:3px;">${item.brand}</div>
+                            <div class="product-title">${pName}</div>
+                            <div class="product-desc">${pDesc}</div>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">${item.pricePi.toFixed(2)} π</span>
+                            <button type="button" class="add-cart-btn">${t("addToCart")}</button>
+                        </div>
+                    </div>
+                `;
+                card.querySelector(".add-cart-btn").addEventListener("click", () => addToCart(item.id));
+                grid.appendChild(card);
+            });
         }
 
         async function handlePiCheckout() {
@@ -3781,9 +4079,8 @@
                 return;
             }
 
-            initPiSdk();
             if (!window.Pi || typeof window.Pi.createPayment !== "function") {
-                showToast(currentLang === "ar" ? "يرجى فتح المتجر داخل متصفح Pi Browser لإتمام الدفع" : "Please open inside Pi Browser to complete Pi payments.");
+                showToast(currentLang === "ar" ? "الدفع متاح داخل متصفح Pi Browser" : "Pi payments require Pi Browser");
                 return;
             }
 
@@ -3791,244 +4088,103 @@
                 await window.Pi.createPayment(
                     {
                         amount: Number(totalPi.toFixed(2)),
-                        memo: `${PI_STORE_NAME} Order`,
-                        metadata: { store: PI_STORE_NAME, itemsCount: cart.length }
+                        memo: "VIP STORE Order",
+                        metadata: { itemsCount: cart.length }
                     },
                     {
                         onReadyForServerApproval: () => {},
                         onReadyForServerCompletion: () => {
                             cart = [];
                             renderCart();
-                            closeAllDrawers();
-                            showToast(currentLang === "ar" ? "تم إتمام الدفع بنجاح" : "Pi payment completed");
+                            closeDrawers();
+                            showToast(currentLang === "ar" ? "تم إتمام الدفع بنجاح" : "Payment completed");
                         },
                         onCancel: () => {
-                            showToast(currentLang === "ar" ? "تم إلغاء عملية الدفع" : "Payment cancelled");
+                            showToast(currentLang === "ar" ? "تم إلغاء الدفع" : "Payment cancelled");
                         },
                         onError: () => {
-                            showToast(currentLang === "ar" ? "حدث خطأ أثناء الدفع عبر Pi" : "Pi payment error");
+                            showToast(currentLang === "ar" ? "حدث خطأ أثناء الدفع" : "Payment error");
                         }
                     }
                 );
             } catch (e) {
-                showToast(currentLang === "ar" ? "تعذر بدء الدفع عبر Pi" : "Unable to start Pi payment");
+                showToast(currentLang === "ar" ? "تعذر بدء عملية الدفع" : "Unable to start Pi payment");
             }
         }
 
-        function renderFilteredProducts() {
-            const titleEl = document.getElementById("showcaseTitle");
-            const chipsRow = document.getElementById("filterChipsRow");
-            const grid = document.getElementById("productsGrid");
-            const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+        /* ============================================================
+           تحريك النقاط المضيئة والنجوم في البنر الرئيسي
+           ============================================================ */
+        (function initHeroCanvasParticles() {
+            const canvas = document.getElementById("heroMotionCanvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) return;
 
-            if (!titleEl || !chipsRow || !grid) return;
+            let width = 0;
+            let height = 0;
+            let particles = [];
 
-            const catObj = CATEGORIES.find(c => c.id === activeCat);
-            if (query) {
-                titleEl.textContent = `${t("searchLabel")} "${query}"`;
-            } else if (catObj) {
-                titleEl.textContent = getCatName(catObj);
-            } else {
-                titleEl.textContent = t("allDepartments");
+            function resize() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                width = rect.width || window.innerWidth;
+                height = rect.height || 380;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                const count = width < 760 ? 28 : 48;
+                particles = Array.from({ length: count }, (_, i) => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: 0.9 + Math.random() * 1.9,
+                    vx: (Math.random() - 0.5) * 0.28,
+                    vy: -0.12 - Math.random() * 0.25,
+                    phase: i * 0.7,
+                    color: i % 3 === 0 ? "236, 214, 166" : (i % 3 === 1 ? "216, 167, 184" : "140, 196, 184")
+                }));
             }
 
-            chipsRow.innerHTML = "";
-            const allChip = document.createElement("button");
-            allChip.type = "button";
-            allChip.className = `filter-chip ${activeBrand === "all" ? "active" : ""}`;
-            allChip.textContent = t("allMaisons");
-            allChip.addEventListener("click", () => {
-                activeBrand = "all";
-                renderFilteredProducts();
-            });
-            chipsRow.appendChild(allChip);
+            function render() {
+                ctx.clearRect(0, 0, width, height);
+                for (const p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.phase += 0.03;
 
-            BRANDS.forEach(brandName => {
-                const chip = document.createElement("button");
-                chip.type = "button";
-                chip.className = `filter-chip ${activeBrand === brandName ? "active" : ""}`;
-                chip.textContent = brandName;
-                chip.addEventListener("click", () => {
-                    activeBrand = brandName;
-                    renderFilteredProducts();
-                });
-                chipsRow.appendChild(chip);
-            });
+                    if (p.y < -10) {
+                        p.y = height + 10;
+                        p.x = Math.random() * width;
+                    }
+                    if (p.x < -10) p.x = width + 10;
+                    if (p.x > width + 10) p.x = -10;
 
-            const filtered = PRODUCTS.filter(p => {
-                const matchesCat = activeCat === "all" || p.cat === activeCat;
-                const matchesBrand = activeBrand === "all" || p.brand.toLowerCase() === activeBrand.toLowerCase();
-                const pName = getProdName(p).toLowerCase();
-                const pDesc = getProdDesc(p).toLowerCase();
-                const matchesQuery = !query ||
-                    pName.includes(query) ||
-                    pDesc.includes(query) ||
-                    p.brand.toLowerCase().includes(query);
-                return matchesCat && matchesBrand && matchesQuery;
-            });
-
-            grid.innerHTML = "";
-            if (filtered.length === 0) {
-                grid.innerHTML = `<p style="color: var(--text-muted); font-size: 0.92rem;">${t("noMatchingItems")}</p>`;
-                return;
+                    const alpha = 0.25 + 0.55 * Math.abs(Math.sin(p.phase));
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${p.color}, ${alpha.toFixed(2)})`;
+                    ctx.fill();
+                }
+                requestAnimationFrame(render);
             }
 
-            filtered.forEach(prod => {
-                const pName = getProdName(prod);
-                const pDesc = getProdDesc(prod);
-                const card = document.createElement("div");
-                card.className = "product-card";
-                card.innerHTML = `
-                    <img src="${prod.img}" alt="${pName}" class="product-img" onerror="this.src='https://placehold.co/400x280/141936/ecd6a6?text=VIP'">
-                    <div class="product-body">
-                        <div>
-                            <div class="product-title">${pName}</div>
-                            <div class="product-desc">${pDesc}</div>
-                        </div>
-                        <div class="product-footer">
-                            <span class="product-price">${prod.pricePi.toFixed(2)} π</span>
-                            <button type="button" class="add-cart-btn">${t("addToCart")}</button>
-                        </div>
-                    </div>
-                `;
-                card.querySelector(".add-cart-btn").addEventListener("click", () => addToCart(prod.id));
-                grid.appendChild(card);
-            });
-        }
+            window.addEventListener("resize", resize);
+            resize();
+            requestAnimationFrame(render);
+        })();
 
-        window.addEventListener("DOMContentLoaded", () => {
+        /* ============================================================
+           تهيئة الأحداث عند تحميل الصفحة
+           ============================================================ */
+        window.addEventListener("DOMContentLoaded", async () => {
             initPiSdk();
-            handleOAuthCallback();
-            updateNavDrawerLabels();
+            await handleOAuthCallback();
+            updatePiUI();
             renderCategories();
             renderSitemap();
             renderCart();
-
-            const vid = document.getElementById("heroBannerVideo");
-            if (vid) {
-                if (window.innerWidth <= 760) {
-                    try { vid.pause(); } catch (e) {}
-                    vid.style.display = "none";
-                } else {
-                    vid.muted = true;
-                    vid.defaultMuted = true;
-                    vid.playsInline = true;
-                    vid.setAttribute("playsinline", "");
-                    vid.setAttribute("webkit-playsinline", "");
-                    vid.addEventListener("error", () => {
-                        try { vid.pause(); } catch (e) {}
-                        vid.style.display = "none";
-                    }, { passive: true });
-                }
-            }
-
-            // تشغيل مشهد النقاط المضيئة الهادئة بألوان متناغمة داخل البنر
-            (function startHeroMotionVideoScene() {
-                const canvas = document.getElementById("heroMotionCanvas");
-                const banner = document.getElementById("heroBannerWrapper");
-                if (!canvas || !banner) return;
-                const ctx = canvas.getContext("2d");
-                if (!ctx) return;
-
-                let width = 0;
-                let height = 0;
-                let frameTick = 0;
-
-                const paletteSparks = [
-                    [236, 214, 166],
-                    [216, 167, 184],
-                    [140, 196, 184],
-                    [196, 178, 245]
-                ];
-
-                const twinklingStars = Array.from({ length: 68 }, (_, idx) => {
-                    const rgb = paletteSparks[idx % paletteSparks.length];
-                    return {
-                        xRatio: ((idx * 43 + 17) % 100) / 100,
-                        yRatio: ((idx * 67 + 29) % 100) / 100,
-                        radius: 0.9 + (idx % 3) * 0.6,
-                        vx: (((idx % 9) - 4) * 0.022),
-                        vy: (((idx % 7) - 3) * 0.018),
-                        freqX: 0.004 + (idx % 6) * 0.0008,
-                        freqY: 0.0035 + (idx % 5) * 0.0009,
-                        ampX: 3.5 + (idx % 4) * 1.4,
-                        ampY: 3 + (idx % 3) * 1.3,
-                        twinkleSpeed: 0.009 + (idx % 7) * 0.0022,
-                        phase: idx * 0.83,
-                        hasSparkleCross: idx % 4 === 0,
-                        rgb
-                    };
-                });
-
-                function resizeHeroCanvas() {
-                    const rect = banner.getBoundingClientRect();
-                    width = Math.max(1, Math.floor(rect.width || window.innerWidth || 360));
-                    height = Math.max(1, Math.floor(rect.height || 340));
-                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                    canvas.style.width = `${width}px`;
-                    canvas.style.height = `${height}px`;
-                    canvas.width = Math.floor(width * dpr);
-                    canvas.height = Math.floor(height * dpr);
-                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                }
-
-                function renderMotionFrame() {
-                    frameTick += 1;
-                    if (!width || !height) {
-                        resizeHeroCanvas();
-                    }
-                    ctx.clearRect(0, 0, width, height);
-
-                    twinklingStars.forEach(star => {
-                        const organicX = Math.sin(frameTick * star.freqX + star.phase) * star.ampX +
-                            Math.cos(frameTick * star.freqX * 0.45 - star.phase) * (star.ampX * 0.45);
-                        const organicY = Math.cos(frameTick * star.freqY + star.phase * 1.2) * star.ampY +
-                            Math.sin(frameTick * star.freqY * 0.5 + star.phase) * (star.ampY * 0.45);
-
-                        const rawX = ((star.xRatio * width) + frameTick * star.vx + organicX) % width;
-                        const px = rawX < 0 ? rawX + width : rawX;
-                        const rawY = ((star.yRatio * height) + frameTick * star.vy + organicY) % height;
-                        const py = rawY < 0 ? rawY + height : rawY;
-
-                        const shimmerWave = 0.5 + 0.5 * Math.sin(frameTick * star.twinkleSpeed + star.phase);
-                        const alpha = (0.22 + Math.pow(shimmerWave, 2.0) * 0.68).toFixed(3);
-                        const [r, g, b] = star.rgb;
-
-                        ctx.save();
-                        ctx.beginPath();
-                        ctx.arc(px, py, star.radius, 0, Math.PI * 2);
-                        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
-                        ctx.fill();
-
-                        if (star.hasSparkleCross && shimmerWave > 0.52) {
-                            const rayLen = star.radius * (2.2 + shimmerWave * 1.7);
-                            const rayAlpha = ((shimmerWave - 0.52) * 1.4).toFixed(3);
-                            ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${rayAlpha})`;
-                            ctx.lineWidth = 0.75;
-                            ctx.beginPath();
-                            ctx.moveTo(px - rayLen, py);
-                            ctx.lineTo(px + rayLen, py);
-                            ctx.moveTo(px, py - rayLen);
-                            ctx.lineTo(px, py + rayLen);
-                            ctx.stroke();
-                        }
-                        ctx.restore();
-                    });
-
-                    requestAnimationFrame(renderMotionFrame);
-                }
-
-                resizeHeroCanvas();
-                renderMotionFrame();
-                setTimeout(resizeHeroCanvas, 120);
-                window.addEventListener("resize", resizeHeroCanvas);
-                window.addEventListener("orientationchange", () => setTimeout(resizeHeroCanvas, 150));
-                if (typeof ResizeObserver !== "undefined") {
-                    const ro = new ResizeObserver(resizeHeroCanvas);
-                    ro.observe(banner);
-                }
-                requestAnimationFrame(renderMotionFrame);
-            })();
+            initNavigationExitGuard();
 
             document.getElementById("brandHomeLink").addEventListener("click", (e) => {
                 e.preventDefault();
@@ -4038,8 +4194,59 @@
             });
 
             document.getElementById("exploreBtn").addEventListener("click", () => openShowcase("all", "all"));
-            document.getElementById("vipMembershipBtn").addEventListener("click", () => openPolicyModal("authenticity"));
             document.getElementById("backHomeBtn").addEventListener("click", backToHome);
+
+            document.getElementById("vipMembershipBtn").addEventListener("click", () => {
+                openModal(
+                    currentLang === "ar" ? "اشتراك عضوية VIP" : "VIP MEMBERSHIP SUBSCRIPTION",
+                    currentLang === "ar"
+                        ? "احصل على أولوية الوصول إلى الإصدارات المحدودة من المصانع الأصلية، وخدمة كونسيرج خاصة، وشحن سريع عالمياً خلال ٩–١٢ يوماً."
+                        : "Gain priority access to limited factory allocations, private concierge sourcing, and 9–12 days worldwide express dispatch."
+                );
+            });
+
+            document.getElementById("menuBtn").addEventListener("click", () => openDrawer("navDrawer"));
+            document.getElementById("cartIconBtn").addEventListener("click", () => openDrawer("cartDrawer"));
+            document.getElementById("closeNavDrawerBtn").addEventListener("click", closeDrawers);
+            document.getElementById("closeCartDrawerBtn").addEventListener("click", closeDrawers);
+            document.getElementById("drawerBackdrop").addEventListener("click", closeDrawers);
+
+            document.querySelectorAll("#navDrawer [data-nav-action]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const act = btn.getAttribute("data-nav-action");
+                    closeDrawers();
+                    if (act === "home") backToHome();
+                    else if (act === "services") openModal(POLICIES.services.titleEn, currentLang === "ar" ? POLICIES.services.bodyAr : POLICIES.services.bodyEn);
+                    else if (act === "vip") document.getElementById("vipMembershipBtn").click();
+                    else if (act === "contact") openModal(POLICIES.contact.titleEn, currentLang === "ar" ? POLICIES.contact.bodyAr : POLICIES.contact.bodyEn);
+                });
+            });
+
+            document.querySelectorAll("#navDrawer [data-cat]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const cat = btn.getAttribute("data-cat");
+                    closeDrawers();
+                    openShowcase(cat, "all");
+                });
+            });
+
+            const searchInput = document.getElementById("searchInput");
+            const searchClearBtn = document.getElementById("searchClearBtn");
+            searchInput.addEventListener("input", () => {
+                const val = searchInput.value.trim();
+                searchClearBtn.style.display = val ? "inline-block" : "none";
+                if (!val && document.getElementById("productsShowcase").style.display === "block" && activeCat === "all" && activeBrand === "all") {
+                    backToHome();
+                } else if (val) {
+                    openShowcase(activeCat, activeBrand);
+                }
+            });
+
+            searchClearBtn.addEventListener("click", () => {
+                searchInput.value = "";
+                searchClearBtn.style.display = "none";
+                backToHome();
+            });
 
             const langMenuBtn = document.getElementById("langMenuBtn");
             const langDropdownMenu = document.getElementById("langDropdownMenu");
@@ -4049,10 +4256,8 @@
             });
 
             document.querySelectorAll(".lang-option-btn").forEach(btn => {
-                btn.addEventListener("click", (e) => {
-                    e.stopPropagation();
-                    const selected = btn.getAttribute("data-lang");
-                    setLanguage(selected);
+                btn.addEventListener("click", () => {
+                    setLanguage(btn.getAttribute("data-lang"));
                     langDropdownMenu.classList.remove("open");
                 });
             });
@@ -4061,104 +4266,49 @@
                 langDropdownMenu.classList.remove("open");
             });
 
-            const searchInput = document.getElementById("searchInput");
-            const clearBtn = document.getElementById("searchClearBtn");
-            searchInput.addEventListener("input", () => {
-                const q = searchInput.value.trim();
-                clearBtn.style.display = q ? "inline-block" : "none";
-                if (!q) {
-                    backToHome();
-                } else {
-                    openShowcase("all", "all");
-                }
-            });
-
-            clearBtn.addEventListener("click", () => {
-                searchInput.value = "";
-                clearBtn.style.display = "none";
-                backToHome();
-            });
-
-            document.getElementById("menuBtn").addEventListener("click", () => openDrawer("navDrawer"));
-            document.getElementById("cartIconBtn").addEventListener("click", () => openDrawer("cartDrawer"));
-            document.getElementById("closeNavDrawerBtn").addEventListener("click", closeAllDrawers);
-            document.getElementById("closeCartDrawerBtn").addEventListener("click", closeAllDrawers);
-            document.getElementById("drawerBackdrop").addEventListener("click", closeAllDrawers);
-
-            document.getElementById("drawerBackdrop").addEventListener("touchmove", (e) => {
-                e.preventDefault();
-            }, { passive: false });
-
-            document.getElementById("drawerBackdrop").addEventListener("wheel", (e) => {
-                e.preventDefault();
-            }, { passive: false });
-
-            document.querySelectorAll("#navDrawer .drawer-nav-btn").forEach(btn => {
-                btn.addEventListener("click", () => {
-                    const navAction = btn.getAttribute("data-nav-action");
-                    const cat = btn.getAttribute("data-cat");
-                    closeAllDrawers();
-
-                    if (navAction === "home") {
-                        backToHome();
-                        window.scrollTo({ top: 0, behavior: "smooth" });
-                        return;
-                    }
-                    if (navAction === "about") {
-                        openPolicyModal("about");
-                        return;
-                    }
-                    if (navAction === "services") {
-                        openPolicyModal("services");
-                        return;
-                    }
-                    if (navAction === "vip") {
-                        openPolicyModal("authenticity");
-                        return;
-                    }
-                    if (navAction === "contact") {
-                        openPolicyModal("contact");
-                        return;
-                    }
-
-                    if (cat === "all") backToHome();
-                    else if (cat) openShowcase(cat, "all");
-                });
-            });
-
             document.getElementById("piLoginBtn").addEventListener("click", handlePiLogin);
             document.getElementById("piLogoutArrowBtn").addEventListener("click", handlePiSignOut);
             document.getElementById("checkoutPiBtn").addEventListener("click", handlePiCheckout);
 
-            document.getElementById("sitemapToggleBtn").addEventListener("click", (e) => {
-                e.preventDefault();
-                e.stopPropagation();
+            document.getElementById("luxuryConfirmStayBtn").addEventListener("click", closeLuxuryConfirmModal);
+            document.getElementById("luxuryConfirmLeaveBtn").addEventListener("click", () => {
+                const cb = luxuryConfirmCallback;
+                closeLuxuryConfirmModal();
+                if (typeof cb === "function") cb();
+            });
+
+            document.getElementById("luxuryConfirmModal").addEventListener("click", (e) => {
+                if (e.target.id === "luxuryConfirmModal") {
+                    closeLuxuryConfirmModal();
+                }
+            });
+
+            document.getElementById("sitemapToggleBtn").addEventListener("click", () => {
                 document.getElementById("sitemapPanel").classList.toggle("open");
             });
 
             document.querySelectorAll(".policy-link-btn").forEach(btn => {
                 btn.addEventListener("click", () => {
-                    const key = btn.getAttribute("data-policy");
-                    openPolicyModal(key);
+                    const pKey = btn.getAttribute("data-policy");
+                    const pObj = POLICIES[pKey];
+                    if (pObj) {
+                        openModal(
+                            currentLang === "ar" ? pObj.titleAr : pObj.titleEn,
+                            currentLang === "ar" ? pObj.bodyAr : pObj.bodyEn
+                        );
+                    }
                 });
-            });
-
-            document.getElementById("closeInfoModalBtn").addEventListener("click", () => {
-                document.getElementById("infoModal").classList.remove("open");
-                syncBodyScrollLock();
-            });
-
-            document.getElementById("infoModal").addEventListener("click", (e) => {
-                if (e.target.id === "infoModal") {
-                    e.currentTarget.classList.remove("open");
-                    syncBodyScrollLock();
-                }
             });
 
             document.getElementById("newsletterForm").addEventListener("submit", (e) => {
                 e.preventDefault();
                 document.getElementById("newsletterEmail").value = "";
-                showToast(currentLang === "ar" ? "تم اشتراكك بنجاح" : "Subscribed successfully");
+                showToast(currentLang === "ar" ? "تم اشتراكك في نشرة VIP بنجاح" : "Subscribed to Private VIP Dispatch");
+            });
+
+            document.getElementById("closeInfoModalBtn").addEventListener("click", closeModal);
+            document.getElementById("infoModal").addEventListener("click", (e) => {
+                if (e.target.id === "infoModal") closeModal();
             });
         });
     </script>
