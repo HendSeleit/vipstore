@@ -170,14 +170,17 @@
         }
 
         .brand-header-logo {
-            width: 44px;
-            height: 44px;
-            border-radius: 0;
-            object-fit: contain;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
             flex-shrink: 0;
-            border: none;
-            background: transparent;
-            filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.55));
+            border: 1px solid var(--border-accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #0d1022;
+            overflow: hidden;
         }
 
         .brand-title-text {
@@ -533,14 +536,17 @@
         }
 
         .hero-center-logo {
-            width: 132px;
-            height: 132px;
-            border-radius: 0;
-            object-fit: contain;
-            border: none;
-            background: transparent;
-            box-shadow: none;
-            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
+            width: 102px;
+            height: 102px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid var(--border-accent);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.58);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #0d1022;
+            overflow: hidden;
         }
 
         .hero-emblem-caption {
@@ -694,85 +700,19 @@
             border-radius: 16px;
             padding: 16px;
             display: flex;
-            flex-direction: column;
+            align-items: center;
             justify-content: space-between;
             gap: 12px;
             cursor: pointer;
-            transition: all 0.28s ease;
+            transition: all 0.22s ease;
             text-align: left;
             direction: ltr;
-            position: relative;
-            overflow: hidden;
-            isolation: isolate;
-            min-height: 224px;
-        }
-
-        /* النصف السفلي المتحرك لكل قسم مع حركة بطيئة وناعمة وطبقة ظل خفيفة */
-        .category-motion-half {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            height: 54%;
-            z-index: 0;
-            overflow: hidden;
-            pointer-events: none;
-            border-top: 1px solid rgba(223, 196, 141, 0.22);
-        }
-
-        .category-motion-canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            display: block;
-            transform: scale(1.03);
-            transition: transform 0.6s ease;
-        }
-
-        .category-motion-shade {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                180deg,
-                rgba(14, 17, 38, 0.94) 0%,
-                rgba(16, 19, 42, 0.42) 38%,
-                rgba(10, 13, 28, 0.34) 75%,
-                rgba(7, 9, 20, 0.56) 100%
-            );
-            pointer-events: none;
-        }
-
-        .category-card-top {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 12px;
-            width: 100%;
-        }
-
-        .category-card-bottom {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 10px;
-            width: 100%;
-            padding-top: 12px;
         }
 
         .category-card:hover {
             background: var(--bg-card-hover);
             border-color: var(--border-strong);
             transform: translateY(-2px);
-            box-shadow: 0 12px 28px rgba(4, 6, 16, 0.55);
-        }
-
-        .category-card:hover .category-motion-canvas {
-            transform: scale(1.07);
         }
 
         .category-info {
@@ -793,9 +733,8 @@
             color: var(--text-muted);
             font-size: 0.84rem;
             line-height: 1.42;
-            margin-bottom: 0;
+            margin-bottom: 8px;
             text-align: left;
-            text-shadow: 0 2px 10px rgba(5, 7, 18, 0.85);
         }
 
         .explore-pill {
@@ -803,12 +742,10 @@
             font-size: 0.76rem;
             font-weight: 700;
             color: var(--champagne-bright);
-            background: rgba(14, 17, 38, 0.78);
-            backdrop-filter: blur(4px);
-            border: 1px solid var(--border-accent);
-            padding: 4px 11px;
+            background: rgba(124, 86, 186, 0.2);
+            border: 1px solid var(--border-subtle);
+            padding: 3px 10px;
             border-radius: 999px;
-            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
         }
 
         .category-icon-box {
@@ -816,54 +753,21 @@
             height: 52px;
             border-radius: 12px;
             background: rgba(16, 20, 42, 0.84);
-            backdrop-filter: blur(4px);
             border: 1px solid var(--border-accent);
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--rose-mist);
             flex-shrink: 0;
-            overflow: hidden;
         }
 
-        /* أيقونة SVG راقية لكل قسم */
-        .category-svg-icon {
-            width: 28px;
-            height: 28px;
-            display: block;
-        }
-
-        .sitemap-grid {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .sitemap-chip {
-            background: rgba(114, 78, 176, 0.18);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-main);
-            border-radius: 8px;
-            padding: 6px 11px;
-            font-size: 0.78rem;
-            cursor: pointer;
-            font-family: inherit;
-        }
-
-        .footer-copy {
-            font-size: 0.78rem;
-            color: #8c85a8;
-        }
-
-        /* القوائم الجانبية والنوافذ المنبثقة */
+        /* خلفية القوائم الجانبية والأدراج */
         .drawer-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(4, 6, 15, 0.76);
-            z-index: 160;
+            background: rgba(4, 6, 15, 0.72);
+            z-index: 140;
             display: none;
-            touch-action: none;
         }
 
         .drawer-backdrop.open {
@@ -874,24 +778,16 @@
             position: fixed;
             top: 0;
             bottom: 0;
-            width: fit-content;
-            min-width: 220px;
-            max-width: min(295px, 84vw);
-            height: 100dvh;
-            max-height: 100dvh;
-            background: linear-gradient(180deg, #161936 0%, #100e26 100%);
+            width: min(350px, 88vw);
+            background: var(--bg-modal);
             border: 1px solid var(--border-strong);
-            z-index: 170;
-            padding: 18px 16px 24px;
+            z-index: 150;
+            padding: 18px 16px 22px;
             display: none;
             flex-direction: column;
-            gap: 8px;
+            gap: 10px;
             overflow-y: auto;
-            overflow-x: hidden;
             overscroll-behavior: contain;
-            -webkit-overflow-scrolling: touch;
-            touch-action: pan-y;
-            direction: ltr;
         }
 
         .drawer-section-top,
@@ -899,7 +795,6 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
-            flex-shrink: 0;
         }
 
         .drawer-divider-spaced {
@@ -1063,8 +958,8 @@
                 gap: 10px;
             }
             .hero-center-logo {
-                width: 124px;
-                height: 124px;
+                width: 128px;
+                height: 128px;
             }
             .hero-emblem-caption {
                 font-size: 0.88rem;
@@ -1171,8 +1066,8 @@
                 padding: 18px 14px 20px;
             }
             .hero-center-logo {
-                width: 74px;
-                height: 74px;
+                width: 78px;
+                height: 78px;
             }
             .hero-emblem-caption {
                 display: none;
@@ -1201,19 +1096,18 @@
             .category-card {
                 padding: 12px 10px;
                 gap: 8px;
-                min-height: 198px;
-            }
-            .category-motion-half {
-                height: 52%;
+                align-items: flex-start;
+                flex-direction: column;
             }
             .category-info h3 {
                 font-size: 1.02rem;
                 line-height: 1.25;
-                margin-bottom: 4px;
+                margin-bottom: 5px;
             }
             .category-info p {
-                font-size: 0.73rem;
-                line-height: 1.36;
+                font-size: 0.74rem;
+                line-height: 1.38;
+                margin-bottom: 8px;
             }
             .category-icon-box {
                 width: 34px;
@@ -1454,11 +1348,37 @@
             display: block;
         }
 
+        .sitemap-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .sitemap-chip {
+            background: rgba(145, 128, 214, 0.14);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .sitemap-chip:hover {
+            border-color: var(--border-strong);
+            color: var(--champagne-bright);
+            background: rgba(145, 128, 214, 0.24);
+        }
+
         .footer-links {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 14px;
+            gap: 16px;
             margin-bottom: 14px;
         }
 
@@ -1474,6 +1394,12 @@
 
         .footer-links button:hover {
             color: var(--champagne-bright);
+        }
+
+        .footer-copy {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
         }
 
         @media (max-width: 900px) {
@@ -1514,20 +1440,23 @@
     <header class="site-header" id="siteHeader">
         <div class="header-top-brand-row">
             <a href="#top" class="brand-identity-link" id="brandHomeLink">
-                <!-- اللوجو الأصلي لمتجر VIP STORE في الهيدر -->
-                <svg class="brand-header-logo" viewBox="0 0 180 180" width="44" height="44" aria-label="VIP STORE Logo">
-                    <defs>
-                        <linearGradient id="vipHeaderGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#f7df9c"/>
-                            <stop offset="50%" stop-color="#d8a34a"/>
-                            <stop offset="100%" stop-color="#f2cf7e"/>
-                        </linearGradient>
-                    </defs>
-                    <rect x="44" y="42" width="92" height="92" transform="rotate(-6 90 88)" fill="none" stroke="#ffffff" stroke-width="2.8"/>
-                    <polygon points="90,22 162,138 18,138" fill="none" stroke="url(#vipHeaderGoldGrad)" stroke-width="3.6" stroke-linejoin="round"/>
-                    <text x="90" y="106" text-anchor="middle" fill="url(#vipHeaderGoldGrad)" font-family="Cinzel, 'Montserrat', sans-serif" font-size="44" font-weight="700" letter-spacing="2">VIP</text>
-                    <text x="90" y="128" text-anchor="middle" fill="#ffffff" font-family="'Tajawal', sans-serif" font-size="14" font-weight="700" letter-spacing="3.5">STORE</text>
-                </svg>
+                <!-- لوجو VIP STORE الأصلي بدرجات أهدأ ومتناسقة -->
+                <span class="brand-header-logo" aria-hidden="true">
+                    <svg viewBox="0 0 140 140" width="40" height="40">
+                        <defs>
+                            <linearGradient id="vipSoftGoldHeader" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#e3c992"/>
+                                <stop offset="55%" stop-color="#cfa968"/>
+                                <stop offset="100%" stop-color="#b88d52"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="140" height="140" fill="#0b0e1d"/>
+                        <rect x="39" y="31" width="60" height="74" transform="rotate(-7 69 68)" fill="none" stroke="#d9d4e6" stroke-opacity="0.72" stroke-width="2.4"/>
+                        <polygon points="70,22 121,106 19,106" fill="#0d1124" stroke="url(#vipSoftGoldHeader)" stroke-width="2.8" stroke-linejoin="round"/>
+                        <text x="70" y="76" text-anchor="middle" fill="url(#vipSoftGoldHeader)" font-family="Cinzel, 'Tajawal', sans-serif" font-size="33" font-weight="700" letter-spacing="1.2">VIP</text>
+                        <text x="70" y="94" text-anchor="middle" fill="#e6e2f2" font-family="'Tajawal', sans-serif" font-size="11.5" font-weight="700" letter-spacing="2">STORE</text>
+                    </svg>
+                </span>
                 <span class="brand-title-text">VIP STORE</span>
             </a>
         </div>
@@ -1609,21 +1538,24 @@
 
         <div class="hero-content-layer">
             <div class="hero-center-emblem">
-                <!-- اللوجو الأصلي لمتجر VIP STORE في البنر الرئيسي مع كلمة STORE في مكانها -->
-                <svg class="hero-center-logo" viewBox="0 0 180 180" width="132" height="132" aria-label="VIP STORE Original Logo">
-                    <defs>
-                        <linearGradient id="vipGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#f7df9c"/>
-                            <stop offset="50%" stop-color="#d8a34a"/>
-                            <stop offset="100%" stop-color="#f2cf7e"/>
-                        </linearGradient>
-                    </defs>
-                    <rect x="44" y="42" width="92" height="92" transform="rotate(-6 90 88)" fill="none" stroke="#ffffff" stroke-width="2.6"/>
-                    <polygon points="90,22 162,138 18,138" fill="none" stroke="url(#vipGoldGrad)" stroke-width="3.4" stroke-linejoin="round"/>
-                    <text x="90" y="106" text-anchor="middle" fill="url(#vipGoldGrad)" font-family="Cinzel, 'Montserrat', sans-serif" font-size="44" font-weight="700" letter-spacing="2">VIP</text>
-                    <text x="90" y="128" text-anchor="middle" fill="#ffffff" font-family="'Tajawal', sans-serif" font-size="14" font-weight="700" letter-spacing="3.5">STORE</text>
-                </svg>
-                <span class="hero-emblem-caption">ORIGINAL FACTORY SOURCE • PI VERIFIED</span>
+                <!-- شعار VIP STORE الرئيسي في البنر بنفس الألوان الهادئة والمتناسقة -->
+                <span class="hero-center-logo" aria-label="VIP STORE Emblem">
+                    <svg viewBox="0 0 140 140" width="100%" height="100%">
+                        <defs>
+                            <linearGradient id="vipSoftGoldHero" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#e3c992"/>
+                                <stop offset="55%" stop-color="#cfa968"/>
+                                <stop offset="100%" stop-color="#b88d52"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="140" height="140" fill="#0b0e1d"/>
+                        <rect x="39" y="31" width="60" height="74" transform="rotate(-7 69 68)" fill="none" stroke="#d9d4e6" stroke-opacity="0.72" stroke-width="2.4"/>
+                        <polygon points="70,22 121,106 19,106" fill="#0d1124" stroke="url(#vipSoftGoldHero)" stroke-width="2.8" stroke-linejoin="round"/>
+                        <text x="70" y="76" text-anchor="middle" fill="url(#vipSoftGoldHero)" font-family="Cinzel, 'Tajawal', sans-serif" font-size="33" font-weight="700" letter-spacing="1.2">VIP</text>
+                        <text x="70" y="94" text-anchor="middle" fill="#e6e2f2" font-family="'Tajawal', sans-serif" font-size="11.5" font-weight="700" letter-spacing="2">STORE</text>
+                    </svg>
+                </span>
+                <span class="hero-emblem-caption">ATELIER &amp; CONCIERGE</span>
             </div>
 
             <div class="hero-bottom-left-info">
@@ -2614,220 +2546,20 @@
         }
 
         function getCategoryIconSvg(id) {
-            const icons = {
-                clothing: `<svg class="category-svg-icon" viewBox="0 0 32 32" fill="none" stroke="#ecd6a6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M11 6l5 3 5-3 6 4-2.5 5.5L21 14v13H11V14l-3.5 1.5L5 10l6-4z"/>
-                    <path d="M16 9v18" stroke="#d8a7b8" stroke-width="1.2" stroke-dasharray="2 2"/>
-                </svg>`,
-                shoes: `<svg class="category-svg-icon" viewBox="0 0 32 32" fill="none" stroke="#d8a7b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 19c3.5 0 6.5-2.5 8.5-7l4.5 4.5c2.5 2 5.5 2.5 9 2.5v3.5H5V19z"/>
-                    <path d="M9 17.5l2.5-2.5M13.5 19l2-2" stroke="#ecd6a6" stroke-width="1.3"/>
-                </svg>`,
-                watches: `<svg class="category-svg-icon" viewBox="0 0 32 32" fill="none" stroke="#8cc4b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 4h8l1 5.2a8.5 8.5 0 0 1 0 13.6L20 28h-8l-1-5.2a8.5 8.5 0 0 1 0-13.6L12 4z"/>
-                    <circle cx="16" cy="16" r="6" stroke="#ecd6a6" stroke-width="1.4"/>
-                    <path d="M16 12.5v3.5l2.5 1.5"/>
-                </svg>`,
-                luggage: `<svg class="category-svg-icon" viewBox="0 0 32 32" fill="none" stroke="#ecd6a6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 8V5.5A1.5 1.5 0 0 1 13.5 4h5A1.5 1.5 0 0 1 20 5.5V8"/>
-                    <rect x="8" y="8" width="16" height="17" rx="2.5"/>
-                    <path d="M13 8v17M19 8v17" stroke="#d8a7b8" stroke-width="1.2"/>
-                    <circle cx="11" cy="27" r="1.4"/><circle cx="21" cy="27" r="1.4"/>
-                </svg>`,
-                bags: `<svg class="category-svg-icon" viewBox="0 0 32 32" fill="none" stroke="#d8a7b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M11.5 12V8.5a4.5 4.5 0 0 1 9 0V12"/>
-                    <path d="M7 12h18l1.5 14.5H5.5L7 12z"/>
-                    <circle cx="16" cy="18.5" r="1.5" stroke="#ecd6a6"/>
-                </svg>`,
-                accessories: `<svg class="category-svg-icon" viewBox="0 0 32 32" fill="none" stroke="#8cc4b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polygon points="16,5 26,13 16,27 6,13"/>
-                    <path d="M6 13h20M11.5 13L16 27l4.5-14" stroke="#ecd6a6" stroke-width="1.2"/>
-                </svg>`
-            };
-            return icons[id] || icons.accessories;
-        }
-
-        /* ============================================================
-           محرك المشاهد المتحركة البطيئة والناعمة للنصف السفلي من كل قسم
-           ============================================================ */
-        const categorySceneControllers = [];
-
-        function initCategoryHalfMotionScenes() {
-            categorySceneControllers.forEach(ctrl => {
-                if (ctrl && typeof ctrl.destroy === "function") ctrl.destroy();
-            });
-            categorySceneControllers.length = 0;
-
-            const cards = document.querySelectorAll("#categoriesGrid .category-card");
-            cards.forEach((card, cardIdx) => {
-                const catId = card.getAttribute("data-cat-id") || "clothing";
-                const halfEl = card.querySelector(".category-motion-half");
-                const canvas = card.querySelector(".category-motion-canvas");
-                if (!halfEl || !canvas) return;
-                const ctx = canvas.getContext("2d");
-                if (!ctx) return;
-
-                let w = 0;
-                let h = 0;
-                let tTick = cardIdx * 95;
-                let rafId = null;
-
-                function resizeHalf() {
-                    const rect = halfEl.getBoundingClientRect();
-                    w = Math.max(1, Math.floor(rect.width || card.clientWidth || 320));
-                    h = Math.max(1, Math.floor(rect.height || 110));
-                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                    canvas.style.width = `${w}px`;
-                    canvas.style.height = `${h}px`;
-                    canvas.width = Math.floor(w * dpr);
-                    canvas.height = Math.floor(h * dpr);
-                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                }
-
-                function drawSlowSilkWaves(baseColor, accentColor, softColor, speedMul) {
-                    const grad = ctx.createLinearGradient(0, 0, w, h);
-                    grad.addColorStop(0, "#14102b");
-                    grad.addColorStop(0.55, baseColor);
-                    grad.addColorStop(1, "#0b1329");
-                    ctx.fillStyle = grad;
-                    ctx.fillRect(0, 0, w, h);
-
-                    for (let layer = 0; layer < 3; layer++) {
-                        ctx.beginPath();
-                        const baseY = h * (0.34 + layer * 0.24);
-                        const amp = 7 + layer * 3.5;
-                        const freq = 0.011 - layer * 0.0018;
-                        const phase = tTick * (0.0085 * speedMul) + layer * 1.4;
-                        ctx.moveTo(0, h);
-                        for (let x = 0; x <= w + 8; x += 8) {
-                            const y = baseY +
-                                Math.sin(x * freq + phase) * amp +
-                                Math.cos(x * freq * 0.5 - phase * 0.7) * (amp * 0.45);
-                            ctx.lineTo(x, y);
-                        }
-                        ctx.lineTo(w, h);
-                        ctx.closePath();
-                        ctx.fillStyle = layer === 0
-                            ? `rgba(${accentColor}, 0.14)`
-                            : layer === 1
-                                ? `rgba(${softColor}, 0.12)`
-                                : `rgba(${accentColor}, 0.08)`;
-                        ctx.fill();
-                    }
-                }
-
-                function drawCategoryFrame() {
-                    if (!w || !h) resizeHalf();
-                    tTick += 1;
-                    ctx.clearRect(0, 0, w, h);
-
-                    if (catId === "clothing") {
-                        drawSlowSilkWaves("#271642", "236, 214, 166", "216, 167, 184", 0.9);
-                        ctx.save();
-                        ctx.strokeStyle = "rgba(236, 214, 166, 0.26)";
-                        ctx.lineWidth = 1;
-                        for (let i = 0; i < 4; i++) {
-                            const shift = Math.sin(tTick * 0.008 + i) * 10;
-                            ctx.beginPath();
-                            ctx.moveTo(w * 0.15 + i * 38 + shift, h * 0.18);
-                            ctx.quadraticCurveTo(w * 0.25 + i * 38 - shift, h * 0.55, w * 0.2 + i * 38 + shift, h * 0.9);
-                            ctx.stroke();
-                        }
-                        ctx.restore();
-                    } else if (catId === "shoes") {
-                        drawSlowSilkWaves("#24143b", "216, 167, 184", "236, 214, 166", 0.95);
-                        ctx.save();
-                        const archOffset = Math.sin(tTick * 0.009) * 14;
-                        ctx.strokeStyle = "rgba(216, 167, 184, 0.34)";
-                        ctx.lineWidth = 1.4;
-                        ctx.beginPath();
-                        ctx.moveTo(w * 0.12 + archOffset, h * 0.72);
-                        ctx.bezierCurveTo(w * 0.36 + archOffset, h * 0.25, w * 0.66 - archOffset, h * 0.85, w * 0.9 - archOffset, h * 0.45);
-                        ctx.stroke();
-                        ctx.restore();
-                    } else if (catId === "watches") {
-                        drawSlowSilkWaves("#102238", "140, 196, 184", "236, 214, 166", 0.8);
-                        ctx.save();
-                        const cx = w * 0.76;
-                        const cy = h * 0.54;
-                        const r = Math.min(w, h) * 0.34;
-                        ctx.strokeStyle = "rgba(140, 196, 184, 0.28)";
-                        ctx.lineWidth = 1.1;
-                        ctx.beginPath();
-                        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-                        ctx.stroke();
-
-                        const angle = tTick * 0.007;
-                        ctx.strokeStyle = "rgba(236, 214, 166, 0.42)";
-                        ctx.beginPath();
-                        ctx.moveTo(cx, cy);
-                        ctx.lineTo(cx + Math.cos(angle) * (r * 0.75), cy + Math.sin(angle) * (r * 0.75));
-                        ctx.stroke();
-                        ctx.restore();
-                    } else if (catId === "luggage") {
-                        drawSlowSilkWaves("#26193a", "236, 214, 166", "140, 196, 184", 0.88);
-                        ctx.save();
-                        const drift = ((tTick * 0.22) % (w + 60)) - 30;
-                        ctx.strokeStyle = "rgba(236, 214, 166, 0.28)";
-                        ctx.lineWidth = 1.2;
-                        ctx.beginPath();
-                        ctx.moveTo(0, h * 0.62);
-                        ctx.lineTo(w, h * 0.62);
-                        ctx.stroke();
-
-                        ctx.fillStyle = "rgba(236, 214, 166, 0.42)";
-                        ctx.beginPath();
-                        ctx.arc(drift, h * 0.62, 2.4, 0, Math.PI * 2);
-                        ctx.fill();
-                        ctx.restore();
-                    } else if (catId === "bags") {
-                        drawSlowSilkWaves("#2b1538", "216, 167, 184", "236, 214, 166", 0.9);
-                        ctx.save();
-                        const pulse = 0.5 + 0.5 * Math.sin(tTick * 0.01);
-                        ctx.strokeStyle = `rgba(216, 167, 184, ${(0.18 + pulse * 0.2).toFixed(3)})`;
-                        ctx.lineWidth = 1.2;
-                        ctx.beginPath();
-                        ctx.ellipse(w * 0.74, h * 0.52, 24 + pulse * 6, 13 + pulse * 3, -0.2, 0, Math.PI * 2);
-                        ctx.stroke();
-                        ctx.restore();
-                    } else {
-                        drawSlowSilkWaves("#122238", "140, 196, 184", "216, 167, 184", 0.86);
-                    }
-
-                    for (let p = 0; p < 10; p++) {
-                        const px = (((p * 53 + tTick * 0.14) % (w + 20)) + (w + 20)) % (w + 20) - 10;
-                        const py = h * (0.22 + ((p * 29) % 65) / 100) + Math.sin(tTick * 0.012 + p) * 4;
-                        const alpha = (0.18 + 0.32 * (0.5 + 0.5 * Math.sin(tTick * 0.014 + p * 1.3))).toFixed(3);
-                        ctx.fillStyle = p % 2 === 0
-                            ? `rgba(236, 214, 166, ${alpha})`
-                            : `rgba(216, 167, 184, ${alpha})`;
-                        ctx.beginPath();
-                        ctx.arc(px, py, 1.3 + (p % 2) * 0.6, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-
-                    rafId = requestAnimationFrame(drawCategoryFrame);
-                }
-
-                resizeHalf();
-                drawCategoryFrame();
-
-                const onResize = () => resizeHalf();
-                window.addEventListener("resize", onResize);
-                let ro = null;
-                if (typeof ResizeObserver !== "undefined") {
-                    ro = new ResizeObserver(resizeHalf);
-                    ro.observe(halfEl);
-                }
-
-                categorySceneControllers.push({
-                    destroy() {
-                        if (rafId) cancelAnimationFrame(rafId);
-                        window.removeEventListener("resize", onResize);
-                        if (ro) ro.disconnect();
-                    }
-                });
-            });
+            switch (id) {
+                case "clothing":
+                    return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2l4 3h4l4-3 4 4-3 3v13H5V9L2 6l4-4z"/></svg>`;
+                case "shoes":
+                    return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 16h18v3H3z"/><path d="M5 16l2-7 5 2 3-3 4 4v4"/></svg>`;
+                case "watches":
+                    return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 1"/><path d="M9 6l1-3h4l1 3"/><path d="M9 18l1 3h4l1-3"/></svg>`;
+                case "luggage":
+                    return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="7" width="12" height="12" rx="2"/><path d="M9 7V4h6v3"/><path d="M8 19v2M16 19v2"/></svg>`;
+                case "bags":
+                    return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V5a3 3 0 0 1 6 0v3"/></svg>`;
+                default:
+                    return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15 9 22 9 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9 9 9"/></svg>`;
+            }
         }
 
         function renderCategories() {
@@ -2845,271 +2577,14 @@
                 const exploreTxt = t("explore");
 
                 card.innerHTML = `
-                    <div class="category-motion-half" aria-hidden="true">
-                        <canvas class="category-motion-canvas"></canvas>
-                        <div class="category-motion-shade"></div>
-                    </div>
-                    <div class="category-card-top">
-                        <div class="category-info">
-                            <h3>${title}</h3>
-                            <p>${desc}</p>
-                        </div>
-                        <div class="category-icon-box">${getCategoryIconSvg(cat.id)}</div>
-                    </div>
-                    <div class="category-card-bottom">
+                    <div class="category-info">
+                        <h3>${title}</h3>
+                        <p>${desc}</p>
                         <span class="explore-pill">${exploreTxt}</span>
                     </div>
+                    <div class="category-icon-box">${getCategoryIconSvg(cat.id)}</div>
                 `;
                 card.addEventListener("click", () => openShowcase(cat.id, "all"));
-                grid.appendChild(card);
-            });
-
-            initCategoryHalfMotionScenes();
-        }
-
-        function onIncompletePaymentFound(payment) {
-            try {
-                if (payment && payment.identifier) {
-                    showToast(currentLang === "ar" ? "تم رصد معاملة Pi سابقة قيد المتابعة" : "Found pending Pi transaction");
-                }
-            } catch (e) {}
-        }
-
-        async function handlePiLogin() {
-            if (isPiAuthenticating) return piUser;
-
-            if (!isInsidePiBrowser()) {
-                startExternalSignIn();
-                return null;
-            }
-
-            const loginBtn = document.getElementById("piLoginBtn");
-            isPiAuthenticating = true;
-            if (loginBtn) {
-                loginBtn.disabled = true;
-                loginBtn.setAttribute("aria-busy", "true");
-            }
-            updatePiUI();
-
-            try {
-                if (!safeInitPi() || typeof window.Pi.authenticate !== "function") {
-                    throw new Error("Pi SDK not available");
-                }
-                const scopes = ["username", "payments", "wallet_address"];
-                const auth = await window.Pi.authenticate(scopes, onIncompletePaymentFound);
-                accessToken = auth && auth.accessToken ? auth.accessToken : null;
-
-                let me = (auth && auth.user) ? auth.user : null;
-                if (accessToken) {
-                    try {
-                        const fetchedMe = await fetchMe(accessToken);
-                        if (fetchedMe && (fetchedMe.username || fetchedMe.uid)) {
-                            me = fetchedMe;
-                        }
-                    } catch (meErr) {}
-                }
-
-                const resolvedUser = {
-                    username: (me && me.username && String(me.username).trim()) || "Pi Pioneer",
-                    uid: (me && me.uid) ? me.uid : "",
-                    mode: "pi"
-                };
-
-                piUser = resolvedUser;
-                savePiSession(resolvedUser);
-                updatePiUI();
-                syncUserToA2UConsole(resolvedUser);
-                showToast(currentLang === "ar" ? `مرحباً @${resolvedUser.username}` : `Welcome, @${resolvedUser.username}`);
-                return resolvedUser;
-            } catch (err) {
-                showToast(currentLang === "ar" ? "تعذر إتمام تسجيل الدخول عبر Pi" : "Pi sign-in failed. Please try again.");
-                return null;
-            } finally {
-                isPiAuthenticating = false;
-                if (loginBtn) {
-                    loginBtn.disabled = false;
-                    loginBtn.removeAttribute("aria-busy");
-                }
-                updatePiUI();
-            }
-        }
-
-        function handlePiSignOut() {
-            piUser = null;
-            accessToken = null;
-            savePiSession(null);
-            try {
-                sessionStorage.removeItem("vip_store_pi_user");
-                sessionStorage.removeItem("vip_store_pi_oauth_state");
-            } catch (e) {}
-            updatePiUI();
-            showToast(currentLang === "ar" ? "تم تسجيل الخروج من VIP STORE بنجاح" : "Signed out of VIP STORE successfully");
-        }
-
-        function updatePiUI() {
-            const loginBtn = document.getElementById("piLoginBtn");
-            const logoutBtn = document.getElementById("piLogoutArrowBtn");
-            const shortLabel = document.getElementById("piUserShortLabel");
-            const banner = document.getElementById("piStatusBanner");
-            if (!loginBtn || !shortLabel || !banner) return;
-
-            if (isPiAuthenticating) {
-                loginBtn.classList.remove("signed-in");
-                shortLabel.textContent = currentLang === "ar" ? "جاري..." : "...";
-                return;
-            }
-
-            if (piUser && piUser.username) {
-                loginBtn.classList.add("signed-in");
-                shortLabel.textContent = `@${piUser.username}`;
-                loginBtn.title = currentLang === "ar" ? `متصل بـ VIP STORE كـ @${piUser.username}` : `Connected to VIP STORE as @${piUser.username}`;
-                if (logoutBtn) {
-                    logoutBtn.style.opacity = "1";
-                }
-                banner.style.display = "block";
-                banner.textContent = piUser.mode === "preview"
-                    ? (currentLang === "ar"
-                        ? `متصل بحساب المعاينة في VIP STORE: @${piUser.username} — افتح داخل Pi Browser للربط المباشر`
-                        : `VIP STORE Preview Session: @${piUser.username} — Open in Pi Browser for live Pi login`)
-                    : (currentLang === "ar"
-                        ? `متصل بـ VIP STORE عبر حساب Pi: @${piUser.username}`
-                        : `Connected to VIP STORE via Pi: @${piUser.username}`);
-            } else {
-                loginBtn.classList.remove("signed-in");
-                shortLabel.textContent = "👤";
-                loginBtn.title = currentLang === "ar" ? "تسجيل الدخول إلى VIP STORE عبر Pi" : "Sign in to VIP STORE with Pi";
-                if (logoutBtn) {
-                    logoutBtn.style.opacity = "0.75";
-                }
-                banner.style.display = "none";
-                banner.textContent = "";
-            }
-        }
-
-        async function handlePiCheckout() {
-            const totalPi = cart.reduce((sum, entry) => {
-                const prod = PRODUCTS.find(p => p.id === entry.id);
-                return sum + (prod ? prod.pricePi * entry.qty : 0);
-            }, 0);
-
-            if (totalPi <= 0) {
-                showToast(currentLang === "ar" ? "السلة فارغة" : "Cart is empty");
-                return;
-            }
-
-            if (!window.Pi || typeof window.Pi.createPayment !== "function") {
-                showToast(currentLang === "ar" ? "الدفع متاح داخل متصفح Pi Browser" : "Pi payments require Pi Browser");
-                return;
-            }
-
-            try {
-                await window.Pi.createPayment(
-                    {
-                        amount: Number(totalPi.toFixed(2)),
-                        memo: "VIP STORE Order",
-                        metadata: { itemsCount: cart.length }
-                    },
-                    {
-                        onReadyForServerApproval: () => {},
-                        onReadyForServerCompletion: () => {
-                            cart = [];
-                            renderCart();
-                            closeAllDrawers();
-                            showToast(currentLang === "ar" ? "تم إتمام الدفع بنجاح" : "Payment completed");
-                        },
-                        onCancel: () => {
-                            showToast(currentLang === "ar" ? "تم إلغاء الدفع" : "Payment cancelled");
-                        },
-                        onError: () => {
-                            showToast(currentLang === "ar" ? "حدث خطأ أثناء الدفع" : "Payment error");
-                        }
-                    }
-                );
-            } catch (e) {
-                showToast(currentLang === "ar" ? "تعذر بدء عملية الدفع" : "Unable to start Pi payment");
-            }
-        }
-
-        function renderFilterChips() {
-            const row = document.getElementById("filterChipsRow");
-            if (!row) return;
-            row.innerHTML = "";
-
-            const allChip = document.createElement("button");
-            allChip.type = "button";
-            allChip.className = "filter-chip" + (activeBrand === "all" ? " active" : "");
-            allChip.textContent = t("allMaisons");
-            allChip.addEventListener("click", () => {
-                activeBrand = "all";
-                renderFilteredProducts();
-            });
-            row.appendChild(allChip);
-
-            BRANDS.forEach(b => {
-                const chip = document.createElement("button");
-                chip.type = "button";
-                chip.className = "filter-chip" + (activeBrand === b ? " active" : "");
-                chip.textContent = b;
-                chip.addEventListener("click", () => {
-                    activeBrand = activeBrand === b ? "all" : b;
-                    renderFilteredProducts();
-                });
-                row.appendChild(chip);
-            });
-        }
-
-        function renderFilteredProducts() {
-            renderFilterChips();
-            const grid = document.getElementById("productsGrid");
-            const titleEl = document.getElementById("showcaseTitle");
-            const q = document.getElementById("searchInput").value.trim().toLowerCase();
-
-            const catObj = CATEGORIES.find(c => c.id === activeCat);
-            if (q) {
-                titleEl.textContent = `${t("searchLabel")} "${q}"`;
-            } else if (catObj) {
-                titleEl.textContent = getCatName(catObj);
-            } else {
-                titleEl.textContent = t("allDepartments");
-            }
-
-            const matches = PRODUCTS.filter(item => {
-                const okCat = activeCat === "all" || item.cat === activeCat;
-                const okBrand = activeBrand === "all" || item.brand.toLowerCase() === activeBrand.toLowerCase();
-                const allNames = Object.values(item.names || {}).join(" ").toLowerCase();
-                const allDescs = Object.values(item.descs || {}).join(" ").toLowerCase();
-                const okQuery = !q ||
-                    allNames.includes(q) ||
-                    allDescs.includes(q) ||
-                    item.brand.toLowerCase().includes(q);
-                return okCat && okBrand && okQuery;
-            });
-
-            grid.innerHTML = "";
-            if (matches.length === 0) {
-                grid.innerHTML = `<p style="color: var(--text-muted);">${t("noMatchingItems")}</p>`;
-                return;
-            }
-
-            matches.forEach(prod => {
-                const card = document.createElement("div");
-                card.className = "product-card";
-                const pName = getProdName(prod);
-                const pDesc = getProdDesc(prod);
-                card.innerHTML = `
-                    <img src="${prod.img}" alt="${pName}" class="product-img" onerror="this.src='https://placehold.co/400x280/141936/ecd6a6?text=VIP+STORE'">
-                    <div class="product-body">
-                        <div>
-                            <div class="product-title">${pName}</div>
-                            <div class="product-desc">${pDesc}</div>
-                        </div>
-                        <div class="product-footer">
-                            <span class="product-price">${prod.pricePi.toFixed(2)} π</span>
-                            <button type="button" class="add-cart-btn">${t("addToCart")}</button>
-                        </div>
-                    </div>
-                `;
-                card.querySelector(".add-cart-btn").addEventListener("click", () => addToCart(prod.id));
                 grid.appendChild(card);
             });
         }
@@ -3244,6 +2719,212 @@
             document.getElementById("infoModalBody").textContent = currentLang === "ar" ? p.bodyAr : p.bodyEn;
             document.getElementById("infoModal").classList.add("open");
             syncBodyScrollLock();
+        }
+
+        function updatePiUI() {
+            const loginBtn = document.getElementById("piLoginBtn");
+            const shortLabel = document.getElementById("piUserShortLabel");
+            const banner = document.getElementById("piStatusBanner");
+            if (!loginBtn || !shortLabel || !banner) return;
+
+            if (piUser && piUser.username) {
+                loginBtn.classList.add("signed-in");
+                shortLabel.textContent = `@${piUser.username}`;
+                banner.style.display = "block";
+                banner.textContent = currentLang === "ar"
+                    ? `مرحباً بك في VIP STORE @${piUser.username} (متصل عبر Pi)`
+                    : `VIP STORE Connected as @${piUser.username} via Pi`;
+            } else {
+                loginBtn.classList.remove("signed-in");
+                shortLabel.textContent = "👤";
+                banner.style.display = "none";
+                banner.textContent = "";
+            }
+        }
+
+        async function handlePiLogin() {
+            if (isPiAuthenticating) return;
+            initPiSdk();
+
+            if (!isInsidePiBrowser()) {
+                startExternalSignIn();
+                return;
+            }
+
+            isPiAuthenticating = true;
+            const loginBtn = document.getElementById("piLoginBtn");
+            const shortLabel = document.getElementById("piUserShortLabel");
+            const prevText = shortLabel ? shortLabel.textContent : "👤";
+            if (loginBtn) loginBtn.disabled = true;
+            if (shortLabel) shortLabel.textContent = "...";
+
+            try {
+                if (!window.Pi || typeof window.Pi.authenticate !== "function") {
+                    throw new Error("Pi SDK authenticate unavailable");
+                }
+                const auth = await window.Pi.authenticate(["username", "payments", "wallet_address"], () => {});
+                accessToken = (auth && auth.accessToken) || null;
+                let resolvedUser = {
+                    username: (auth && auth.user && auth.user.username) ? String(auth.user.username).trim() : "Pi Pioneer",
+                    uid: (auth && auth.user && auth.user.uid) ? auth.user.uid : "",
+                    store: PI_STORE_NAME,
+                    mode: "pi"
+                };
+                if (accessToken) {
+                    try {
+                        const me = await fetchMe(accessToken);
+                        if (me && me.username) {
+                            resolvedUser.username = String(me.username).trim();
+                            resolvedUser.uid = me.uid || resolvedUser.uid;
+                        }
+                    } catch (e) {}
+                }
+                piUser = resolvedUser;
+                savePiSession(resolvedUser);
+                updatePiUI();
+                syncUserToA2UConsole(resolvedUser);
+                showToast(currentLang === "ar" ? `تم تسجيل الدخول @${resolvedUser.username}` : `Signed in as @${resolvedUser.username}`);
+            } catch (err) {
+                if (shortLabel) shortLabel.textContent = prevText;
+                showToast(currentLang === "ar" ? "تعذر تسجيل الدخول عبر Pi" : "Pi sign-in failed. Please try again.");
+            } finally {
+                isPiAuthenticating = false;
+                if (loginBtn) loginBtn.disabled = false;
+            }
+        }
+
+        function handlePiSignOut() {
+            piUser = null;
+            accessToken = null;
+            savePiSession(null);
+            updatePiUI();
+            showToast(currentLang === "ar" ? "تم تسجيل الخروج" : "Signed out");
+        }
+
+        async function handlePiCheckout() {
+            const totalPi = cart.reduce((sum, entry) => {
+                const prod = PRODUCTS.find(p => p.id === entry.id);
+                return sum + (prod ? prod.pricePi * entry.qty : 0);
+            }, 0);
+
+            if (totalPi <= 0) {
+                showToast(t("emptyCart"));
+                return;
+            }
+
+            initPiSdk();
+            if (!window.Pi || typeof window.Pi.createPayment !== "function") {
+                showToast(currentLang === "ar" ? "يرجى فتح المتجر داخل متصفح Pi Browser لإتمام الدفع" : "Please open inside Pi Browser to complete Pi payments.");
+                return;
+            }
+
+            try {
+                await window.Pi.createPayment(
+                    {
+                        amount: Number(totalPi.toFixed(2)),
+                        memo: `${PI_STORE_NAME} Order`,
+                        metadata: { store: PI_STORE_NAME, itemsCount: cart.length }
+                    },
+                    {
+                        onReadyForServerApproval: () => {},
+                        onReadyForServerCompletion: () => {
+                            cart = [];
+                            renderCart();
+                            closeAllDrawers();
+                            showToast(currentLang === "ar" ? "تم إتمام الدفع بنجاح" : "Pi payment completed");
+                        },
+                        onCancel: () => {
+                            showToast(currentLang === "ar" ? "تم إلغاء عملية الدفع" : "Payment cancelled");
+                        },
+                        onError: () => {
+                            showToast(currentLang === "ar" ? "حدث خطأ أثناء الدفع عبر Pi" : "Pi payment error");
+                        }
+                    }
+                );
+            } catch (e) {
+                showToast(currentLang === "ar" ? "تعذر بدء الدفع عبر Pi" : "Unable to start Pi payment");
+            }
+        }
+
+        function renderFilteredProducts() {
+            const titleEl = document.getElementById("showcaseTitle");
+            const chipsRow = document.getElementById("filterChipsRow");
+            const grid = document.getElementById("productsGrid");
+            const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+
+            if (!titleEl || !chipsRow || !grid) return;
+
+            const catObj = CATEGORIES.find(c => c.id === activeCat);
+            if (query) {
+                titleEl.textContent = `${t("searchLabel")} "${query}"`;
+            } else if (catObj) {
+                titleEl.textContent = getCatName(catObj);
+            } else {
+                titleEl.textContent = t("allDepartments");
+            }
+
+            chipsRow.innerHTML = "";
+            const allChip = document.createElement("button");
+            allChip.type = "button";
+            allChip.className = `filter-chip ${activeBrand === "all" ? "active" : ""}`;
+            allChip.textContent = t("allMaisons");
+            allChip.addEventListener("click", () => {
+                activeBrand = "all";
+                renderFilteredProducts();
+            });
+            chipsRow.appendChild(allChip);
+
+            BRANDS.forEach(brandName => {
+                const chip = document.createElement("button");
+                chip.type = "button";
+                chip.className = `filter-chip ${activeBrand === brandName ? "active" : ""}`;
+                chip.textContent = brandName;
+                chip.addEventListener("click", () => {
+                    activeBrand = brandName;
+                    renderFilteredProducts();
+                });
+                chipsRow.appendChild(chip);
+            });
+
+            const filtered = PRODUCTS.filter(p => {
+                const matchesCat = activeCat === "all" || p.cat === activeCat;
+                const matchesBrand = activeBrand === "all" || p.brand.toLowerCase() === activeBrand.toLowerCase();
+                const pName = getProdName(p).toLowerCase();
+                const pDesc = getProdDesc(p).toLowerCase();
+                const matchesQuery = !query ||
+                    pName.includes(query) ||
+                    pDesc.includes(query) ||
+                    p.brand.toLowerCase().includes(query);
+                return matchesCat && matchesBrand && matchesQuery;
+            });
+
+            grid.innerHTML = "";
+            if (filtered.length === 0) {
+                grid.innerHTML = `<p style="color: var(--text-muted); font-size: 0.92rem;">${t("noMatchingItems")}</p>`;
+                return;
+            }
+
+            filtered.forEach(prod => {
+                const pName = getProdName(prod);
+                const pDesc = getProdDesc(prod);
+                const card = document.createElement("div");
+                card.className = "product-card";
+                card.innerHTML = `
+                    <img src="${prod.img}" alt="${pName}" class="product-img" onerror="this.src='https://placehold.co/400x280/141936/ecd6a6?text=VIP'">
+                    <div class="product-body">
+                        <div>
+                            <div class="product-title">${pName}</div>
+                            <div class="product-desc">${pDesc}</div>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">${prod.pricePi.toFixed(2)} π</span>
+                            <button type="button" class="add-cart-btn">${t("addToCart")}</button>
+                        </div>
+                    </div>
+                `;
+                card.querySelector(".add-cart-btn").addEventListener("click", () => addToCart(prod.id));
+                grid.appendChild(card);
+            });
         }
 
         window.addEventListener("DOMContentLoaded", () => {
